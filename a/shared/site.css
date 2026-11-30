@@ -298,3 +298,10 @@ a:hover .ic .lt{fill:var(--cream)}
 @media(prefers-reduced-motion:reduce){.ic .ln{stroke-dashoffset:0;transition:none}.ic .pop{transform:scale(1);transition:none}.in .ic *{animation:none!important}}
 .door .icw{display:block;margin-bottom:auto;color:inherit}
 .other a .icw{flex:none;display:block}
+
+/* plain placeholder slots on the specialty showcase (11-30) */
+.tile.ph{cursor:default}
+.tile.ph .th{display:grid;place-items:center;background:var(--raise);outline:1px dashed var(--line);outline-offset:-1px}
+.tile.ph .phl{font-size:14px;letter-spacing:.08em;color:var(--dim)}
+.tile.ph .cap b,.tile.ph .cap span{color:var(--dim)}
+.tile.ph:hover .cap b{background-size:0 2px}

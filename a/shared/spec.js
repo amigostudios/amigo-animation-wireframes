@@ -10,8 +10,9 @@ const play='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><
    Everything shown is a placeholder: the real excerpts already picked plus drawn stand-ins. */
 /* Simple is the default since 11-25 (Austin approved). ?v=full brings back the signature sections. */
 const SIMPLE=new URLSearchParams(location.search).get('v')!=='full',Q=SIMPLE?'':'?v=full';
-const FILL=[{k:'desert',p:0},{k:'wave',p:0},{k:'orb',p:0},{k:'steps',p:0},{k:'spin',p:0},{k:'flow',p:0},{k:'kit',p:0},{k:'chart',p:0}];
-const tile=(w,i)=>`<button type="button" class="tile${i<2?' big':''} rv" style="--d:${i%3}" data-i="${i}" aria-label="Watch ${w.clip?w.title+', '+w.credit:'this piece'}"><span class="th"><canvas role="img" aria-label="${w.clip?'Excerpt':'Drawn stand-in for a piece of work'}"></canvas><span class="pl">${play}</span></span><span class="cap"><b>${w.clip?w.title:'[Piece]'}</b><span>${w.clip?w.credit:'[Credit]'}</span></span></button>`;
+/* empty slots are plain placeholders, not drawn art (Austin, 11-30) */
+const FILL=Array.from({length:8},()=>({ph:1}));
+const tile=(w,i)=>w.ph?`<div class="tile ph${i<2?' big':''} rv" style="--d:${i%3}" aria-hidden="true"><span class="th"><span class="phl">[Piece]</span></span><span class="cap"><b>[Piece]</b><span>[Credit]</span></span></div>`:`<button type="button" class="tile${i<2?' big':''} rv" style="--d:${i%3}" data-i="${i}" aria-label="Watch ${w.clip?w.title+', '+w.credit:'this piece'}"><span class="th"><canvas role="img" aria-label="${w.clip?'Excerpt':'Drawn stand-in for a piece of work'}"></canvas><span class="pl">${play}</span></span><span class="cap"><b>${w.clip?w.title:'[Piece]'}</b><span>${w.clip?w.credit:'[Credit]'}</span></span></button>`;
 const piece=w=>`<a class="piece" href="#w-h"><span class="sh"><canvas role="img" aria-label="Drawn stand-in for a piece of work"></canvas></span><span class="lab">${w.clip?w.title+' · '+w.credit:'[Piece] · [Credit]'}</span></a>`;
 function build(cfg){
   const me=ALL.find(a=>a.k===cfg.key),others=ALL.filter(a=>a.k!==cfg.key);
@@ -30,8 +31,6 @@ function build(cfg){
   <div class="intro pad" id="intro"><h1 id="name">${cfg.title}</h1><p class="one">[One line]</p><p class="two">[Who this is for and the problem it solves, in two sentences.]</p></div>
   <svg class="tear b" data-tear="6" aria-hidden="true"></svg><div class="grainy" aria-hidden="true"></div></header>
 <main>
-<section aria-labelledby="g-h"><div class="head pad"><h2 id="g-h" class="rv">What you get</h2></div>
-  <div class="c3">${[0,1,2].map(i=>`<div class="rv" style="--d:${i}"><i class="${['k-arch','k-disc','k-q'][i]}"></i><span class="n">0${i+1}</span><strong>[Deliverable]</strong><p>[One line]</p></div>`).join('')}</div></section>
 ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Work</h2><span class="rv" style="--d:1">Placeholders until the pieces are picked</span></div>
   <div class="show pad" id="show">${show.map(tile).join('')}</div></section>`:`<section aria-labelledby="s-h"><div class="head pad"><h2 id="s-h" class="rv">${cfg.sigTitle}</h2><span class="rv" style="--d:1">${cfg.sigNote}</span></div>
   <div class="sig" id="sig">${cfg.sig}<div class="grainy" aria-hidden="true"></div></div></section>
@@ -59,9 +58,9 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   $$('#grid .piece').forEach((el,i)=>{const a=Kit.media(el.querySelector('canvas'),cfg.work[i],{offset:1.2+i*.9});el.classList.add('open');
     if(Kit.touchy)a.play();else{el.addEventListener('pointerenter',()=>a.play());el.addEventListener('pointerleave',()=>a.pause());el.addEventListener('focus',()=>a.play());el.addEventListener('blur',()=>a.pause())}});
   /* showcase: tiles play on hover (on a phone, while on screen); a click opens the viewer (sound, previous / next, swipe, Esc) */
-  if(SIMPLE){$$('#show .tile').forEach((el,i)=>{const w=show[i],a=Kit.media(el.querySelector('canvas'),w,{offset:1.2+i*.9});
+  if(SIMPLE){const real=show.filter(w=>!w.ph);$$('#show button.tile').forEach((el,i)=>{const w=real[i],a=Kit.media(el.querySelector('canvas'),w,{offset:1.2+i*.9});
       if(Kit.touchy)a.play();else{el.addEventListener('pointerenter',()=>a.play());el.addEventListener('pointerleave',()=>a.pause());el.addEventListener('focus',()=>a.play());el.addEventListener('blur',()=>a.pause())}
-      el.addEventListener('click',()=>Viewer.open(show,i,el))})}
+      el.addEventListener('click',()=>Viewer.open(real,i,el))})}
   /* other specialties: option B's line icons (shared/icons.js) draw on one after another, then loop */
   if(window.AmIcons){AmIcons.mount($('.other'));$$('.other a').forEach((a,i)=>Kit.once(a,e=>setTimeout(()=>e.classList.add('in'),i*140),.4))}
   Kit.words($('#cta-h'));Kit.fixG();Kit.once($('#cta-h'),e=>e.classList.add('in'),.5);
