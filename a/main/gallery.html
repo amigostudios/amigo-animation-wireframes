@@ -11,8 +11,8 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796065527">
-<script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery version (11-27): no reel, the work grid is the hero. main/gallery.html or ?view=gallery */if(/gallery\.html$/.test(location.pathname)||new URLSearchParams(location.search).get("view")==="gallery")c.add("gal")})()</script>
+<link rel="stylesheet" href="../shared/site.css?v=1796066018">
+<script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
 .hero{position:relative;background:#2A2420;isolation:isolate;overflow:hidden}
@@ -274,13 +274,12 @@ footer{justify-content:flex-start}
 </section>
 </main>
 <footer class="pad"><span>Amigo Productions, Oceanside CA</span></footer>
-<div class="vsw" role="group" aria-label="Version"><span>Version</span><a id="vs-r" href="index.html">Reel</a><a id="vs-g" href="gallery.html">Gallery</a></div>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796065527"></script>
-<script src="../shared/kit.js?v=1796065527"></script>
-<script src="../shared/logos.js?v=1796065527"></script>
-<script src="../shared/viewer.js?v=1796065527"></script>
-<script src="../shared/icons.js?v=1796065527"></script>
+<script src="../shared/data.js?v=1796066018"></script>
+<script src="../shared/kit.js?v=1796066018"></script>
+<script src="../shared/logos.js?v=1796066018"></script>
+<script src="../shared/viewer.js?v=1796066018"></script>
+<script src="../shared/icons.js?v=1796066018"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -293,8 +292,7 @@ function peel(){const y=scrollY,h=hero.offsetHeight;if(y>h+80)return;const k=cla
 /* 3 + 4. the field: wakes once with a ring of color from the reel, then answers the cursor */
 const HC=document.documentElement.classList,NOPHOTO=HC.contains('tilesword'),REELHERO=HC.contains('reelhero'),GAL=HC.contains('gal'),reel=$('#reel');
 /* gallery: the work sits right under the row of tiles, the client logos follow it */
-if(GAL){const w=$('#work');$('#field').after(w);document.title='Amigo Animation · Gallery'}
-{const f=/gallery\.html$/.test(location.pathname),r=$('#vs-r'),g=$('#vs-g');if(!f){r.href=location.pathname;g.href=location.pathname+'?view=gallery'}(GAL?g:r).classList.add('on');(GAL?g:r).setAttribute('aria-current','page')}
+if(GAL){const w=$('#work');$('#field').after(w);document.title='Amigo Animation'}
 const field=new Kit.Field($('#kit'),{slot:reel,sleep:true,seed:11,grid:w=>{const ph=w<760;if(GAL)return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null};if(REELHERO)return ph?{C:6,R:3,B:null}:{C:12,R:2,B:null};if(!NOPHOTO)return ph?{C:6,R:6,B:{x:0,y:0,w:6,h:4}}:{C:12,R:5,B:{x:0,y:0,w:7,h:4}};
   /* no-photo hero: ANIMATION is spelled in tiles above the reel (one row on desktop, two on a phone) */
   const L={},put=(str,i,j)=>[...str].forEach((c,k)=>L[(i+k)+','+j]=c);if(ph){put('ANIMA',0,0);put('TION',1,1);return{C:6,R:8,B:{x:0,y:2,w:6,h:4},letters:L}}put('ANIMATION',1,0);return{C:12,R:6,B:{x:0,y:1,w:7,h:4},letters:L}}});
@@ -419,6 +417,6 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796065527"></script>
+<script src="../shared/nav.js?v=1796066018"></script>
 </body>
 </html>
