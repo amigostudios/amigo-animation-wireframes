@@ -26,7 +26,7 @@ function build(cfg){
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
   const PV=[wire,'<img src="../shared/media/process/board.jpg" alt="Storyboard panel: the wormhole" loading="lazy">','<video src="../shared/media/process/final.mp4" poster="../shared/media/process/final.jpg" muted loop playsinline preload="metadata" aria-label="Final render: the wormhole"></video>'];
   document.getElementById('page').innerHTML=`
-<header class="shead" id="top"><video class="hv" src="../shared/media/clips/wormhole_bg.mp4" poster="../shared/media/clips/wormhole_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+<header class="shead mt" id="top"><video class="hv" src="../shared/media/clips/meta_bg.mp4" poster="../shared/media/clips/meta_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
   <div class="top pad"><a class="logo" href="../main/index.html${Q}" aria-label="Amigo Animation home" data-logo="58"></a>
   <nav class="main" aria-label="Main"><a href="../main/index.html${Q}#work">Work</a><a href="../main/index.html${Q}#doors" aria-current="page">What we make</a><a href="../main/index.html${Q}#about">Team</a><a class="go" href="../main/index.html${Q}#start">Start a project</a></nav></div>
   <div class="intro pad" id="intro"><h1 id="name">${cfg.title}</h1><p class="two">[What we do and who it's for]</p></div>
@@ -50,7 +50,7 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   const nm=$('#name');nm.setAttribute('aria-label',cfg.title);nm.innerHTML=cfg.title.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' ');
   $$('#name .w>span').forEach((s,i)=>s.style.setProperty('--i',i));nm.querySelectorAll('.w>span').forEach(s=>s.style.transitionDelay=`calc(${s.style.getPropertyValue('--i')} * 45ms + .15s)`);
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{nm.classList.add('in');document.body.classList.add('go')},150));
-  /* header video: the Hook to Wormhole tunnel, a seamless 2 s loop, for all four (12-01, Austin; the chords lesson was tried first); it drifts slower than the page */
+  /* header video: the Meta x Oakley UI sizzle (UI pop-ups), 10.4-17.4 s looped with a crossfade, for all four (12-01, Austin; chords lesson and wormhole were tried first); it drifts slower than the page */
   const hv=$('.hv'),hd=$('.shead');if(still)hv.pause();else hv.play().catch(()=>{});
   if(!still)addEventListener('scroll',()=>requestAnimationFrame(()=>{const y=scrollY;if(y<hd.offsetHeight+80)hv.style.transform=`translate3d(0,${(y*.3).toFixed(1)}px,0)`}),{passive:true});
   /* the process render plays only while it is on screen */

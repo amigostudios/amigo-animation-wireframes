@@ -319,3 +319,8 @@ a:hover .ic .lt{fill:var(--cream)}
 .shead.sc .hv{width:142%;max-width:none;margin:8px 0 0 -21%}
 .shead.sc .intro{margin-top:-6px}
 }
+
+/* 12-01 (Austin): Meta UI sizzle header. Its pop-ups sit right of center at mid height, so the picture rides higher
+   (pop-ups clear of the name) and on phones it shifts so the pop-ups stay on screen */
+.shead.mt .hv{top:-20%;height:124%;object-position:100% 50%}
+@media(max-width:760px){.shead.mt .hv{top:-6%;height:112%;object-position:100% 50%}}
