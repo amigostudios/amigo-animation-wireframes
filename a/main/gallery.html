@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796152929">
+<link rel="stylesheet" href="../shared/site.css?v=1796153858">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -214,6 +214,17 @@ footer{justify-content:flex-start}
 @media(max-width:760px),(hover:none){
 .gal #pieces .piece .lab,.gal #pieces .piece .pl{display:none}
 }
+@media(min-width:761px) and (hover:hover){
+/* 12-01 (Austin: the videos need a label on hover): a caption rises in at the foot of each piece, title over client */
+.gal #pieces .piece::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(14,13,12,0),rgba(14,13,12,.78));opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.gal #pieces .piece:hover::after,.gal #pieces .piece:focus-visible::after{opacity:1}
+.gal #pieces .piece .lab{left:clamp(16px,1.6vw,26px);bottom:clamp(16px,1.6vw,24px);right:84px;max-width:none;padding:0;background:none!important;color:var(--cream)!important;display:flex;flex-direction:column;gap:4px;z-index:3;text-align:left}
+.gal #pieces .piece .lab b{font:600 clamp(17px,1.35vw,22px)/1.2 "DM Sans",system-ui,sans-serif}
+.gal #pieces .piece .lab small{font:500 12.5px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,233,218,.72)}
+.gal #pieces .piece:first-child .lab b{font-size:clamp(22px,2vw,30px)}
+.gal #pieces .piece .pl{z-index:3}
+}
+
 /* review switch between the two versions */
 .vsw{position:fixed;left:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(22,21,20,.92);box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:13px;font-weight:500}
 .vsw span{padding:0 8px 0 10px;color:var(--dim)}
@@ -232,7 +243,7 @@ footer{justify-content:flex-start}
   </div>
   <canvas id="wm" aria-hidden="true"></canvas><canvas id="tl" role="img" aria-label="The word Animation, with each letter bouncing into place on an animation timeline"></canvas>
   <div class="lead pad"><h1 id="word" aria-label="Animation">ANIMATION</h1><p>Design + Motion, San Diego</p>
-    <div class="pitch" id="say"><h2 id="line">[One line: what you make and who it is for]</h2><div><p>[Two sentences of positioning, once the name and focus are decided.]</p><a class="btn" href="#start">Start a project <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></div>
+    <div class="pitch" id="say"><h2 id="line">[What we do and who it's for]</h2><div><p>[Two sentences of positioning, once the name and focus are decided.]</p><a class="btn" href="#start">Start a project <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></div>
   <svg class="tear b" data-tear="4" aria-hidden="true"></svg>
   <div class="grainy" aria-hidden="true"></div>
 </header>
@@ -263,7 +274,7 @@ footer{justify-content:flex-start}
     <a class="door d4" href="../packages/index.html"><span class="icw" data-ic="packages" data-s="120"></span><strong>Packages</strong><small>[One line]</small><em class="pillgo"><span>See packages</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
   </div></section>
 <section id="about" aria-labelledby="a-h"><div class="head pad"><h2 id="a-h" class="rv">Our team</h2><span class="rv" style="--d:1">[Short note on the team and Oceanside]</span></div>
-  <div class="team pad"><div class="who rv"><i class="ph"><img src="../shared/media/team/austin_45.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/james.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i></i><strong>Brandon Means</strong><span>[Role]</span></div><div class="who rv" style="--d:3"><i></i><strong>Ashley Munson</strong><span>[Role]</span></div></div></section>
+  <div class="team pad"><div class="who rv"><i class="ph"><img src="../shared/media/team/austin_45.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/james.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i class="ph"><img src="../shared/media/team/brandon.jpg" alt="Brandon Means"></i><strong>Brandon Means</strong><span>[Role]</span></div><div class="who rv" style="--d:3"><i class="ph"><img src="../shared/media/team/ashley.jpg" alt="Ashley Munson"></i><strong>Ashley Munson</strong><span>[Role]</span></div></div></section>
 <section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv">Who we are</h2></div>
   <div class="story pad"><p class="big rv">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
 <section class="close" id="start" aria-labelledby="s-h"><canvas id="bigwave" aria-hidden="true"></canvas><svg class="tear t" data-tear="9" aria-hidden="true"></svg>
@@ -279,11 +290,11 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span>Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796152929"></script>
-<script src="../shared/kit.js?v=1796152929"></script>
-<script src="../shared/logos.js?v=1796152929"></script>
-<script src="../shared/viewer.js?v=1796152929"></script>
-<script src="../shared/icons.js?v=1796152929"></script>
+<script src="../shared/data.js?v=1796153858"></script>
+<script src="../shared/kit.js?v=1796153858"></script>
+<script src="../shared/logos.js?v=1796153858"></script>
+<script src="../shared/viewer.js?v=1796153858"></script>
+<script src="../shared/icons.js?v=1796153858"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -297,7 +308,8 @@ function peel(){const y=scrollY,h=hero.offsetHeight;if(y>h+80)return;const k=cla
 const HC=document.documentElement.classList,NOPHOTO=HC.contains('tilesword'),REELHERO=HC.contains('reelhero'),GAL=HC.contains('gal'),reel=$('#reel');
 /* gallery: the work sits right under the row of tiles, the client logos follow it */
 if(GAL){const w=$('#work');$('#field').after(w);document.title='Amigo Animation'}
-const field=new Kit.Field($('#kit'),{slot:reel,sleep:true,seed:11,grid:w=>{const ph=w<760;if(GAL)return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null};if(REELHERO)return ph?{C:6,R:3,B:null}:{C:12,R:2,B:null};if(!NOPHOTO)return ph?{C:6,R:6,B:{x:0,y:0,w:6,h:4}}:{C:12,R:5,B:{x:0,y:0,w:7,h:4}};
+/* 12-01 (Austin): bring back the wave tile from the first tile demo; the gallery row lists its shapes so the wave is in it (phones: 3rd tile) */
+const field=new Kit.Field($('#kit'),{slot:reel,sleep:true,seed:11,kinds:GAL?['disc','arch','wave','q1','stri','cap','zig','dn','wave','q2','ar','q4']:null,grid:w=>{const ph=w<760;if(GAL)return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null};if(REELHERO)return ph?{C:6,R:3,B:null}:{C:12,R:2,B:null};if(!NOPHOTO)return ph?{C:6,R:6,B:{x:0,y:0,w:6,h:4}}:{C:12,R:5,B:{x:0,y:0,w:7,h:4}};
   /* no-photo hero: ANIMATION is spelled in tiles above the reel (one row on desktop, two on a phone) */
   const L={},put=(str,i,j)=>[...str].forEach((c,k)=>L[(i+k)+','+j]=c);if(ph){put('ANIMA',0,0);put('TION',1,1);return{C:6,R:8,B:{x:0,y:2,w:6,h:4},letters:L}}put('ANIMATION',1,0);return{C:12,R:6,B:{x:0,y:1,w:7,h:4},letters:L}}});
 Kit.once($('#field'),()=>setTimeout(()=>field.wake(),NOPHOTO?1500:HC.contains('wordwin')?1300:HC.contains('timeline')?3000:0),.34);
@@ -384,7 +396,9 @@ Kit.once($('#clients'),el=>{const cs=getComputedStyle(el),byCol=/column/.test(cs
    through the wall, the tiles slide out of their squares and the work plays underneath */
 /* tile colors: black, white and greys only, like the tile field up top (Austin, 11-25: the mixed palette was wrong;
    match the site scheme or go B&W). [tile, shape] */
-const MIX=[['#2B2A28','#8D8983'],['#C4C0BA','#2B2A28'],['#3A3836','#C4C0BA'],['#F1EFEB','#3A3836'],['#8D8983','#1E1D1C'],['#1E1D1C','#C4C0BA'],['#55524E','#F1EFEB'],['#C4C0BA','#55524E'],['#2B2A28','#F1EFEB']];
+/* 12-01 (Austin): dark version, near-blacks and dark greys only */
+const MIX=[['#1A1918','#2E2D2B'],['#232220','#3A3836'],['#2B2A28','#1A1918'],['#1E1D1C','#33312F'],['#262523','#474542'],['#161515','#2B2A28'],['#302F2D','#1E1D1C'],['#1C1B1A','#3A3836'],['#292826','#161515']];
+$$('#pieces .piece .lab').forEach(l=>{const [t,c]=l.textContent.split(' · ');if(c)l.innerHTML=`<b>${t}</b><small>${c}</small>`});
 const pieces=$$('#pieces .piece').map((el,i)=>{const d=el.dataset,a=Kit.media(el.querySelector('canvas'),{clip:d.clip,title:d.title,credit:d.credit});return{el,a,i,p:0,wall:null}});
 function wall(P){if(still)return;const b=P.el.getBoundingClientRect(),C=Math.max(4,Math.round(b.width/Math.max(150,Math.min(210,innerWidth/8.5)))),R=Math.ceil(b.height/(b.width/C)-.02);
   if(P.wall)P.wall.remove();const w=document.createElement('span');w.className='wall';w.setAttribute('aria-hidden','true');w.style.setProperty('--c',C);w.style.setProperty('--t',(b.width/C).toFixed(2)+'px');
@@ -421,6 +435,6 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796152929"></script>
+<script src="../shared/nav.js?v=1796153858"></script>
 </body>
 </html>

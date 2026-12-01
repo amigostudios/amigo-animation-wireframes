@@ -305,3 +305,17 @@ a:hover .ic .lt{fill:var(--cream)}
 .tile.ph .phl{font-size:14px;letter-spacing:.08em;color:var(--dim)}
 .tile.ph .cap b,.tile.ph .cap span{color:var(--dim)}
 .tile.ph:hover .cap b{background-size:0 2px}
+
+/* 12-01 (Austin): the header plays the Jiffy Learning guitar chords lesson on all four specialty pages. The lesson is a
+   UI card, so it plays as a screen above the name (not under it), its edges fading into the dark header. */
+.shead.sc{min-height:0}
+.shead.sc::before{display:none}
+.shead.sc .top{order:0}
+.shead.sc .hv{order:1;position:relative;left:auto;top:auto;height:auto;width:min(calc(100% - 2 * var(--gut)),calc(54vh * 16 / 9),1040px);aspect-ratio:16/9;margin:clamp(4px,1vw,16px) auto 0;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.shead.sc .intro{order:2;margin-top:clamp(-40px,-2.4vw,-12px);padding-top:0}
+@media(max-width:760px){
+.shead.sc .hv{width:142%;max-width:none;margin:8px 0 0 -21%}
+.shead.sc .intro{margin-top:-6px}
+}

@@ -17,7 +17,8 @@ const piece=w=>`<a class="piece" href="#w-h"><span class="sh"><canvas role="img"
 function build(cfg){
   const me=ALL.find(a=>a.k===cfg.key),others=ALL.filter(a=>a.k!==cfg.key);
   document.title=me.n+' · Amigo Animation';
-  const show=SIMPLE?(cfg.show||[...cfg.work.filter(w=>w.clip),...FILL].slice(0,8)):[];
+  /* 12-01 (Austin): every piece on the specialty pages is a plain placeholder, no video, until the work is picked */
+  const show=SIMPLE?FILL:[];
   const ARR='<b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b>';
   const SEE={commercials:'See commercials',ui:'See UI work','3d':'See 3D work',packages:'See packages'};
   /* How it goes, illustrated with one real job (Hook to Wormhole, Jiffy Learning): still wireframe, storyboard panel, final render. Same as option B. */
@@ -25,10 +26,10 @@ function build(cfg){
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
   const PV=[wire,'<img src="../shared/media/process/board.jpg" alt="Storyboard panel: the wormhole" loading="lazy">','<video src="../shared/media/process/final.mp4" poster="../shared/media/process/final.jpg" muted loop playsinline preload="metadata" aria-label="Final render: the wormhole"></video>'];
   document.getElementById('page').innerHTML=`
-<header class="shead" id="top"><video class="hv" src="../shared/media/clips/starborn_bg.mp4" poster="../shared/media/clips/starborn_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+<header class="shead sc" id="top"><video class="hv" src="../shared/media/clips/chords_bg.mp4" poster="../shared/media/clips/chords_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
   <div class="top pad"><a class="logo" href="../main/index.html${Q}" aria-label="Amigo Animation home" data-logo="58"></a>
   <nav class="main" aria-label="Main"><a href="../main/index.html${Q}#work">Work</a><a href="../main/index.html${Q}#doors" aria-current="page">What we make</a><a href="../main/index.html${Q}#about">Team</a><a class="go" href="../main/index.html${Q}#start">Start a project</a></nav></div>
-  <div class="intro pad" id="intro"><h1 id="name">${cfg.title}</h1><p class="one">[One line]</p><p class="two">[Who this is for and the problem it solves, in two sentences.]</p></div>
+  <div class="intro pad" id="intro"><h1 id="name">${cfg.title}</h1><p class="two">[What we do and who it's for]</p></div>
   <svg class="tear b" data-tear="6" aria-hidden="true"></svg><div class="grainy" aria-hidden="true"></div></header>
 <main>
 ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Work</h2><span class="rv" style="--d:1">Placeholders until the pieces are picked</span></div>
@@ -49,7 +50,7 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   const nm=$('#name');nm.setAttribute('aria-label',cfg.title);nm.innerHTML=cfg.title.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' ');
   $$('#name .w>span').forEach((s,i)=>s.style.setProperty('--i',i));nm.querySelectorAll('.w>span').forEach(s=>s.style.transitionDelay=`calc(${s.style.getPropertyValue('--i')} * 45ms + .15s)`);
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{nm.classList.add('in');document.body.classList.add('go')},150));
-  /* header video: placeholder for all four (Star Born, cropped clear of its captions); it drifts slower than the page */
+  /* header video: the Jiffy Learning guitar chords lesson for all four (12-01, Austin); it drifts slower than the page */
   const hv=$('.hv'),hd=$('.shead');if(still)hv.pause();else hv.play().catch(()=>{});
   if(!still)addEventListener('scroll',()=>requestAnimationFrame(()=>{const y=scrollY;if(y<hd.offsetHeight+80)hv.style.transform=`translate3d(0,${(y*.3).toFixed(1)}px,0)`}),{passive:true});
   /* the process render plays only while it is on screen */
