@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=3">
+<link rel="stylesheet" href="board.css?v=4">
 </head>
 <body>
 <header class="bar"><div class="row">
@@ -18,15 +18,15 @@
 <div class="people" role="tablist" id="people"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="tools" id="tools"></div>
-<p class="hint"><span class="k">Click</span><span class="tp">Tap</span> a piece to play it large. <span class="k">Keys: hover a card (or in the large player) and press Y, M or N. Arrows step through in the player.</span></p>
+<p class="hint"><span class="k">Click</span><span class="tp">Tap</span> a piece to play it large. <span class="k">Keys: hover a card (or in the large player) and press Y, M or N; H toggles Home. Arrows step through in the player.</span> Turn on as many pages as a piece should show on.</p>
 <main class="grid" id="grid"></main>
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
-<script src="catalog.js?v=3"></script>
-<script src="config.js?v=3" onerror="void 0"></script>
-<script src="shared.js?v=3"></script>
-<script src="store.js?v=3"></script>
-<script src="ui.js?v=3"></script>
+<script src="catalog.js?v=4"></script>
+<script src="config.js?v=4" onerror="void 0"></script>
+<script src="shared.js?v=4"></script>
+<script src="store.js?v=4"></script>
+<script src="ui.js?v=4"></script>
 <script>
 const S = PickStore, {CAT, BY, OWN, media, len, ago, esc, sub, Viewer} = UI;
 const CATS = ['Commercial','UI','Explainer','3D','VFX','Documentary','Internal','Elements','Unsorted'];
@@ -60,16 +60,16 @@ const firstCat = () => CATS.find(c => pieces(cur.who, c).length);
 function controls(id, box){
   const c = BY[id], p = S.get(id) || {}, v = p.v || null;
   box.insertAdjacentHTML('beforeend', `<div class="vote">${[['yes','Yes'],['maybe','Maybe'],['no','No']].map(([k,l]) => `<button data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
-    <div class="place">${S.PAGES.map(pg => `<button data-p="${pg.k}" aria-pressed="${p.page===pg.k}" class="${!p.page && c.sug===pg.k ? 'sug' : ''}" title="${pg.n}">${pg.s}</button>`).join('')}<button class="home" data-home aria-pressed="${!!p.home}" title="Also show on the home page">${HOME_SVG}Home</button></div>`);
+    <div class="place" role="group" aria-label="Show on">${S.ALL.map(pg => { const on = (p.pages||[]).includes(pg.k);
+      return `<button data-p="${pg.k}" aria-pressed="${on}" class="${pg.k==='home'?'home ':''}${!(p.pages||[]).length && c.sug===pg.k ? 'sug' : ''}" title="${on?'Remove from':'Show on'} ${pg.n}">${pg.k==='home'?HOME_SVG:''}${pg.s}</button>`; }).join('')}</div>`);
   box.querySelectorAll('.vote button').forEach(b => b.onclick = e => { e.stopPropagation(); const nv = b.dataset.v; S.pick(id, {v: v === nv ? null : nv}, c.sug); });
-  box.querySelectorAll('.place [data-p]').forEach(b => b.onclick = e => { e.stopPropagation(); S.pick(id, {page: p.page === b.dataset.p ? null : b.dataset.p}); });
-  box.querySelector('[data-home]').onclick = e => { e.stopPropagation(); S.pick(id, {home: !p.home}); };
+  box.querySelectorAll('.place [data-p]').forEach(b => b.onclick = e => { e.stopPropagation(); S.pick(id, {toggle: b.dataset.p}); });
 }
 function keyVote(e, id, next){
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(), m = {y:'yes', m:'maybe', n:'no'}[k];
   if (m) { e.preventDefault(); const c = BY[id]; S.pick(id, {v: vOf(id) === m ? null : m}, c.sug); if (next) setTimeout(next, 220); }
-  if (k === 'h') { e.preventDefault(); S.pick(id, {home: !(S.get(id)||{}).home}); }
+  if (k === 'h') { e.preventDefault(); S.pick(id, {toggle: 'home'}); }
 }
 const viewCtl = {draw: (id, box) => controls(id, box), key: keyVote};
 
@@ -96,7 +96,7 @@ function fill(el){
   el.classList.toggle('no', p.v === 'no'); el.classList.toggle('yes', p.v === 'yes');
   const mb = el.querySelector('.mb'); mb.querySelector('.badge')?.remove();
   if (p.v) mb.insertAdjacentHTML('beforeend', `<span class="badge ${p.v[0]}">${p.v === 'yes' ? 'YES' : p.v === 'maybe' ? 'MAYBE' : 'NO'}</span>`);
-  const where = p.v === 'yes' ? [p.page && S.PAGE_NAME[p.page], p.home && 'Home'].filter(Boolean).join(' + ') : '';
+  const where = p.v === 'yes' ? (p.pages||[]).map(k => S.PAGE_NAME[k]).join(' + ') || 'No page yet' : '';
   el.querySelector('.by').textContent = p.v ? `${where ? where + ' · ' : ''}${p.by ? p.by + ', ' : ''}${ago(p.at)}` : (BY[id].sorted ? 'Pre-sorted in the Sorted folder' : '');
 }
 let hovered = null;
