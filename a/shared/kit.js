@@ -238,11 +238,22 @@ class Art{
 }
 
 /* Clip: a real piece of work as a muted, looping excerpt. Same play / pause shape as Art, so either can sit in a slot. */
+/* 12-02: on touch screens only one clip plays at a time, the one nearest the middle of the screen; the rest hold their still.
+   Saves phone data (only the playing clip downloads in full) and keeps a 2-up grid calm. */
+const CLIPS=[];let lead=null,leadQ=0;
+function pickLead(){leadQ=0;let best=null,bd=1e9;const mid=innerHeight/2;for(const c of CLIPS){if(!c.on||!c.seen||!c.ld)continue;const r=c.v.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=c}}if(best!==lead){lead=best;CLIPS.forEach(c=>c.sync(true))}}
+function queueLead(){if(!leadQ){leadQ=1;requestAnimationFrame(pickLead)}}
+if(touchy){addEventListener('scroll',queueLead,{passive:true});addEventListener('resize',queueLead)}
 class Clip{
-  constructor(canvas,name,opt={}){const v=this.el=this.v=document.createElement('video'),base=opt.base||'../shared/media/clips/';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload=opt.preload||'metadata';v.poster=base+name+'.jpg';v.src=base+name+'.mp4';
-    if(opt.label){v.setAttribute('role','img');v.setAttribute('aria-label',opt.label)}canvas.replaceWith(v);this.on=false;this.seen=true;
-    new IntersectionObserver(e=>{this.seen=e[0].isIntersecting;this.sync()}).observe(v)}
-  sync(){if(this.on&&this.seen&&!still)this.v.play().catch(()=>{});else this.v.pause()}
+  constructor(canvas,name,opt={}){const v=this.el=this.v=document.createElement('video'),base=opt.base||'../shared/media/clips/';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';
+    /* 12-02: lazy. The still and the video load only when the piece is within ~600 px of the screen, so a page with many pieces opens light */
+    const go=()=>{if(this.ld)return;this.ld=1;v.preload=opt.preload||'metadata';v.poster=base+name+'.jpg';v.src=base+name+'.mp4';this.sync()};
+    if(opt.label){v.setAttribute('role','img');v.setAttribute('aria-label',opt.label)}canvas.replaceWith(v);this.on=false;this.seen=false;CLIPS.push(this);
+    /* plays only while at least a third of it is on screen (12-02: keeps a 12-piece page to a few playing at once) */
+    new IntersectionObserver(e=>{this.seen=e[0].intersectionRatio>=.33;this.sync()},{threshold:[0,.33,.66]}).observe(v);
+    /* observed after the video is in the page (an observer set on a detached element never fires) */
+    if('IntersectionObserver' in window)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'600px 0px'}).observe(v);else go()}
+  sync(fromLead){if(touchy&&!fromLead){queueLead();if(lead!==this){this.v.pause();return}}if(this.on&&this.seen&&this.ld&&!still&&(!touchy||lead===this))this.v.play().catch(()=>{});else this.v.pause()}
   play(){this.on=true;this.sync()}pause(){this.on=false;this.sync()}size(){}draw(){}
 }
 /* media(canvas,item): item.clip is a real excerpt, anything else is a drawn stand-in scene */
