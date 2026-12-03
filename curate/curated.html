@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curated · Portfolio picks · Amigo Animation</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar"><div class="row">
+  <a class="brand" href="index.html"><h1>PORTFOLIO PICKS</h1><span class="el">Amigo Animation</span></a>
+  <nav class="nav"><a href="index.html">Board</a><a href="curated.html" aria-current="page">Curated</a></nav>
+  <div class="stat" id="stat"><i></i><span>Loading</span></div>
+  <button class="whob" id="whob"></button>
+</div></header>
+<p class="note" id="note"></p>
+<p class="hint" style="padding-top:14px">Every Yes, by page. Drag the handle to reorder or to move a piece to another page; drag onto Home to also feature it there. ⋯ on a row for the same moves without dragging. Home and each page fit about 10 to 12 pieces.</p>
+<main class="cols" id="cols"></main>
+<section class="trays" id="trays"></section>
+<div class="foot"><button id="copy">Copy picks as JSON</button><span id="copied"></span></div>
+<div class="menu" id="menu" role="menu"></div>
+<div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+<script src="catalog.js"></script>
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script>
+const S = PickStore, {BY, OWN, media, esc, sub, Viewer} = UI;
+const FIT = 12;
+const COLS = [{k:'home', n:'Home', url:'../a/main/'}, ...S.PAGES.map(p => ({k:p.k, n:p.n}))];
+const TRAYS = [{k:'nopage', n:'Yes, no page yet'}, {k:'maybe', n:'Maybe'}];
+const DOTS = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></g></svg>';
+
+const idsFor = k => k === 'nopage' ? Object.entries(S.state.picks).filter(([id,p]) => p.v === 'yes' && !p.page && BY[id]).map(([id]) => id)
+  : k === 'maybe' ? Object.entries(S.state.picks).filter(([id,p]) => p.v === 'maybe' && BY[id]).map(([id]) => id)
+  : S.list(k).filter(id => BY[id]);
+
+function row(id, k, i){
+  const c = BY[id];
+  const num = k === 'maybe' || k === 'nopage' ? '' : `<span class="n">${i+1}</span>`;
+  return `<div class="it" data-id="${id}"><button class="h" aria-label="Drag to reorder">${DOTS}</button>
+    <span class="th" data-play><img src="${media(id,'jpg')}" alt="" loading="lazy">${num}<span class="ow ${c.owner[0]}" title="${OWN[c.owner]}">${c.owner[0].toUpperCase()}</span></span>
+    <div class="t"><strong>${esc(c.title)}</strong><span>${esc(sub(c))}</span></div><button class="m" aria-label="Move ${esc(c.title)}" data-menu>⋯</button></div>`;
+}
+function column(def, tray){
+  const ids = idsFor(def.k);
+  const cnt = tray ? `${ids.length}` : `${ids.length} of ~${FIT}`;
+  return `<div class="col" data-k="${def.k}"><header><h2>${def.n.toUpperCase()}</h2><small class="${!tray && ids.length > FIT ? 'over' : ''}">${cnt}</small></header>
+    <div class="list" data-k="${def.k}">${ids.map((id,i) => row(id, def.k, i)).join('')}</div></div>`;
+}
+let sortables = [];
+function render(){
+  if (dragging) return;
+  sortables.forEach(s => s.destroy()); sortables = [];
+  document.getElementById('cols').innerHTML = COLS.map(d => column(d)).join('');
+  document.getElementById('trays').innerHTML = TRAYS.map(d => column(d, true)).join('');
+  document.querySelectorAll('.list').forEach(L => {
+    const k = L.dataset.k;
+    sortables.push(Sortable.create(L, {
+      group: k === 'home' ? {name:'home', put:['pg'], pull:false} : {name:'pg', put: true, pull: (to) => to.el.dataset.k === 'home' ? 'clone' : true},
+      handle: '.h', animation: 160, ghostClass: 'sortable-ghost', chosenClass: 'sortable-chosen', fallbackOnBody: true, forceFallback: false, delayOnTouchOnly: true, delay: 60,
+      onStart: () => { dragging = true; },
+      onEnd: (e) => { dragging = false; drop(e); },
+    }));
+  });
+}
+let dragging = false;
+async function drop(e){
+  const id = e.item.dataset.id, to = e.to.dataset.k, from = e.from.dataset.k;
+  const order = (L) => [...L.querySelectorAll('.it')].map(x => x.dataset.id).filter((x,i,a) => a.indexOf(x) === i);
+  const toIds = order(e.to), fromIds = order(e.from);
+  if (to !== from) {
+    if (to === 'home') await S.pick(id, {home: true});
+    else if (to === 'maybe') await S.pick(id, {v: 'maybe'});
+    else if (to === 'nopage') await S.pick(id, {v: 'yes', page: null});
+    else await S.pick(id, {page: to});
+    // Home is a copy: the piece keeps its place on its own page
+    if (to !== 'home' && from !== 'maybe' && from !== 'nopage' && from !== 'home') await S.setOrder(from, fromIds.filter(x => x !== id));
+  }
+  if (to !== 'maybe' && to !== 'nopage') await S.setOrder(to, toIds);
+  render();
+}
+
+/* ⋯ menu */
+const M = document.getElementById('menu');
+function openMenu(btn, id, k){
+  const p = S.get(id) || {};
+  const pages = S.PAGES.map(pg => `<button data-a="page" data-p="${pg.k}" ${p.v==='yes' && p.page===pg.k ? 'aria-current="true"' : ''}>${p.v==='yes' && p.page===pg.k ? '✓ ' : ''}${pg.n}</button>`).join('');
+  const list = k === 'maybe' || k === 'nopage' ? [] : idsFor(k);
+  M.innerHTML = `<small>Page</small>${pages}<button data-a="nopage">Yes, no page</button><hr>
+    <button data-a="home">${p.home ? 'Remove from Home' : 'Also feature on Home'}</button>
+    ${list.length > 1 ? `<button data-a="top">Move to top of ${k === 'home' ? 'Home' : S.PAGE_NAME[k]}</button><button data-a="bottom">Move to bottom</button>` : ''}<hr>
+    <button data-a="maybe">Back to Maybe</button><button data-a="no">Drop it (No)</button><button data-a="play">Play</button>`;
+  const r = btn.getBoundingClientRect(); M.classList.add('open');
+  const mw = M.offsetWidth, mh = M.offsetHeight;
+  M.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.right - mw)) + 'px';
+  M.style.top = (r.bottom + mh + 8 > innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + 'px';
+  M.querySelector('button').focus();
+  M.onclick = async (e) => {
+    const b = e.target.closest('button'); if (!b) return; closeMenu();
+    const a = b.dataset.a;
+    if (a === 'page') await S.pick(id, {page: b.dataset.p});
+    else if (a === 'nopage') await S.pick(id, {v:'yes', page: null});
+    else if (a === 'home') await S.pick(id, {home: !p.home});
+    else if (a === 'maybe') await S.pick(id, {v: 'maybe'});
+    else if (a === 'no') await S.pick(id, {v: 'no'});
+    else if (a === 'top' || a === 'bottom') { const l = list.filter(x => x !== id); a === 'top' ? l.unshift(id) : l.push(id); await S.setOrder(k, l); }
+    else if (a === 'play') playFrom(id, k);
+    render();
+  };
+}
+const closeMenu = () => M.classList.remove('open');
+document.addEventListener('click', e => {
+  const mb = e.target.closest('[data-menu]');
+  if (mb) { e.stopPropagation(); const it = mb.closest('.it'); openMenu(mb, it.dataset.id, it.closest('.list').dataset.k); return; }
+  if (!e.target.closest('#menu')) closeMenu();
+  const pl = e.target.closest('[data-play]');
+  if (pl) { const it = pl.closest('.it'); playFrom(it.dataset.id, it.closest('.list').dataset.k); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+addEventListener('scroll', closeMenu, {passive: true});
+function playFrom(id, k){ const l = idsFor(k); Viewer.open(l, l.indexOf(id), {draw: (x, box) => {}}); }
+
+document.getElementById('copy').onclick = async () => {
+  const out = {}; COLS.forEach(c => out[c.k] = idsFor(c.k).map(id => ({id, title: BY[id].title, client: BY[id].client, owner: BY[id].owner})));
+  try { await navigator.clipboard.writeText(JSON.stringify(out, null, 1)); document.getElementById('copied').textContent = 'Copied.'; } catch (e) { document.getElementById('copied').textContent = 'Copy blocked by the browser.'; }
+};
+S.on((st, src) => { if (src !== 'status' && src !== 'who') render(); });
+UI.statusUI(); UI.whoUI();
+S.init();
+</script>
+</body>
+</html>

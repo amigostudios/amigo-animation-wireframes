@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio picks · Amigo Animation</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar"><div class="row">
+  <a class="brand" href="index.html"><h1>PORTFOLIO PICKS</h1><span class="el">Amigo Animation</span></a>
+  <nav class="nav"><a href="index.html" aria-current="page">Board</a><a href="curated.html">Curated</a></nav>
+  <div class="stat" id="stat"><i></i><span>Loading</span></div>
+  <button class="whob" id="whob"></button>
+</div></header>
+<p class="note" id="note"></p>
+<div class="people" role="tablist" id="people"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tools" id="tools"></div>
+<p class="hint"><span class="k">Click</span><span class="tp">Tap</span> a piece to play it large. <span class="k">Keys: hover a card (or in the large player) and press Y, M or N. Arrows step through in the player.</span></p>
+<main class="grid" id="grid"></main>
+<div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
+
+<script src="catalog.js"></script>
+<script src="config.js" onerror="void 0"></script>
+<script src="shared.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script>
+const S = PickStore, {CAT, BY, OWN, media, len, ago, esc, sub, Viewer} = UI;
+const CATS = ['Commercial','UI','Explainer','3D','VFX','Documentary','Internal','Elements','Unsorted'];
+const FILT = [['all','All'],['open','Not decided'],['yes','Yes'],['maybe','Maybe'],['no','No']];
+const HOME_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+let cur = {who: 'james', cat: 'Commercial', f: 'all'};
+(function fromHash(){ const [w,c,f] = decodeURIComponent(location.hash.slice(1)).split('/'); if (OWN[w]) cur.who = w; if (c) cur.cat = c; if (f) cur.f = f; })();
+const saveHash = () => history.replaceState(null, '', '#' + [cur.who, cur.cat, cur.f].map(encodeURIComponent).join('/'));
+const pieces = (w, c) => CAT.filter(x => x.owner === w && (!c || x.cat === c));
+const vOf = id => (S.get(id) || {}).v || null;
+const pass = (id) => cur.f === 'all' || (cur.f === 'open' ? !vOf(id) : vOf(id) === cur.f);
+
+function drawHeads(){
+  const P = document.getElementById('people');
+  P.innerHTML = Object.entries(OWN).map(([k,n]) => { const all = pieces(k), done = all.filter(x => vOf(x.id)).length;
+    return `<button role="tab" aria-selected="${cur.who===k}" data-w="${k}"><h2>${n.toUpperCase()}</h2><small>${done} of ${all.length} decided</small></button>`; }).join('');
+  P.querySelectorAll('button').forEach(b => b.onclick = () => { cur.who = b.dataset.w; if (!pieces(cur.who, cur.cat).length) cur.cat = firstCat(); render(); });
+  const T = document.getElementById('tabs');
+  T.innerHTML = CATS.filter(c => pieces(cur.who, c).length).map(c => { const all = pieces(cur.who, c), done = all.filter(x => vOf(x.id)).length;
+    return `<button role="tab" aria-selected="${cur.cat===c}" data-c="${esc(c)}"><b>${esc(c)}</b><em>${done}/${all.length}</em></button>`; }).join('');
+  T.querySelectorAll('button').forEach(b => b.onclick = () => { cur.cat = b.dataset.c; render(); });
+  const all = pieces(cur.who, cur.cat), n = v => all.filter(x => vOf(x.id) === v).length;
+  const tl = document.getElementById('tools');
+  tl.innerHTML = FILT.map(([k,l]) => `<button aria-pressed="${cur.f===k}" data-f="${k}">${l}</button>`).join('') +
+    `<span class="tally"><b>${n('yes')}</b> yes · <b>${n('maybe')}</b> maybe · <b>${n('no')}</b> no</span>`;
+  tl.querySelectorAll('button').forEach(b => b.onclick = () => { cur.f = b.dataset.f; render(); });
+}
+const firstCat = () => CATS.find(c => pieces(cur.who, c).length);
+
+/* vote + place controls, used on cards and in the viewer */
+function controls(id, box){
+  const c = BY[id], p = S.get(id) || {}, v = p.v || null;
+  box.insertAdjacentHTML('beforeend', `<div class="vote">${[['yes','Yes'],['maybe','Maybe'],['no','No']].map(([k,l]) => `<button data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
+    <div class="place">${S.PAGES.map(pg => `<button data-p="${pg.k}" aria-pressed="${p.page===pg.k}" class="${!p.page && c.sug===pg.k ? 'sug' : ''}" title="${pg.n}">${pg.s}</button>`).join('')}<button class="home" data-home aria-pressed="${!!p.home}" title="Also show on the home page">${HOME_SVG}Home</button></div>`);
+  box.querySelectorAll('.vote button').forEach(b => b.onclick = e => { e.stopPropagation(); const nv = b.dataset.v; S.pick(id, {v: v === nv ? null : nv}, c.sug); });
+  box.querySelectorAll('.place [data-p]').forEach(b => b.onclick = e => { e.stopPropagation(); S.pick(id, {page: p.page === b.dataset.p ? null : b.dataset.p}); });
+  box.querySelector('[data-home]').onclick = e => { e.stopPropagation(); S.pick(id, {home: !p.home}); };
+}
+function keyVote(e, id, next){
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(), m = {y:'yes', m:'maybe', n:'no'}[k];
+  if (m) { e.preventDefault(); const c = BY[id]; S.pick(id, {v: vOf(id) === m ? null : m}, c.sug); if (next) setTimeout(next, 220); }
+  if (k === 'h') { e.preventDefault(); S.pick(id, {home: !(S.get(id)||{}).home}); }
+}
+const viewCtl = {draw: (id, box) => controls(id, box), key: keyVote};
+
+function card(c){
+  const el = document.createElement('article'); el.className = 'card'; el.dataset.id = c.id; el.tabIndex = 0;
+  el.innerHTML = `<button class="mb" aria-label="Play ${esc(c.title)} large"><img loading="lazy" src="${media(c.id,'jpg')}" alt=""><span class="len">${len(c.dur)}</span></button>
+    <div class="info"><strong>${esc(c.title)}</strong><span>${esc(sub(c))}</span></div><div class="ctl"></div><div class="by"></div>`;
+  const mb = el.querySelector('.mb');
+  mb.onclick = () => { const ids = [...document.querySelectorAll('#grid .card')].map(x => x.dataset.id); Viewer.open(ids, ids.indexOf(c.id), viewCtl); };
+  if (matchMedia('(hover:hover)').matches) {
+    mb.addEventListener('pointerenter', () => { let v = mb.querySelector('video');
+      if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = media(c.id,'mp4'); mb.insertBefore(v, mb.querySelector('.len')); v.addEventListener('playing', () => v.classList.add('on')); }
+      v.play().catch(()=>{}); });
+    mb.addEventListener('pointerleave', () => { const v = mb.querySelector('video'); if (v) { v.pause(); } });
+  }
+  el.addEventListener('pointerenter', () => hovered = c.id);
+  el.addEventListener('focus', () => hovered = c.id);
+  fill(el);
+  return el;
+}
+function fill(el){
+  const id = el.dataset.id, p = S.get(id) || {}, box = el.querySelector('.ctl');
+  box.innerHTML = ''; controls(id, box);
+  el.classList.toggle('no', p.v === 'no'); el.classList.toggle('yes', p.v === 'yes');
+  const mb = el.querySelector('.mb'); mb.querySelector('.badge')?.remove();
+  if (p.v) mb.insertAdjacentHTML('beforeend', `<span class="badge ${p.v[0]}">${p.v === 'yes' ? 'YES' : p.v === 'maybe' ? 'MAYBE' : 'NO'}</span>`);
+  const where = p.v === 'yes' ? [p.page && S.PAGE_NAME[p.page], p.home && 'Home'].filter(Boolean).join(' + ') : '';
+  el.querySelector('.by').textContent = p.v ? `${where ? where + ' · ' : ''}${p.by ? p.by + ', ' : ''}${ago(p.at)}` : (BY[id].sorted ? 'Pre-sorted in the Sorted folder' : '');
+}
+let hovered = null;
+document.addEventListener('keydown', e => { if (document.querySelector('.vw.open') || !hovered) return; const el = document.querySelector(`.card[data-id="${hovered}"]`); if (el && (el.matches(':hover') || el === document.activeElement)) keyVote(e, hovered); });
+
+function render(){
+  saveHash(); drawHeads();
+  const G = document.getElementById('grid'); G.innerHTML = '';
+  const list = pieces(cur.who, cur.cat).filter(c => pass(c.id));
+  if (!list.length) { G.innerHTML = `<p class="empty">Nothing here with this filter.</p>`; return; }
+  list.forEach(c => G.appendChild(card(c)));
+}
+S.on((st, src) => {
+  if (src === 'status' || src === 'who') return;
+  if (src === 'init') return render();
+  document.querySelectorAll('#grid .card').forEach(fill); drawHeads();
+});
+UI.statusUI(); UI.whoUI();
+S.init();
+</script>
+</body>
+</html>
