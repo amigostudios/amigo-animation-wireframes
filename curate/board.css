@@ -182,6 +182,24 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 .rn .row button.go{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
 .rn .row [data-r]{margin-right:auto}
 .rn .row{background:none;padding:0;max-width:none;border-radius:0;text-align:right}
+/* 12-03: details dialog: description + the logo shown on the Home grid */
+.rn form{max-width:560px;max-height:calc(100dvh - 40px);overflow:auto}
+.rn label small,.rn legend small{color:var(--mute)}
+.rn textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#111;color:var(--ink);font:inherit;font-size:15px;line-height:1.45;resize:vertical}
+.rn textarea:focus{outline:none;border-color:#888}
+.rn .lgs{border:0;padding:0;margin:14px 0 0;min-width:0}.rn .lgs legend{font-size:12px;color:var(--dim);padding:0;margin-bottom:6px}
+.rn .lgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;background:none;padding:0;max-width:none;border-radius:0;text-align:center}
+.rn .lgg em{grid-column:1/-1;color:var(--mute);font-size:13px;font-style:normal;text-align:left}
+.rn .lgo{display:grid;grid-template-rows:44px auto;place-items:center;gap:4px;width:auto;margin:0;padding:8px 6px 6px;border-radius:8px;border:1px solid var(--line);background:#0e0d0c;color:#f1efeb;font-size:11px}
+.rn .lgo:hover{background:#1a1918;color:#fff;border-color:#777}
+.rn .lgo[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.rn .lgo svg{max-width:74px;max-height:34px;width:auto;height:34px}
+.rn .lgo small{color:var(--dim);font-size:10.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt{font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:11px;line-height:1.1;max-width:100%;max-height:2.2em;overflow:hidden;display:block;text-align:center}
+.vw .vi p.ds{margin:8px auto 0;max-width:62ch;color:var(--dim);font-size:14px;line-height:1.45;white-space:pre-line}
+/* Curated: the logo each Home piece rests on */
+.it .lgm{flex:none;width:44px;height:26px;display:grid;place-items:center;color:var(--ink);opacity:.85}
+.it .lgm svg{max-width:44px;max-height:22px;width:auto;height:22px}.it .lgm .lt{font-size:8px;letter-spacing:.04em}
 
 /* 12-02: All tab, category headings in the grid */
 .grid h3.sec{grid-column:1/-1;margin:14px 0 -6px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}

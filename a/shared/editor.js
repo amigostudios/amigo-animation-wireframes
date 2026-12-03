@@ -1,13 +1,13 @@
 /* 12-02: edit mode for the site (loaded by edits.js when a page is opened with ?edit; stays on while you move between pages, Done turns it off).
    Click any outlined text to change it (Enter or click away saves, Esc cancels, empty = back to the original).
-   Header video and How it goes pictures: pick any piece from the portfolio picks board. Team: photo, name, role, order, add, remove.
+   Header video and How it goes pictures: pick any piece from the portfolio picks board. Team: photo, name, role, order, main or extended team, add, remove.
    Saves to the shared database with the team passcode (the same one as the picks board, remembered on this device). */
 (function () {
   'use strict';
   const E = window.SiteEdits; if (!E || window.SiteEditor) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = E.esc, CODE = 'amigo-picks-code', who = () => localStorage.getItem('amigo-picks-who') || '';
-  const PAGE = { home: 'Home', commercials: 'Commercials', ui: 'UI and explainers', '3d': '3D', packages: 'Packages' };
+  const PAGE = { home: 'Home', commercials: 'Commercials, Docs & Ads', ui: 'UI & Explainers', '3d': '3D & VFX', internal: 'Internal', packages: 'Packages' };
 
   const css = `
 html.sed [data-ed],html.sed [data-pn],html.sed [data-tm]{outline:1.5px dashed rgba(255,255,255,.45);outline-offset:3px;cursor:text;border-radius:2px}
@@ -182,16 +182,20 @@ html.sed .nh.away{transform:none!important}
   }
   function decorate() {
     const box = $('#team'); if (!box) return;
-    $$('.who', box).forEach((w, i) => {
-      w.dataset.i = i;
+    const w2 = $('#team2'); if (w2) w2.hidden = false;   // edit mode: the extended row shows even when empty
+    const t0 = team(), same = (j, i) => j >= 0 && j < t0.length && !!t0[j].ext === !!t0[i].ext;
+    const near = (i, d) => { let j = i + d; while (j >= 0 && j < t0.length && !same(j, i)) j += d; return same(j, i) ? j : -1; };
+    /* 12-03: the main team sits in #team, the extended team (ext: true) in #team2row; one list, one order */
+    $$('#team .who, #team2row .who').forEach((w, k) => {
+      const i = w.dataset.i != null && w.dataset.i !== '' ? +w.dataset.i : k; w.dataset.i = i;
       if (!$('[data-tm]', w)) { const s = $('strong', w), r = $('span', w); if (s) s.dataset.tm = 'name'; if (r) r.dataset.tm = 'role'; }
       if ($('.sedtm', w)) return;
-      const n = $$('.who', box).length;
-      w.insertAdjacentHTML('beforeend', `<div class="sedtm"><button type="button" class="sedbtn" data-a="photo">Photo</button><button type="button" class="sedbtn" data-a="up" aria-label="Move earlier"${i ? '' : ' disabled'}>←</button><button type="button" class="sedbtn" data-a="down" aria-label="Move later"${i < n - 1 ? '' : ' disabled'}>→</button><button type="button" class="sedbtn" data-a="pos" aria-label="Move the photo framing">Frame</button><button type="button" class="sedbtn" data-a="rm">Remove</button></div>`);
+      const ext = !!(t0[i] && t0[i].ext);
+      w.insertAdjacentHTML('beforeend', `<div class="sedtm"><button type="button" class="sedbtn" data-a="photo">Photo</button><button type="button" class="sedbtn" data-a="up" aria-label="Move earlier"${near(i, -1) < 0 ? ' disabled' : ''}>←</button><button type="button" class="sedbtn" data-a="down" aria-label="Move later"${near(i, 1) < 0 ? ' disabled' : ''}>→</button><button type="button" class="sedbtn" data-a="pos" aria-label="Move the photo framing">Frame</button><button type="button" class="sedbtn" data-a="tier" title="${ext ? 'Show with the main team' : 'Show in the smaller extended team row'}">${ext ? 'Main team' : 'Extended'}</button><button type="button" class="sedbtn" data-a="rm">Remove</button></div>`);
       $$('.sedtm button', w).forEach(b => b.onclick = async e => {
         e.stopPropagation(); const t = team(), a = b.dataset.a;
-        if (a === 'up' && i) { [t[i - 1], t[i]] = [t[i], t[i - 1]]; return saveTeam(t); }
-        if (a === 'down' && i < t.length - 1) { [t[i + 1], t[i]] = [t[i], t[i + 1]]; return saveTeam(t); }
+        if (a === 'up' || a === 'down') { const j = near(i, a === 'up' ? -1 : 1); if (j < 0) return; [t[j], t[i]] = [t[i], t[j]]; return saveTeam(t); }
+        if (a === 'tier') { if (t[i].ext) delete t[i].ext; else t[i].ext = true; status(`${t[i].name || 'Moved'}: ${t[i].ext ? 'extended' : 'main'} team`); return saveTeam(t); }
         if (a === 'rm') { if (!confirm(`Remove ${t[i].name || 'this person'} from the team?`)) return; t.splice(i, 1); return saveTeam(t); }
         if (a === 'pos') { const P = [0, 25, 50, 75, 100], p = t[i].pos == null ? 49 : t[i].pos; t[i].pos = P[(P.findIndex(x => x > p) + 5) % 5]; status(`Photo framing: ${['top', 'upper', 'middle', 'lower', 'bottom'][P.indexOf(t[i].pos)]}`); return saveTeam(t); }
         if (a === 'photo') {
@@ -216,7 +220,7 @@ html.sed .nh.away{transform:none!important}
   }
   decorate();
   /* the team can be redrawn by a fresh load from the database: put the controls back */
-  const tb = $('#team'); if (tb) new MutationObserver(() => { if (!$('.sedtm', tb) || !$('.sedadd', tb)) decorate(); }).observe(tb, { childList: true });
-  status(location.pathname.includes('/main/') ? 'Click any outlined text to change it. Team controls are under each person.' : 'Click any outlined text to change it.');
+  [$('#team'), $('#team2row')].forEach(tb => { if (tb) new MutationObserver(() => { if ($$('.who', tb).some(w => !$('.sedtm', w)) || !$('.sedadd', $('#team'))) decorate(); }).observe(tb, { childList: true }); });
+  status(location.pathname.includes('/team/') ? 'Click any outlined text to change it. Team controls are under each person.' : 'Click any outlined text to change it.');
   window.SiteEditor = { save };
 })();

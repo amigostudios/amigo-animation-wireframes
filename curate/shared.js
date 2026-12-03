@@ -33,7 +33,10 @@
     p.forEach(r => picks[r.id] = { v: r.v, pages: r.pages || [r.home ? 'home' : null, r.page].filter(Boolean), by: r.by, at: +r.at });
     o.forEach(r => order[r.k] = r.ids || []);
     const names = {}; (n || []).forEach(r => names[r.id] = { title: r.title || '', client: r.client || '', by: r.by, at: +r.at });
-    return { picks, order, names };
+    /* 12-03: logo choice + description per piece, rows of the site table (optional: an error leaves them empty) */
+    const meta = {}; ((await fetch(`${C.url}/rest/v1/site?select=k,v&or=(k.like.logo.*,k.like.desc.*)`, { headers: H }).then(r => r.ok ? r.json() : []).catch(() => [])) || [])
+      .forEach(r => { if (typeof r.v === 'string' && /^(logo|desc)\./.test(r.k)) meta[r.k] = r.v; });
+    return { picks, order, names, meta };
   }
   let pending = 0, last = '';
   window.PICKS_BACKEND = {
@@ -41,6 +44,7 @@
     load: async () => { const s = await load(); last = JSON.stringify(s); return s; },
     async savePick(id, p) { pending++; try { await write('save_pages', { p_id: id, p_v: p ? p.v : null, p_pages: p ? p.pages : [], p_by: p ? p.by || '' : '' }); } finally { pending--; } },
     async saveName(id, nm) { pending++; try { await write('save_name', { p_id: id, p_title: nm ? nm.title : '', p_client: nm ? nm.client : '', p_by: nm ? nm.by || '' : '' }); } finally { pending--; } },
+    async saveSite(k, v) { pending++; try { await write('save_site', { p_k: k, p_v: v == null ? null : v, p_by: (localStorage.getItem('amigo-picks-who') || '') }); } finally { pending--; } },
     async saveOrder(k, ids) { pending++; try { await write('save_order', { p_k: k, p_ids: ids }); } finally { pending--; } },
     watch(cb) {
       const tick = async () => {

@@ -1,10 +1,10 @@
 /* 12-02: site edits, made on the site itself (open any page with ?edit; the board links to it).
    Stored in the shared database (table `site`, one row per setting, written through save_site with the team passcode):
      copy.<key>   text for every element marked data-ed="<key>" (same key = same text on every page)
-     name.<k>     page name (k = commercials | ui | 3d | packages) for every data-pn="<k>": menus, What we make, Other specialties
-     header.<k>   piece id from the picks board, played as the header video (k = home | commercials | ui | 3d | packages)
+     name.<k>     page name (k = commercials | ui | 3d | internal; packages unlinked since 12-03) for every data-pn="<k>": menus, What we make, Other specialties
+     header.<k>   piece id from the picks board, played as the header video (k = home | commercials | ui | 3d | internal)
      how.media.N  piece id shown for How it goes step N (shared by the four specialty pages)
-     team         [{name, role, photo}] ; photo is a path or the key of a photo.<id> row (a resized JPEG as a data URL)
+     team         [{name, role, photo, pos, ext}] ; ext = the smaller extended team row; photo is a path or the key of a photo.<id> row (a resized JPEG as a data URL)
    No row = the page as built. The last edits seen are kept on this device, so repeat visits show them at once.
    ?noedits shows the page as built. */
 (function () {
@@ -90,22 +90,29 @@
       const v = f.querySelector('video'); if (v && !(window.Kit && Kit.still)) v.play().catch(() => {});
     });
   }
+  /* 12-03: two rows. #team = the main team (big portraits), #team2row = the extended team (small, brought in as needed).
+     One list in the database; a person with ext: true shows in the extended row. #team2 hides when that row is empty. */
   let teamOrig = null;
   function teamFromPage() {
-    const box = document.createElement('div'); box.innerHTML = teamOrig || '';
-    return [...box.querySelectorAll('.who')].map(w => ({ name: (w.querySelector('strong') || {}).textContent || '', role: (w.querySelector('span') || {}).textContent || '', photo: (w.querySelector('img') || { getAttribute: () => '' }).getAttribute('src') || '' }));
+    return (teamOrig || []).flatMap((h, x) => { const box = document.createElement('div'); box.innerHTML = h || '';
+      return [...box.querySelectorAll('.who')].map(w => Object.assign({ name: (w.querySelector('strong') || {}).textContent || '', role: (w.querySelector('span') || {}).textContent || '', photo: (w.querySelector('img') || { getAttribute: () => '' }).getAttribute('src') || '' }, x ? { ext: true } : {})); });
   }
   const photoSrc = p => !p ? '' : /^photo\./.test(p) ? (str(D[p]) || '') : p;
   function applyTeam() {
     const box = document.getElementById('team'); if (!box) return;
-    if (teamOrig == null) teamOrig = box.innerHTML;
+    const row2 = document.getElementById('team2row'), wrap2 = document.getElementById('team2');
+    if (teamOrig == null) teamOrig = [box.innerHTML, row2 ? row2.innerHTML : ''];
     const t = Array.isArray(D.team) ? D.team : null;
-    const sig = t ? JSON.stringify(t.map(m => [m.name, m.role, m.photo, m.pos, photoSrc(m.photo).length])) : '';
-    if ((box.dataset.sig || '') === sig && !box.dataset.force) return;
+    const show2 = () => { if (wrap2) wrap2.hidden = !(row2 && row2.querySelector('.who')) && !document.documentElement.classList.contains('sed'); };
+    const sig = t ? JSON.stringify(t.map(m => [m.name, m.role, m.photo, m.pos, !!m.ext, photoSrc(m.photo).length])) : '';
+    if ((box.dataset.sig || '') === sig && !box.dataset.force) { show2(); return; }
     box.dataset.sig = sig; delete box.dataset.force;
-    if (!t) { box.innerHTML = teamOrig; box.querySelectorAll('.rv').forEach(e => e.classList.add('in')); return; }
-    box.innerHTML = t.map((m, i) => { const src = photoSrc(m.photo);
-      return `<div class="who rv in" data-i="${i}"><i class="${src ? 'ph' : ''}">${src ? `<img src="${esc(src)}" alt="${esc(m.name || '')}"${m.pos == null ? '' : ` style="object-position:50% ${+m.pos}%"`}>` : ''}</i><strong data-tm="name">${esc(m.name || '')}</strong><span data-tm="role">${esc(m.role || '')}</span></div>`; }).join('');
+    if (!t) { box.innerHTML = teamOrig[0]; if (row2) row2.innerHTML = teamOrig[1]; [box, row2].forEach(b => b && b.querySelectorAll('.rv').forEach(e => e.classList.add('in'))); show2(); return; }
+    const card = (m, i) => { const src = photoSrc(m.photo);
+      return `<div class="who rv in" data-i="${i}"><i class="${src ? 'ph' : ''}">${src ? `<img src="${esc(src)}" alt="${esc(m.name || '')}"${m.pos == null ? '' : ` style="object-position:50% ${+m.pos}%"`}>` : ''}</i><strong data-tm="name">${esc(m.name || '')}</strong><span data-tm="role">${esc(m.role || '')}</span></div>`; };
+    box.innerHTML = t.map((m, i) => (m.ext && row2) ? '' : card(m, i)).join('');
+    if (row2) row2.innerHTML = t.map((m, i) => m.ext ? card(m, i) : '').join('');
+    show2();
   }
   function apply() {
     applyText('[data-ed]', el => 'copy.' + el.dataset.ed);

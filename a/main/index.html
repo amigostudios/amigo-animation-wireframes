@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796333533">
+<link rel="stylesheet" href="../shared/site.css?v=1796336434">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -67,24 +67,12 @@
 .d3 i{border-radius:50%}.d3:hover i,.d3.tick i{border-radius:0 60px 60px 60px;transform:rotate(90deg)}
 .d4 i{border-radius:0 100% 0 0}.d4:hover i,.d4.tick i{border-radius:60px 60px 0 0;transform:scale(.92)}
 .door.tick i{background:var(--cream)}
-/* team: a head and shoulders from two kit shapes */
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-.who{min-width:0}.who i{display:block;aspect-ratio:4/5;background:var(--raise);position:relative;overflow:hidden}
-.who i::before{content:"";position:absolute;left:31%;right:31%;top:20%;aspect-ratio:1;border-radius:50%;background:#55524E;transition:background .2s,transform .55s var(--spring)}
-.who i::after{content:"";position:absolute;left:14%;right:14%;top:58%;bottom:0;border-radius:999px 999px 0 0;background:#474542;transition:background .2s,transform .55s var(--spring);transform-origin:50% 100%}
-.who:hover i::before{background:var(--cream);transform:translateY(-6%) scale(1.08)}.who:hover i::after{background:var(--terra);transform:scaleY(1.06)}
-.who i.ph::before,.who i.ph::after{display:none}
-.who img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92);transition:filter .35s,transform .7s var(--out)}
-.who:hover img{filter:none;transform:scale(1.04)}
-.who strong{display:block;margin-top:12px}.who span{color:var(--dim)}
-/* 12-03: a small team (1 to 3 people) stops being a half-empty row of four: two or three across, and on wide screens the heading sits beside the portraits */
-@media(min-width:761px){#team:not(:has(>.who:nth-of-type(4))){grid-template-columns:repeat(2,minmax(0,1fr))}#team:has(>.who:nth-of-type(3)):not(:has(>.who:nth-of-type(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){#about:not(:has(>#team>.who:nth-of-type(4))){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
-#about:not(:has(>#team>.who:nth-of-type(4)))>.head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding-right:32px;position:sticky;top:0}
-#about:not(:has(>#team>.who:nth-of-type(4)))>.head>span{max-width:34ch}
-#about>#team:not(:has(>.who:nth-of-type(4))){padding-left:0;padding-top:clamp(56px,7vw,96px)}}
+/* 12-03 (Austin): the team moved to its own page, team/index.html, and its CSS with it */
 /* contact: the wave breaks over the tear into the ocean */
-.close{position:relative;margin-top:clamp(70px,8vw,120px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#10181A url(../shared/media/ocean.jpg) center 70%/cover no-repeat;isolation:isolate}
+.close{position:relative;margin-top:clamp(70px,8vw,120px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#10181A;isolation:isolate}
+/* 12-03 parallax: the ocean photo sits in its own taller layer and drifts slower than the page (sea() below) */
+.close .cbg{position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none}
+.close .cbg i{position:absolute;left:0;right:0;top:-18%;bottom:-18%;background:url(../shared/media/ocean.jpg) center 70%/cover no-repeat;will-change:transform}
 .close::before{content:"";position:absolute;inset:0;background:rgba(16,24,26,.3);z-index:-1}
 /* wave parked 11-23 at Austin's request: remove display:none (and restore the taller margin-top on .close) to bring it back */
 #bigwave{display:none;position:absolute;left:14%;bottom:calc(100% - clamp(34px,5vw,70px));width:clamp(300px,36vw,540px);aspect-ratio:3/2;z-index:3;pointer-events:none}
@@ -109,7 +97,6 @@ form .btn{align-self:flex-start}
 .doors{grid-template-columns:minmax(0,1fr)}.door{flex-direction:row;flex-wrap:wrap;align-items:center;min-height:120px;border-right:0;border-bottom:1px solid var(--line);padding:16px var(--gutr) 16px var(--gut);gap:6px 16px}.door i{width:64px;height:64px;margin:0}.door:last-child{border-bottom:0}
 .d1 i{border-radius:32px 32px 0 0}.d1:hover i,.d1.tick i{border-radius:32px}.d2 i{height:32px;margin-top:0;border-radius:32px}.d2:hover i,.d2.tick i{height:64px}.d3:hover i,.d3.tick i{border-radius:0 32px 32px 32px}.d4:hover i,.d4.tick i{border-radius:32px 32px 0 0}
 .door strong{flex:1 1 50%}.door small{flex:1 1 100%;order:3}.door em{order:4;flex:1 1 100%;margin-top:0}
-.team{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
 .close{grid-template-columns:minmax(0,1fr);margin-top:60px}.close h2{padding-bottom:50px;padding-top:70px}form{padding-top:40px}
 #bigwave{left:2%;width:310px}
 }
@@ -162,10 +149,8 @@ nav.main a.go::after{display:none}nav.main a.go:hover{background:var(--terra);co
 .door em.pillgo .ar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--night);transition:transform .4s var(--spring),background .22s,color .22s}
 .door em.pillgo svg{transition:none}.door:hover em svg{transform:none}
 .door:hover em.pillgo{background:var(--cream);color:var(--night);border-color:var(--cream)}.door:hover em.pillgo .ar{background:var(--night);color:var(--cream);transform:translateX(4px)}
-/* team: Austin framed on his face */
-.who i.ph{display:block}
-.who img.face{object-fit:fill}
-/* who we are */
+/* who we are (12-03: with the team on its own page, the heading carries a button to it) */
+#who .head{align-items:center}#who .head>a.meet{color:var(--ink);text-decoration:none}
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4vw,72px);border-top:1px solid var(--line);padding-top:clamp(28px,3vw,44px);align-items:start}
 .story .big{font-size:clamp(24px,2.3vw,34px);line-height:1.28;max-width:24em;text-wrap:pretty}
 .story .cols{display:grid;gap:18px;color:var(--dim)}.story .cols p{text-wrap:pretty}
@@ -235,14 +220,38 @@ footer{justify-content:flex-start}
 .gal #pieces .piece .lab small{font:500 12.5px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,233,218,.72)}
 .gal #pieces .piece:first-child .lab b{font-size:clamp(22px,2vw,30px)}
 .gal #pieces .piece .pl{z-index:3}
-/* 12-02: live picks (any count). Undo the 7-piece rule, then close the last row */
+}
+/* 12-02: live picks (any count). Undo the 7-piece rule, then close the last row
+   (12-03: moved out of the desktop-hover block above, where the phone rule could never apply) */
 #pieces.wait{opacity:0}#pieces{transition:opacity .35s}
 @media(min-width:761px){.gal #pieces.picked .piece:nth-child(7){grid-column:auto;aspect-ratio:16/10}
 .gal #pieces.picked.r1 .piece:last-child:not(:first-child){grid-column:1 / -1;aspect-ratio:21/9}
 .gal #pieces.picked.r2 .piece:last-child{grid-column:span 2;aspect-ratio:auto}}
 @media(max-width:760px){.gal #pieces.picked.podd .piece:last-child:not(:first-child){grid-column:span 12;aspect-ratio:16/10}}
+/* 12-03 (partner feedback: the gallery was a lot): every piece rests frozen as a logo state, the client logo over a dark,
+   soft, greyscale still. Hover (or keyboard focus) clears the still and plays the piece; click opens the viewer. Phones: the
+   logo state only, a tap opens the viewer. No tile wall any more. Logos: shared/logo-match.js, chosen on the picks board. */
+#pieces .piece{background:#0E0D0C}
+#pieces .piece .sh img.still,#pieces .piece .sh video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;scale:1}
+#pieces .piece .sh img.still{filter:grayscale(1) brightness(.34) blur(5px);transform:scale(1.08);opacity:0;transition:filter .55s var(--out),transform .9s var(--out),opacity .8s var(--out)}
+#pieces .piece .sh video{opacity:0;transition:opacity .4s,transform .7s var(--out)}
+#pieces .piece.in .sh img.still{opacity:1}
+#pieces .piece.live .sh img.still{filter:none;transform:none}
+#pieces .piece.playing .sh video{opacity:1}
+#pieces .piece .sh::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(14,13,12,0) 35%,rgba(14,13,12,.45));transition:opacity .4s;pointer-events:none}
+#pieces .piece.live .sh::after{opacity:0}
+.piece .mark{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:0 10%;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .8s var(--out);--mk:clamp(40px,3.9vw,64px)}
+.piece.in .mark{opacity:1;transform:none;transition-delay:.12s}
+.piece.in.live .mark{opacity:0;transform:scale(1.05);transition-delay:0s;transition-duration:.3s,.5s}
+.piece .mark>svg{display:block;width:calc(var(--mk) * var(--lw,1));max-width:100%;max-height:42%;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.piece .mark .tx{font:400 clamp(24px,2.5vw,42px)/.98 Oaxaca,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:center;text-wrap:balance;max-width:14ch;max-height:2.94em;overflow:hidden;display:block}
+.piece .mark .tx .wd{display:inline-block;white-space:nowrap}
+#pieces .piece:first-child .mark{--mk:clamp(64px,6.6vw,112px)}#pieces .piece:first-child .mark .tx{font-size:clamp(34px,4.4vw,74px)}
+@media(min-width:761px){#pieces .piece:first-child .sh img.still{filter:grayscale(1) brightness(.3) blur(10px)}#pieces .piece.live:first-child .sh img.still{filter:none}}
+@media(max-width:760px){.piece .mark{--mk:clamp(30px,9vw,44px)}.piece .mark .tx{font-size:clamp(17px,5vw,24px)}#pieces .piece:first-child .mark{--mk:clamp(48px,15vw,70px)}#pieces .piece:first-child .mark .tx{font-size:clamp(26px,8vw,38px)}
+#pieces.podd .piece:last-child:not(:first-child) .mark{--mk:clamp(48px,15vw,70px)}}
+@media(prefers-reduced-motion:reduce){#pieces .piece .sh img.still,.piece .mark{transition-duration:.2s;transform:none}}
 
-}
 
 /* review switch between the two versions */
 .vsw{position:fixed;left:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(22,21,20,.92);box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:13px;font-weight:500}
@@ -251,6 +260,13 @@ footer{justify-content:flex-start}
 .vsw a:hover{background:#34322F}
 .vsw a.on{background:var(--cream);color:var(--night)}
 @media(max-width:760px){.door .icw svg{width:64px;height:64px}}
+/* 12-03 morph band: the page closes the way it opens, mirrored (tiles, torn edge, ocean). Gallery only. Same 12 / 6
+   module as the top row; a strip of ground under the tiles keeps the torn edge from touching them, like the gap under
+   the header's tear. Its height is reserved before the script sizes it, so nothing below moves. */
+.mband{margin-top:clamp(80px,9vw,136px);padding-bottom:clamp(10px,1.5vw,22px)}
+.mband>canvas.kit{aspect-ratio:12/1}
+.mband+.close{margin-top:0}
+@media(max-width:760px){.mband{margin-top:64px}.mband>canvas.kit{aspect-ratio:6/1}}
 </style>
 </head>
 <body>
@@ -258,7 +274,7 @@ footer{justify-content:flex-start}
   <div class="bg" aria-hidden="true"></div>
   <div class="top pad">
     <a class="logo" href="#top" aria-label="Amigo home" data-logo="58"></a><span class="tag el">Design + motion, Oceanside CA</span>
-    <nav class="main" aria-label="Main"><a href="#work" style="--i:0">Work</a><a href="#doors" style="--i:1">What we make</a><a href="#about" style="--i:2">Team</a><a href="#start" class="go" style="--i:3">Start a project</a></nav>
+    <nav class="main" aria-label="Main"><a href="#work" style="--i:0">Work</a><a href="#doors" style="--i:1">What we make</a><a href="../team/index.html" style="--i:2">Team</a><a href="#start" class="go" style="--i:3">Start a project</a></nav>
   </div>
   <canvas id="wm" aria-hidden="true"></canvas><canvas id="tl" role="img" aria-label="The word Animation, with each letter bouncing into place on an animation timeline"></canvas>
   <div class="lead pad"><h1 id="word" aria-label="Animation" data-ed="home.word" data-fx="letters">ANIMATION</h1><p data-ed="home.sub">Design + Motion, San Diego</p>
@@ -288,21 +304,20 @@ footer{justify-content:flex-start}
   </div></section>
 <section id="doors" aria-labelledby="d-h"><div class="head pad"><h2 id="d-h" class="rv" data-ed="home.make">What we make</h2></div>
   <div class="doors" id="doorrow">
-    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See commercials</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI and explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See UI work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See 3D work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d4" href="../packages/index.html"><span class="icw" data-ic="packages" data-s="120"></span><strong data-pn="packages">Packages</strong><small data-ed="line.packages">[One line]</small><em class="pillgo"><span data-ed="see.packages">See packages</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials, Docs &amp; Ads</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See commercials</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI &amp; Explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See UI work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D &amp; VFX</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See 3D work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d4" href="../internal/index.html"><span class="icw" data-ic="internal" data-s="120"></span><strong data-pn="internal">Internal</strong><small data-ed="line.internal">[One line]</small><em class="pillgo"><span data-ed="see.internal">See internal work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
   </div></section>
-<section id="about" aria-labelledby="a-h"><div class="head pad"><h2 id="a-h" class="rv" data-ed="team.h">Our team</h2><span class="rv" style="--d:1" data-ed="team.note">[Short note on the team and Oceanside]</span></div>
-  <div class="team pad" id="team"><div class="who rv"><i class="ph"><img src="../shared/media/team/austin_shop.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/james_door2.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div></div></section>
-<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2></div>
+<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2><a class="meet rv" style="--d:1" href="../team/index.html"><em class="pillgo"><span data-ed="who.meet">Meet the team</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a></div>
   <div class="story pad"><p class="big rv" data-ed="who.big">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1" data-ed="who.c1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2" data-ed="who.c2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
-<section class="close" id="start" aria-labelledby="s-h"><canvas id="bigwave" aria-hidden="true"></canvas><svg class="tear t" data-tear="9" aria-hidden="true"></svg>
+<section class="field mband" id="mband" aria-hidden="true"><canvas class="kit" id="mkit"></canvas><div class="grainy"></div></section>
+<section class="close" id="start" aria-labelledby="s-h"><div class="cbg" aria-hidden="true"><i id="cbgi"></i></div><canvas id="bigwave" aria-hidden="true"></canvas><svg class="tear t" data-tear="9" aria-hidden="true"></svg>
   <div class="grainy" aria-hidden="true"></div>
   <div class="pad"><h2 id="s-h" class="rv" data-ed="start.h">START A PROJECT</h2></div>
   <form class="pad f rv" style="--d:2" id="fm" novalidate>
     <div class="fin"><div><label for="fn" data-ed="form.name">Full name</label><input id="fn" type="text" autocomplete="off"></div><div><label for="em" data-ed="form.email">Email</label><input id="em" type="email" autocomplete="off"></div>
-    <fieldset><legend data-ed="form.need">What do you need?</legend><label class="check" for="n1"><input id="n1" type="checkbox"><span data-ed="form.n1">Commercial</span></label><label class="check" for="n2"><input id="n2" type="checkbox"><span data-ed="form.n2">UI or explainer</span></label><label class="check" for="n3"><input id="n3" type="checkbox"><span data-ed="form.n3">3D</span></label><label class="check" for="n4"><input id="n4" type="checkbox"><span data-ed="form.n4">Package</span></label></fieldset>
+    <fieldset><legend data-ed="form.need">What do you need?</legend><label class="check" for="n1"><input id="n1" type="checkbox"><span data-ed="form.n1">Commercial, doc or ad</span></label><label class="check" for="n2"><input id="n2" type="checkbox"><span data-ed="form.n2">UI or explainer</span></label><label class="check" for="n3"><input id="n3" type="checkbox"><span data-ed="form.n3">3D or VFX</span></label><label class="check" for="n4"><input id="n4" type="checkbox"><span data-ed="form.n4">Something else</span></label></fieldset>
     <button class="btn" type="submit"><span data-ed="form.send">Send</span></button></div>
     <div class="thanks" id="thanks" aria-live="polite"><span data-logo="96"></span><strong data-ed="thanks.h">THANK YOU</strong><p data-ed="thanks.p">[When to expect a reply.] This is a demo, so nothing was sent.</p></div>
   </form>
@@ -310,12 +325,14 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796333533"></script>
-<script src="../shared/kit.js?v=1796333533"></script>
-<script src="../shared/logos.js?v=1796333533"></script>
-<script src="../shared/viewer.js?v=1796333533"></script>
-<script src="../shared/picks-site.js?v=2"></script>
-<script src="../shared/icons.js?v=1796333533"></script>
+<script src="../shared/data.js?v=1796336434"></script>
+<script src="../shared/kit.js?v=1796336434"></script>
+<script src="../shared/logos.js?v=1796336434"></script>
+<script src="../shared/logo-match.js?v=1796336434"></script>
+<script src="../shared/viewer.js?v=1796336434"></script>
+<script src="../shared/picks-site.js?v=1796336434"></script>
+<script src="../shared/icons.js?v=1796336434"></script>
+<script src="../shared/morph.js?v=1796336434"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -330,10 +347,21 @@ const HC=document.documentElement.classList,NOPHOTO=HC.contains('tilesword'),REE
 /* gallery: the work sits right under the row of tiles, the client logos follow it */
 if(GAL){const w=$('#work');$('#field').after(w);document.title='Amigo Animation'}
 /* the wave tile was tried 12-01 and dropped (Austin: looks funny) */
-const field=new Kit.Field($('#kit'),{slot:reel,sleep:true,seed:11,grid:w=>{const ph=w<760;if(GAL)return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null};if(REELHERO)return ph?{C:6,R:3,B:null}:{C:12,R:2,B:null};if(!NOPHOTO)return ph?{C:6,R:6,B:{x:0,y:0,w:6,h:4}}:{C:12,R:5,B:{x:0,y:0,w:7,h:4}};
+/* 12-03 (partner feedback): the gallery row is back on the fluid Shape morph, matched to the /tiles/ page: its shapes
+   (wave tile and Amigo mark included), its spring and its Amigo color under the cursor. Idle, a grey swell rolls through
+   the row every few seconds and the wave tiles break in blue as it passes (Morph.Row in shared/morph.js).
+   ?tiles=slide brings the Slide swap row back for comparison. */
+const MORPHROW=GAL&&!!window.Morph&&new URLSearchParams(location.search).get('tiles')!=='slide',FO={slot:reel,sleep:true,seed:11};
+FO.grid=w=>{const ph=w<760;if(GAL){if(MORPHROW)FO.kinds=ph?['disc','wave','q1','mk','arch','zig']:/* shapes that morph and shapes that only bounce alternate, so the swell never crosses a dead patch */['disc','stri','arch','wave','zig','q1','mk','cap','wave','dn','q3','ar'];return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null}}if(REELHERO)return ph?{C:6,R:3,B:null}:{C:12,R:2,B:null};if(!NOPHOTO)return ph?{C:6,R:6,B:{x:0,y:0,w:6,h:4}}:{C:12,R:5,B:{x:0,y:0,w:7,h:4}};
   /* no-photo hero: ANIMATION is spelled in tiles above the reel (one row on desktop, two on a phone) */
-  const L={},put=(str,i,j)=>[...str].forEach((c,k)=>L[(i+k)+','+j]=c);if(ph){put('ANIMA',0,0);put('TION',1,1);return{C:6,R:8,B:{x:0,y:2,w:6,h:4},letters:L}}put('ANIMATION',1,0);return{C:12,R:6,B:{x:0,y:1,w:7,h:4},letters:L}}});
+  const L={},put=(str,i,j)=>[...str].forEach((c,k)=>L[(i+k)+','+j]=c);if(ph){put('ANIMA',0,0);put('TION',1,1);return{C:6,R:8,B:{x:0,y:2,w:6,h:4},letters:L}}put('ANIMATION',1,0);return{C:12,R:6,B:{x:0,y:1,w:7,h:4},letters:L}};
+const field=MORPHROW?new Morph.Row($('#kit'),FO):new Kit.Field($('#kit'),FO);
 Kit.once($('#field'),()=>setTimeout(()=>field.wake(),NOPHOTO?1500:HC.contains('wordwin')?1300:HC.contains('timeline')?3000:0),.34);
+/* 12-03: the page closes the way it opens, mirrored. Up top: photo, torn edge, tiles. Here: tiles, torn edge, ocean.
+   Same 12-across module as the top row (6 on a phone) so it lines up with the page grid, in quieter greys so
+   Start a project stays the loudest thing on screen; the swell and the touch behave the same. */
+const mband=$('#mband');if(mband&&GAL&&window.Morph){const MO={sleep:true,seed:23,quiet:true,swell:{first:1500,gap:7500}};MO.grid=w=>{const ph=w<760;MO.kinds=ph?['arch','wave','dn','q3','mk','disc']:['q2','stri','disc','wave','arch','dn','h1','mk','cap','q4','wave','zig'];return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null}};
+  const mf=new Morph.Row($('#mkit'),MO);Kit.once(mband,()=>mf.wake(),.35)}else if(mband)mband.hidden=true;
 /* the reel is the real one: muted and looping in its window, with sound once it is opened */
 const art=new Kit.Clip(reel.querySelector('canvas'),'reel',{preload:GAL?'none':'auto'}),rv=art.v;if(!GAL)art.play();
 /* exploration B: ANIMATION cut out of a field of kit shapes that never stops morphing. Grey at rest; Amigo color follows the cursor, and one pass of color runs through on load. */
@@ -434,19 +462,40 @@ function work(){}
 /* 12-02: Selected work comes live from the portfolio picks board (curate/, the Home column, in its order).
    The grid waits for the picks (at most 3 s); with no picks, or offline, it keeps the pieces written in the HTML. ?nopicks shows those. */
 const PW=$('#pieces'),hx=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));PW.classList.add('wait');
+let PICKED=null;
 (window.SitePicks?SitePicks.get('home'):Promise.resolve([])).then(list=>{
-  if(list.length){const n=list.length,PL='<span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span>';
+  if(list.length){PICKED=list;const n=list.length,PL='<span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span>';
     PW.innerHTML=list.map((w,i)=>`<a class="piece ${[7,5,5,7][i%4]===7?'p7':'p5'}" href="#work" role="button" aria-label="Watch ${hx(w.title)}, ${hx(w.credit)}" data-clip="${hx(w.clip)}" data-base="${hx(w.base)}" data-full="${hx(w.full)}" data-title="${hx(w.title)}" data-credit="${hx(w.credit)}"><span class="sh"><canvas></canvas></span><span class="lab">${hx(w.title)} · ${hx(w.credit)}</span>${PL}</a>`).join('');
     /* rows close cleanly whatever the count: desktop 3 across with the first piece 2x2, phone first full then 2-up */
     PW.classList.add('picked');PW.classList.toggle('r1',(n+3)%3===1);PW.classList.toggle('r2',(n+3)%3===2);PW.classList.toggle('podd',(n-1)%2===1)}
   PW.classList.remove('wait');startWork()});
 function startWork(){
 $$('#pieces .piece .lab').forEach(l=>{const [t,c]=l.textContent.split(' · ');if(c)l.innerHTML=`<b>${t}</b><small>${c}</small>`});
-pieces=$$('#pieces .piece').map((el,i)=>{const d=el.dataset,a=Kit.media(el.querySelector('canvas'),{clip:d.clip,title:d.title,credit:d.credit},d.base?{base:d.base}:{});return{el,a,i,p:0,wall:null}});
-pieces.forEach(P=>{if(wallIO&&!still)wallIO.observe(P.el);else wall(P);if(still){openPiece(P);return}Kit.once(P.el,()=>setTimeout(()=>openPiece(P),(P.el.getBoundingClientRect().left/innerWidth)*260),.38)});
-const LIST=pieces.map(P=>({clip:P.el.dataset.clip,base:P.el.dataset.base,full:P.el.dataset.full,title:P.el.dataset.title,credit:P.el.dataset.credit}));
-pieces.forEach((P,i)=>{P.el.addEventListener('click',e=>{e.preventDefault();Viewer.open(LIST,i,P.el)});P.el.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();Viewer.open(LIST,i,P.el)}})});
+/* 12-03: frozen logo state (see the CSS note). p:1 keeps the old tile wall from ever being built */
+pieces=$$('#pieces .piece').map((el,i)=>{const d=el.dataset,w=PICKED?PICKED[i]:{clip:d.clip,base:d.base,full:d.full,title:d.title,credit:d.credit};
+  el.querySelector('.sh').innerHTML=`<img class="still" src="${hx((w.base||'../shared/media/clips/')+w.clip)}.jpg" alt="" decoding="async" loading="lazy">`;
+  const m=document.createElement('span');m.className='mark';m.setAttribute('aria-hidden','true');el.querySelector('.sh').after(m);
+  el.classList.add('open');const P={el,w,i,p:1,wall:null,v:null,m};mark(P);return P});
+const LIST=pieces.map(P=>P.w),canHover=matchMedia('(hover:hover)').matches;
+pieces.forEach(P=>{Kit.once(P.el,()=>setTimeout(()=>P.el.classList.add('in'),still?0:(P.el.getBoundingClientRect().left/innerWidth)*220),.2);
+  if(canHover){P.el.addEventListener('mouseenter',()=>live(P,1));P.el.addEventListener('mouseleave',()=>live(P,0))}
+  P.el.addEventListener('focus',()=>{if(P.el.matches(':focus-visible'))live(P,1)});P.el.addEventListener('blur',()=>live(P,0))});
+pieces.forEach((P,i)=>{const go=()=>{live(P,0);Viewer.open(LIST,i,P.el)};P.el.addEventListener('click',e=>{e.preventDefault();go()});P.el.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();go()}})});
 }
+/* the logo (or the name in the display type when there is none) for a piece: auto-matched, or the board's choice (logo.<id>) */
+function mark(P){const w=P.w,r=window.AmLogo?AmLogo.pick({client:w.credit,title:w.title,id:w.id||w.clip},w.logo):{text:w.credit||w.title};
+  P.m.dataset.logo=r.k||'';if(r.k){P.m.innerHTML=AmLogo.svg(r.k);P.m.style.setProperty('--lw',AmLogo.weight(r.k).toFixed(3))}
+  else{P.m.innerHTML=`<span class="tx oax" aria-label="${hx(r.text||'')}">${String(r.text||'').split(/\s+/).map(x=>`<span class="wd">${hx(x)}</span>`).join(' ')}</span>`;Kit.fixG(P.m)}   /* words stay whole around the swapped-in G */
+  const l=P.el.querySelector('.lab');if(l)l.innerHTML=`<b>${hx(w.title)}</b><small>${hx(w.credit)}</small>`;P.el.setAttribute('aria-label',`Watch ${w.title}, ${w.credit}`)}
+/* hover: the still clears and the piece plays (the 8 s preview, loaded on first hover); off: it freezes again */
+function live(P,on){const el=P.el;
+  if(!on){el.classList.remove('live','playing');if(P.v)P.v.pause();return}
+  el.classList.add('live');if(still)return;
+  if(!P.v){const v=P.v=document.createElement('video'),b=P.w.base||'../shared/media/clips/';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
+    v.addEventListener('playing',()=>{if(el.classList.contains('live'))el.classList.add('playing')});v.src=b+P.w.clip+'.mp4';el.querySelector('.sh').appendChild(v)}
+  P.v.play().catch(()=>{})}
+/* edit mode: a new title, description or logo from the viewer shows on the grid at once */
+addEventListener('piece-meta',e=>{const P=pieces.find(q=>(q.w.id||q.w.clip)===e.detail.id);if(P)mark(P)});
 /* 8. what we make: option B's line icons draw on one after another, then loop */
 AmIcons.mount($('#doorrow'));$$('#doorrow .door').forEach((d,i)=>Kit.once(d,e=>setTimeout(()=>e.classList.add('in'),i*140),.4));
 /* 9. the wave: rises, breaks over the torn edge, settles into the ocean */
@@ -466,11 +515,13 @@ new ResizeObserver(drawWave).observe(bw);
 /* 10. sent */
 $('#fm').addEventListener('submit',e=>{e.preventDefault();$('#fm').classList.add('sent')});
 Kit.fixG();Kit.reveals();
-let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;peel();work()})}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
+/* 12-03 parallax on the Start a project photo: offset runs -15% to +15% of the section height as it crosses the screen */
+const cst=$('#start'),cbg=$('#cbgi');function sea(){if(still||!cbg)return;const r=cst.getBoundingClientRect(),vh=innerHeight;if(r.bottom<-50||r.top>vh+50)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/(vh/2+r.height/2)));cbg.style.transform=`translate3d(0,${(-p*.15*r.height).toFixed(1)}px,0)`}
+let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;peel();work();sea()})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();sea();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796333533"></script>
-<script src="../shared/edits.js?v=1796333533"></script>
+<script src="../shared/nav.js?v=1796336434"></script>
+<script src="../shared/edits.js?v=1796336434"></script>
 </body>
 </html>

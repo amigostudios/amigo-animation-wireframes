@@ -12,18 +12,43 @@
   const T = (c) => ((S.name(c.id) || {}).title) || c.title;
   const CL = (c) => ((S.name(c.id) || {}).client) || c.client;
   const sub = (c) => [CL(c), c.year, c.note].filter(Boolean).join(' · ');
-  /* rename dialog: title + client; blank both to go back to the original */
+  /* 12-03: logos for the Home grid's frozen state live with the site (shared/logos.js + shared/logo-match.js); loaded on demand */
+  const SITE = /github\.io$/.test(location.hostname) ? '../a/shared/' : '../shared/';
+  let logoP = null;
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const logos = () => logoP || (logoP = (window.AM_LOGOS ? Promise.resolve() : add(SITE + 'logos.js')).then(() => window.AmLogo || add(SITE + 'logo-match.js?v=1')).then(() => window.AmLogo).catch(e => { console.warn('logos', e); return null; }));
+  /* what the Home grid shows for a piece: {k} logo or {text}; set = the saved choice ('' = auto) */
+  const logoOf = (c, set) => window.AmLogo ? AmLogo.pick({ client: CL(c), title: T(c), id: c.id }, set == null ? S.meta('logo.' + c.id) : set) : null;
+  const logoChip = (r) => !r ? '' : r.k ? AmLogo.svg(r.k) : `<span class="lt">${esc(r.text)}</span>`;
+  /* details dialog (was Rename): title + client (blank both = original), the logo on the Home grid, and a description for the site's player */
   function rename(id) {
     const c = BY[id]; let d = document.getElementById('rn');
     if (!d) { d = document.createElement('div'); d.id = 'rn'; d.className = 'who rn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); }
-    d.innerHTML = `<form><h2>RENAME</h2><p>How it shows on the board and the site. Original: ${esc(c.title)} · ${esc(c.client)}</p>
+    const lg0 = S.meta('logo.' + id), ds0 = S.meta('desc.' + id);
+    d.innerHTML = `<form><h2>DETAILS</h2><p>How it shows on the board and the site. Original: ${esc(c.title)} · ${esc(c.client)}</p>
       <label>Title<input name="t" value="${esc(T(c))}" maxlength="120" autocomplete="off"></label>
       <label>Client<input name="c" value="${esc(CL(c))}" maxlength="80" autocomplete="off"></label>
-      <div class="row"><button type="button" data-x>Cancel</button><button type="button" data-r>Use original</button><button type="submit" class="go">Save</button></div></form>`;
+      <label>Description <small>shown under the title in the site's player; empty = none</small><textarea name="d" rows="3" maxlength="600">${esc(ds0)}</textarea></label>
+      <fieldset class="lgs"><legend>Logo on the Home grid <small>(the still rests behind it until hover)</small></legend><div class="lgg"><em>Loading logos…</em></div></fieldset>
+      <div class="row"><button type="button" data-x>Cancel</button><button type="button" data-r>Use original name</button><button type="submit" class="go">Save</button></div></form>`;
     const f = d.querySelector('form'), close = () => d.classList.remove('open');
+    let lg = lg0;
     d.classList.add('open'); f.t.focus(); f.t.select();
-    f.onsubmit = (e) => { e.preventDefault(); const t = f.t.value.trim(), cl = f.c.value.trim(); close(); S.rename(id, t === c.title ? '' : t, cl === c.client ? '' : cl); };
-    d.querySelector('[data-x]').onclick = close; d.querySelector('[data-r]').onclick = () => { close(); S.rename(id, '', ''); };
+    logos().then(A => {
+      const g = d.querySelector('.lgg'); if (!g) return;
+      if (!A) { g.innerHTML = '<em>Logos could not load.</em>'; return; }
+      const auto = A.auto({ client: CL(c), title: T(c), id }), autoR = logoOf(c, '');
+      const opt = (v, inner, label) => `<button type="button" class="lgo" data-l="${v}" aria-pressed="${lg === v}" title="${esc(label)}">${inner}<small>${esc(label)}</small></button>`;
+      g.innerHTML = opt('', logoChip(autoR), auto ? 'Auto' : 'Auto: no match') + A.KEYS.map(([k, n]) => opt(k, A.svg(k), n)).join('')
+        + opt('type:client', `<span class="lt">${esc(CL(c) || T(c))}</span>`, 'Client in type') + opt('type:title', `<span class="lt">${esc(T(c))}</span>`, 'Title in type');
+      g.querySelectorAll('.lgo').forEach(b => b.onclick = () => { lg = b.dataset.l; g.querySelectorAll('.lgo').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    });
+    f.onsubmit = (e) => { e.preventDefault(); const t = f.t.value.trim(), cl = f.c.value.trim(), ds = f.d.value.trim(); close();
+      const n = S.name(id) || {}, wantT = t === c.title ? '' : t, wantC = cl === c.client ? '' : cl;
+      if (wantT !== (n.title || '') || wantC !== (n.client || '')) S.rename(id, wantT, wantC);
+      if (ds !== ds0) S.setMeta('desc.' + id, ds);
+      if (lg !== lg0) S.setMeta('logo.' + id, lg); };
+    d.querySelector('[data-x]').onclick = close; d.querySelector('[data-r]').onclick = () => { f.t.value = c.title; f.c.value = c.client; };
     d.onclick = (e) => { if (e.target === d) close(); }; d.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   }
 
@@ -58,7 +83,7 @@
     build() {
       const d = document.createElement('div'); d.className = 'vw'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
       d.innerHTML = `<span class="ct"></span><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
-        <video muted loop playsinline autoplay></video><div class="vi"><strong></strong><span></span></div><div class="ctl"></div>`;
+        <video muted loop playsinline autoplay></video><div class="vi"><strong></strong><span></span><p class="ds" hidden></p></div><div class="ctl"></div>`;
       document.body.appendChild(d); this.el = d;
       d.querySelector('.x').onclick = () => this.close();
       d.querySelector('.pv').onclick = () => this.step(-1);
@@ -80,6 +105,7 @@
       v.poster = media(c.id, 'jpg'); v.src = c.full ? `media/full/${c.id}.mp4` : media(c.id, 'mp4'); v.muted = !c.full; v.controls = !!c.full; v.loop = !c.full; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
       this.el.querySelector('.vi strong').textContent = T(c);
       this.el.querySelector('.vi span').textContent = `${OWN[c.owner]} · ${sub(c)}${c.full ? ' · full piece, ' + len(c.dur) + ', with sound' : ' · 8 s preview of ' + len(c.dur)}`;
+      const ds = S.meta('desc.' + c.id), dp = this.el.querySelector('.vi .ds'); dp.textContent = ds; dp.hidden = !ds;   // 12-03 description
       this.el.querySelector('.ct').textContent = `${this.i + 1} of ${this.list.length}`;
       this.drawCtl();
     },
@@ -88,5 +114,5 @@
     close() { this.el.classList.remove('open'); const v = this.el.querySelector('video'); v.pause(); v.removeAttribute('src'); v.load(); document.body.style.overflow = ''; },
   };
 
-  window.UI = { CAT, BY, OWN, media, len, ago, esc, sub, T, CL, rename, statusUI, whoUI, Viewer };
+  window.UI = { CAT, BY, OWN, media, len, ago, esc, sub, T, CL, rename, statusUI, whoUI, Viewer, logos, logoOf, logoChip };
 })();

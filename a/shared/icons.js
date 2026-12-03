@@ -1,6 +1,6 @@
 /* The four specialty icons from option B (line/line.js icon()), ported to the tile version 11-27 at Austin's request
    ("I like their animations"). Commercials = frame corners + a light, UI = a toggle, 3D = a turning wireframe cube,
-   Packages = three keyframes on a line. Lines draw on when the parent gets the class "in"; loops run while it has it.
+   Packages = three keyframes on a line. Internal (12-03) = a bouncing ball over a dim arc, the classic animation test. Lines draw on when the parent gets the class "in"; loops run while it has it.
    AmIcon(key, size) returns an <svg>; AmIcons.mount(root) fills every [data-ic] inside root. */
 (function () {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,6 +15,8 @@
       const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, fr = []; for (let i = 0; i <= 30; i++) { const u = i / 30, m = u < .55 ? ease(u / .55) : 1; fr.push(cube(Math.PI / 6 + m * Math.PI / 2)) }
       g = `<path class="s ln cube" pathLength="1" d="${fr[0]}">${RM ? '' : `<animate attributeName="d" dur="3.6s" repeatCount="indefinite" values="${fr.join(';')}"/>`}</path>`;
     }
+    else if (key === 'internal') { const arc = P('M10 46Q21 6 32 46Q42 22 52 46');
+      g = `<path class="s dim ln" pathLength="1" d="${P('M4 52H60')}"/><path class="s dim ln" pathLength="1" style="--d:.15s" d="${arc}"/><g${RM ? ` transform="translate(${n(32)} ${n(46)})"` : ''}><circle class="f pop" r="${n(6)}"/>${RM ? '' : `<animateMotion dur="2.2s" repeatCount="indefinite" path="${arc}"/><animate attributeName="opacity" dur="2.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>`}</g>`; }
     else g = `<path class="s dim ln" pathLength="1" d="${P('M5 32H59')}"/><path class="f k1" d="${P('M14 25.5L20.5 32L14 38.5L7.5 32Z')}"/><path class="f k2" d="${P('M26.5 26H37.5L26.5 38H37.5Z')}"/><path class="f k3" d="${P('M44.5 26.5H55.5V37.5H44.5Z')}"/>`;
     return `<svg class="ic" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" aria-hidden="true">${g}</svg>`;
   }

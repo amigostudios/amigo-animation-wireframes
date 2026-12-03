@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curated · Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=8">
+<link rel="stylesheet" href="board.css?v=1796336434">
 </head>
 <body>
 <header class="bar"><div class="row">
@@ -23,11 +23,11 @@
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<script src="catalog.js?v=8"></script>
-<script src="config.js?v=8"></script>
-<script src="shared.js?v=8"></script>
-<script src="store.js?v=8"></script>
-<script src="ui.js?v=8"></script>
+<script src="catalog.js?v=1796336434"></script>
+<script src="config.js?v=1796336434"></script>
+<script src="shared.js?v=1796336434"></script>
+<script src="store.js?v=1796336434"></script>
+<script src="ui.js?v=1796336434"></script>
 <script>
 const S = PickStore, {BY, OWN, media, esc, sub, T, Viewer} = UI;
 const FIT = 12;
@@ -49,7 +49,7 @@ function row(id, k, i){
   const num = k === 'maybe' || k === 'nopage' ? '' : `<span class="n">${i+1}</span>`;
   return `<div class="it" data-id="${id}"><button class="h" aria-label="Drag to reorder">${DOTS}</button>
     <span class="th" data-play><img src="${media(id,'jpg')}" alt="" loading="lazy">${num}<span class="ow ${c.owner[0]}" title="${OWN[c.owner]}">${c.owner[0].toUpperCase()}</span></span>
-    <div class="t"><strong>${esc(T(c))}</strong><span>${esc(sub(c))}</span>${also(id, k)}</div><button class="m" aria-label="Move or rename ${esc(T(c))}" data-menu>⋯</button></div>`;
+    <div class="t"><strong>${esc(T(c))}</strong><span>${esc(sub(c))}</span>${also(id, k)}</div>${k === 'home' ? `<span class="lgm" title="Logo on the Home grid (⋯ menu, Title, logo, description)">${UI.logoChip(UI.logoOf(c))}</span>` : ''}<button class="m" aria-label="Move or rename ${esc(T(c))}" data-menu>⋯</button></div>`;
 }
 function column(def, tray){
   const ids = idsFor(def.k);
@@ -99,7 +99,7 @@ function openMenu(btn, id, k){
   const list = k === 'maybe' || k === 'nopage' ? [] : idsFor(k);
   M.innerHTML = `<small>Show on (any number)</small>${pages}<hr>
     ${list.length > 1 ? `<button data-a="top">Move to top of ${S.PAGE_NAME[k]}</button><button data-a="bottom">Move to bottom of ${S.PAGE_NAME[k]}</button><hr>` : ''}
-    <button data-a="rename">Rename…</button><hr>
+    <button data-a="rename">Title, logo, description…</button><hr>
     <button data-a="maybe">Back to Maybe</button><button data-a="no">Drop it (No)</button><button data-a="play">Play</button>`;
   const r = btn.getBoundingClientRect(); M.classList.add('open');
   const mw = M.offsetWidth, mh = M.offsetHeight;
@@ -137,6 +137,7 @@ document.getElementById('copy').onclick = async () => {
 S.on((st, src) => { if (src !== 'status' && src !== 'who') render(); });
 UI.statusUI(); UI.whoUI();
 S.init();
+UI.logos().then(() => render());   /* 12-03: Home rows show the logo each piece rests on */
 </script>
 <script>/* local copies: the site sits next to curate/ */if(!/github\.io$/.test(location.hostname))document.querySelectorAll(".edsite").forEach(a=>a.href="../main/index.html?edit")</script>
 </body>

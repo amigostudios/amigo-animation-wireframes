@@ -1,10 +1,11 @@
 /* Picks store shared by the board, the Curated page and (later) the site pages.
    state = { picks: { <id>: { v:'yes'|'maybe'|'no', pages:['home','comm','ui','3d','internal' (any number)], by, at } },
              order: { <page or 'home'>: [ids] }, names: { <id>: { title, client, by, at } } }  (names override the catalog)
+             meta: { 'logo.<id>': key, 'desc.<id>': text }  (12-03: rows of the site table, shared with the site's edit mode)
    Backend: local (this browser only) until window.PICKS_CFG names a shared one. */
 (function () {
   const PAGES = [
-    { k: 'comm', n: 'Commercials & Docs', s: 'Comm & Docs' },
+    { k: 'comm', n: 'Commercials, Docs & Ads', s: 'Comm, Docs & Ads' },   // 12-03: + Ads (partner feedback)
     { k: 'ui', n: 'UI & Explainers', s: 'UI & Expl' },
     { k: '3d', n: '3D & VFX', s: '3D & VFX' },
     { k: 'internal', n: 'Internal', s: 'Internal' },
@@ -14,7 +15,7 @@
   const ORDER = ALL.map(p => p.k);
   const sortPages = (l) => [...new Set(l)].filter(k => ORDER.includes(k)).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const KEY = 'amigo-picks-v1';
-  let state = { picks: {}, order: {}, names: {} };
+  let state = { picks: {}, order: {}, names: {}, meta: {} };
   const subs = new Set();
   const emit = (src) => subs.forEach(f => f(state, src));
   const who = () => localStorage.getItem('amigo-picks-who') || '';
@@ -26,6 +27,7 @@
     async savePick() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
     async saveOrder() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
     async saveName() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
+    async saveSite() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
     watch(cb) { if (bc) bc.onmessage = async () => cb(await Local.load()); window.addEventListener('storage', async e => { if (e.key === KEY) cb(await Local.load()); }); },
   };
   const bc = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
@@ -112,6 +114,15 @@
       try { await B.saveName(id, state.names[id] || null); setStatus(B.name === 'local' ? 'local' : 'saved'); }
       catch (e) { console.error(e); setStatus('error'); }
     },
+    /* 12-03: per-piece logo and description (k = 'logo.<id>' or 'desc.<id>'; empty = auto logo / no description) */
+    meta(k) { return state.meta[k] || ''; },
+    async setMeta(k, v) {
+      v = (v || '').trim();
+      if (!v) delete state.meta[k]; else state.meta[k] = v;
+      emit('local'); setStatus('saving');
+      try { await B.saveSite(k, v || null); setStatus(B.name === 'local' ? 'local' : 'saved'); }
+      catch (e) { console.error(e); setStatus('error'); }
+    },
     export() { return JSON.stringify(state, null, 1); },
   };
   /* also upgrades picks saved before multi-page (page + home) */
@@ -121,7 +132,7 @@
       const pages = Array.isArray(p.pages) ? p.pages : [p.home ? 'home' : null, p.page].filter(Boolean);
       picks[id] = { v: p.v, pages: sortPages(pages), by: p.by, at: p.at };
     }
-    return { picks, order: s.order || {}, names: s.names || {} };
+    return { picks, order: s.order || {}, names: s.names || {}, meta: s.meta || {} };
   }
   window.PickStore = Store;
 })();

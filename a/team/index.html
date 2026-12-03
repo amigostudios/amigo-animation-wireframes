@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="pg-team">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Team · Amigo Animation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../shared/site.css?v=1796336434">
+<style>
+/* 12-03 (Austin: "remove team from the home page and nest it under the team page only"). The team has its own page:
+   a title set across the full width, then one mosaic of equal tiles (the note, then the main team), then the extended
+   team as a quieter band, then the closing line. Edit mode works here as it did on Home: every data-ed key and the ids
+   #team, #team2 and #team2row are the ones shared/edits.js and shared/editor.js already use. */
+
+/* header: the title fills the width. The script fits it, so an edited title still fills the line. */
+.thead{position:relative;background:var(--ground)}
+.tintro{padding-top:clamp(18px,3.4vw,56px);padding-bottom:clamp(20px,2.4vw,36px)}
+.tintro h1{font-size:16.3vw;line-height:.9;white-space:nowrap}
+.tintro h1.wrap{white-space:normal}
+.tintro h1.stack .w{display:block;width:max-content}
+@media(max-width:759px){.tintro h1{font-size:29.5vw;white-space:normal}.tintro h1 .w{display:block;width:max-content}}
+html.pg-team .nh-nav a.nt[href$="team/index.html"]::after{transform:scaleX(1)}
+
+/* the mosaic: the note is a tile of its own, the same size as a portrait. #team is display:contents so the note and the
+   people share one grid and every tile is exactly the same width. */
+.core{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 2px;align-items:start}
+#team{display:contents}
+.lead{grid-column:1 / -1;background:var(--raise);padding:clamp(18px,2.2vw,34px);display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);min-width:0}
+.lead p{font-size:clamp(21px,2.1vw,31px);line-height:1.22;text-wrap:pretty;max-width:22em}
+.lead .k{flex:none;display:block;width:clamp(44px,4vw,60px);aspect-ratio:1;background:#8D8983;border-radius:999px 999px 0 0;transition:border-radius .55s var(--spring),transform .55s var(--spring),background .22s}
+.lead:hover .k{border-radius:999px;background:var(--terra);transform:scale(.86)}
+
+/* a person: a portrait in grey that takes its color on touch; with no photo, a head and shoulders from two kit shapes */
+.who{min-width:0}.who i{display:block;aspect-ratio:4/5;background:var(--raise);position:relative;overflow:hidden}
+.who i::before{content:"";position:absolute;left:31%;right:31%;top:20%;aspect-ratio:1;border-radius:50%;background:#55524E;transition:background .2s,transform .55s var(--spring)}
+.who i::after{content:"";position:absolute;left:14%;right:14%;top:58%;bottom:0;border-radius:999px 999px 0 0;background:#474542;transition:background .2s,transform .55s var(--spring);transform-origin:50% 100%}
+.who:hover i::before{background:var(--cream);transform:translateY(-6%) scale(1.08)}.who:hover i::after{background:var(--terra);transform:scaleY(1.06)}
+.who i.ph::before,.who i.ph::after{display:none}
+.who img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92);transition:filter .35s,transform .7s var(--out)}
+.who:hover img{filter:none;transform:scale(1.04)}
+.who strong{display:block;margin-top:14px;font-size:clamp(17px,1.5vw,22px);line-height:1.2}.who span{color:var(--dim)}
+.core .who strong,.core .who span{padding-right:14px}.core .who span{display:block;margin-top:2px}
+
+/* how many across. Phones: two. Wider: the people decide. From 1000 px the note becomes a tile beside one, two or three people. */
+@media(min-width:761px){
+.core:has(#team>.who:nth-of-type(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.core:has(#team>.who:nth-of-type(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+.core:not(:has(#team>.who:nth-of-type(3))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.core:has(#team>.who:nth-of-type(3)):not(:has(#team>.who:nth-of-type(4))){grid-template-columns:repeat(4,minmax(0,1fr))}
+.core:not(:has(#team>.who:nth-of-type(4)))>.lead{grid-column:auto;aspect-ratio:4/5;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.core:not(:has(#team>.who:nth-of-type(2)))>.lead{grid-column:span 2;aspect-ratio:8/5}
+.core:has(#team>.who:nth-of-type(3)):not(:has(#team>.who:nth-of-type(4)))>.lead p{font-size:clamp(20px,1.8vw,26px)}
+}
+
+/* the extended team, people who join as a project needs them: the same thirds, words on the left, a quieter row of small portraits */
+.xteam{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(48px,6vw,96px)}.xteam[hidden]{display:none}
+.xhead,.xrow{border-top:1px solid var(--line);padding-top:18px}
+.xhead{padding-bottom:22px}
+.xteam .xl{font:500 13px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0}
+.xhead p+p{color:var(--dim);margin-top:10px;max-width:30ch;text-wrap:pretty}
+.xrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:22px 28px;border-top:0;padding-top:0;align-content:start}
+.xrow .who{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;column-gap:16px}
+.xrow .who i{grid-row:1 / 5;width:84px}.xrow .who strong{grid-row:2;margin-top:0;font-size:18px}.xrow .who span{grid-row:3}.xrow .who .sedtm{grid-row:5;grid-column:1 / -1}
+@media(min-width:1000px){
+.xteam{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.xhead{padding-right:32px;padding-bottom:0}.xrow{border-top:1px solid var(--line);padding-top:18px}
+}
+
+/* the morphing kit once more, as the lead-in to the closing line (same band as Home's). Its height is reserved before the script sizes it. */
+.tband{margin-top:clamp(70px,8vw,120px)}
+.tband>canvas.kit{aspect-ratio:12/1}
+.tband+.cta{padding-top:clamp(48px,6vw,96px)}
+@media(max-width:760px){.tband{margin-top:60px}.tband>canvas.kit{aspect-ratio:6/1}}
+
+/* edit mode: "+ Add person" is a slim bar under the people, not one more portrait-sized tile */
+.core .sedadd{grid-column:1 / -1;aspect-ratio:auto;min-height:64px}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="thead" id="top">
+  <div class="top pad"><a class="logo" href="../main/index.html" aria-label="Amigo Animation home" data-logo="58"></a>
+  <nav class="main" aria-label="Main"><a href="../main/index.html#work">Work</a><a href="../main/index.html#doors">What we make</a><a href="index.html" aria-current="page">Team</a><a class="go" href="../main/index.html#start">Start a project</a></nav></div>
+  <div class="tintro pad"><h1 id="name" data-ed="team.h" data-fx="name">Our team</h1></div>
+</header>
+<main>
+<section class="core pad" id="people" aria-labelledby="name">
+  <div class="lead rv"><i class="k" aria-hidden="true"></i><p data-ed="team.note">[Short note on the team and Oceanside]</p></div>
+  <div class="team" id="team"><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/austin_shop.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i class="ph"><img src="../shared/media/team/james_door2.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div></div>
+</section>
+<section class="xteam pad" id="team2" aria-label="Extended team">
+  <div class="xhead"><p class="xl rv" data-ed="team.ext">Extended team</p><p class="rv" style="--d:1" data-ed="team.extnote">[One line on the people who join us when a project calls for it]</p></div>
+  <div class="xrow" id="team2row"><div class="who rv"><i class="ph"><img src="../shared/media/team/brandon.jpg" alt="Brandon Means"></i><strong>Brandon Means</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/ashley.jpg" alt="Ashley Munson"></i><strong>Ashley Munson</strong><span>[Role]</span></div></div>
+</section>
+<section class="field tband" id="tband" aria-hidden="true"><canvas class="kit" id="tkit"></canvas><div class="grainy"></div></section>
+<section class="cta pad"><h2 id="cta-h" data-ed="team.cta" data-fx="words">Have a project in mind?</h2><a class="btn rv" href="../main/index.html#start"><span data-ed="btn.start">Start a project</span> <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></section>
+</main>
+<footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
+</div>
+<script src="../shared/data.js?v=1796336434"></script>
+<script src="../shared/kit.js?v=1796336434"></script>
+<script src="../shared/morph.js?v=1796336434"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),still=Kit.still;
+Kit.mountLogos();Kit.grain();Kit.tears();
+/* the title rises letter by letter, like the names on the specialty pages */
+const nm=$('#name'),raw=nm.textContent.trim();
+nm.setAttribute('aria-label',raw);
+nm.innerHTML=raw.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' ');
+nm.querySelectorAll('.w>span').forEach((s,i)=>{s.style.setProperty('--i',i);s.style.transitionDelay=`calc(${i} * 45ms + .15s)`});
+/* ...and fills the width, whatever it says: one line sized to the page (on a phone, one or two words stack and the
+   longest fills the width); a title too long for that wraps at a readable size */
+let ready=false;
+function fit(){
+  if(!ready)return;
+  const box=nm.parentElement,cs=getComputedStyle(box),avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const ph=innerWidth<760,ws=[...nm.querySelectorAll('.w')],stack=ph&&ws.length>0&&ws.length<3;
+  nm.classList.remove('wrap');nm.classList.toggle('stack',stack);nm.style.whiteSpace='nowrap';nm.style.fontSize='100px';
+  const r=document.createRange();r.selectNodeContents(nm);
+  const w=stack?Math.max(...ws.map(x=>x.getBoundingClientRect().width)):r.getBoundingClientRect().width;
+  nm.style.whiteSpace='';
+  if(!w||!avail){nm.style.fontSize='';return}
+  const min=ph?44:84,max=Math.min(300,innerWidth*.3);let fs=avail/w*100*.995;
+  if(fs<min&&!stack){fs=min;nm.classList.add('wrap')}
+  nm.style.fontSize=Math.min(max,fs).toFixed(2)+'px';
+}
+new MutationObserver(fit).observe(nm,{childList:true,subtree:true,characterData:true});
+addEventListener('resize',fit);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ready=true;fit();setTimeout(()=>{nm.classList.add('in');document.body.classList.add('go')},150)});
+/* the band before the closing line: the same quiet morphing row that leads into Start a project on Home
+   (Morph.Row in shared/morph.js: 12 across, 6 on a phone, a grey swell when idle), with its own run of shapes */
+const band=$('#tband');
+try{if(!window.Morph||!Morph.Row)throw 0;const MO={sleep:true,seed:31,quiet:true,swell:{first:1500,gap:7500}};
+  MO.grid=w=>{const ph=w<760;MO.kinds=ph?['disc','wave','q1','mk','arch','zig']:['arch','q1','wave','disc','mk','stri','q4','dn','cap','wave','h1','zig'];return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null}};
+  const f=new Morph.Row($('#tkit'),MO);Kit.once(band,()=>f.wake(),.35)}
+catch(e){band.hidden=true}
+Kit.words($('#cta-h'));Kit.fixG();Kit.once($('#cta-h'),e=>e.classList.add('in'),.5);
+Kit.reveals();
+})();
+</script>
+<script src="../shared/nav.js?v=1796336434"></script>
+<script src="../shared/edits.js?v=1796336434"></script>
+</body>
+</html>
