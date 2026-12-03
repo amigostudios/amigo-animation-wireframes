@@ -4,7 +4,8 @@
 (function () {
   const C = window.PICKS_CFG;
   if (!C || !C.url || !C.key) return;
-  const H = { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' };
+  // legacy anon keys are JWTs (eyJ...) and go in Authorization too; new sb_publishable_ keys go in apikey only
+  const H = Object.assign({ apikey: C.key, 'Content-Type': 'application/json' }, /^eyJ/.test(C.key) ? { Authorization: 'Bearer ' + C.key } : {});
   const CODE = 'amigo-picks-code';
   const code = () => localStorage.getItem(CODE) || '';
   async function ask() {
@@ -13,7 +14,7 @@
       if (c == null) throw new Error('no passcode');
       const ok = await rpc('check_code', { code: c }).catch(() => false);
       if (ok === true) { localStorage.setItem(CODE, c); return c; }
-      alert('That passcode did not work.');
+      alert('That passcode did not work. (If Austin has not set the team passcode yet, picks cannot be saved until he does.)');
     }
   }
   async function rpc(fn, body) {

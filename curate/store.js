@@ -43,6 +43,20 @@
       catch (e) { console.error(e); state = norm(await Local.load()); setStatus('offline'); }
       B.watch && B.watch((s) => { state = norm(s); emit('remote'); });
       emit('init');
+      // first time shared saving is on: offer to upload picks made earlier in this browser
+      if (B.name !== 'local' && !localStorage.getItem(KEY + '-moved')) {
+        const old = norm(await Local.load()), ids = Object.keys(old.picks).filter(id => !state.picks[id]);
+        const yes = ids.length && confirm(`Upload the ${ids.length} picks you made in this browser before shared saving was on?`);
+        if (yes) {
+          setStatus('saving');
+          try {
+            for (const id of ids) { state.picks[id] = old.picks[id]; await B.savePick(id, old.picks[id], state); }
+            for (const [k, l] of Object.entries(old.order)) if (!(state.order[k] || []).length && l.length) { state.order[k] = l; await B.saveOrder(k, l, state); }
+            setStatus('saved'); emit('remote');
+          } catch (e) { console.error(e); setStatus('error'); }
+        }
+        if (!yes || status === 'saved') localStorage.setItem(KEY + '-moved', '1');  // ask once; retry only after a failed upload
+      }
       return state;
     },
     get(id) { return state.picks[id] || null; },

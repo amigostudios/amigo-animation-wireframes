@@ -12,7 +12,7 @@
     const by = Object.fromEntries(cat.map(c => [c.id, c]));
     let picks = [], orders = [];
     if (C && C.url) {
-      const H = { apikey: C.key, Authorization: 'Bearer ' + C.key };
+      const H = Object.assign({ apikey: C.key }, /^eyJ/.test(C.key) ? { Authorization: 'Bearer ' + C.key } : {});
       try {
         [picks, orders] = await Promise.all(['picks?select=*&v=eq.yes', 'orders?select=*'].map(q => fetch(`${C.url}/rest/v1/${q}`, { headers: H, cache: 'no-store' }).then(r => r.json())));
       } catch (e) { console.warn('picks unreachable', e); }
