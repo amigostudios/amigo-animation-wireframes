@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796258088">
+<link rel="stylesheet" href="../shared/site.css?v=1796260791">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -229,6 +229,13 @@ footer{justify-content:flex-start}
 .gal #pieces .piece .lab small{font:500 12.5px/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,233,218,.72)}
 .gal #pieces .piece:first-child .lab b{font-size:clamp(22px,2vw,30px)}
 .gal #pieces .piece .pl{z-index:3}
+/* 12-02: live picks (any count). Undo the 7-piece rule, then close the last row */
+#pieces.wait{opacity:0}#pieces{transition:opacity .35s}
+@media(min-width:761px){.gal #pieces.picked .piece:nth-child(7){grid-column:auto;aspect-ratio:16/10}
+.gal #pieces.picked.r1 .piece:last-child:not(:first-child){grid-column:1 / -1;aspect-ratio:21/9}
+.gal #pieces.picked.r2 .piece:last-child{grid-column:span 2;aspect-ratio:auto}}
+@media(max-width:760px){.gal #pieces.picked.podd .piece:last-child:not(:first-child){grid-column:span 12;aspect-ratio:16/10}}
+
 }
 
 /* review switch between the two versions */
@@ -297,11 +304,12 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span>Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796258088"></script>
-<script src="../shared/kit.js?v=1796258088"></script>
-<script src="../shared/logos.js?v=1796258088"></script>
-<script src="../shared/viewer.js?v=1796258088"></script>
-<script src="../shared/icons.js?v=1796258088"></script>
+<script src="../shared/data.js?v=1796260791"></script>
+<script src="../shared/kit.js?v=1796260791"></script>
+<script src="../shared/logos.js?v=1796260791"></script>
+<script src="../shared/viewer.js?v=1796260791"></script>
+<script src="../shared/picks-site.js?v=1"></script>
+<script src="../shared/icons.js?v=1796260791"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -405,8 +413,7 @@ Kit.once($('#clients'),el=>{const cs=getComputedStyle(el),byCol=/column/.test(cs
    match the site scheme or go B&W). [tile, shape] */
 /* 12-01 (Austin): dark version, near-blacks and dark greys only */
 const MIX=[['#1A1918','#2E2D2B'],['#232220','#3A3836'],['#2B2A28','#1A1918'],['#1E1D1C','#33312F'],['#262523','#474542'],['#161515','#2B2A28'],['#302F2D','#1E1D1C'],['#1C1B1A','#3A3836'],['#292826','#161515']];
-$$('#pieces .piece .lab').forEach(l=>{const [t,c]=l.textContent.split(' · ');if(c)l.innerHTML=`<b>${t}</b><small>${c}</small>`});
-const pieces=$$('#pieces .piece').map((el,i)=>{const d=el.dataset,a=Kit.media(el.querySelector('canvas'),{clip:d.clip,title:d.title,credit:d.credit});return{el,a,i,p:0,wall:null}});
+let pieces=[];
 function wall(P){if(still)return;const b=P.el.getBoundingClientRect(),C=Math.max(4,Math.round(b.width/Math.max(150,Math.min(210,innerWidth/8.5)))),R=Math.ceil(b.height/(b.width/C)-.02);
   if(P.wall)P.wall.remove();const w=document.createElement('span');w.className='wall';w.setAttribute('aria-hidden','true');w.style.setProperty('--c',C);w.style.setProperty('--t',(b.width/C).toFixed(2)+'px');
   /* the wave starts in a different corner on each piece; a tile leaves along the wave, sideways or up and down in turn */
@@ -416,11 +423,24 @@ function wall(P){if(still)return;const b=P.el.getBoundingClientRect(),C=Math.max
 function openPiece(P){if(P.p)return;P.p=1;P.el.classList.add('open');P.a.play();if(P.wall)setTimeout(()=>{if(P.wall){P.wall.remove();P.wall=null}},P.last+200)}
 /* 12-02: each wall is built only when its piece comes within ~600 px of the screen (a long grid no longer carries every wall from the start) */
 const wallIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const P=pieces.find(q=>q.el===e.target);if(P&&!P.p&&!P.wall)wall(P);wallIO.unobserve(e.target)}}),{rootMargin:'600px 0px'}):null;
-pieces.forEach(P=>{if(wallIO&&!still)wallIO.observe(P.el);else wall(P);if(still){openPiece(P);return}Kit.once(P.el,()=>setTimeout(()=>openPiece(P),(P.el.getBoundingClientRect().left/innerWidth)*260),.38)});
 function work(){}
 /* tap or click any piece: the viewer opens it big with sound, previous / next, swipe, Esc */
-const LIST=pieces.map(P=>({clip:P.el.dataset.clip,title:P.el.dataset.title,credit:P.el.dataset.credit}));
+/* 12-02: Selected work comes live from the portfolio picks board (curate/, the Home column, in its order).
+   The grid waits for the picks (at most 3 s); with no picks, or offline, it keeps the pieces written in the HTML. ?nopicks shows those. */
+const PW=$('#pieces'),hx=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));PW.classList.add('wait');
+(window.SitePicks?SitePicks.get('home'):Promise.resolve([])).then(list=>{
+  if(list.length){const n=list.length,PL='<span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span>';
+    PW.innerHTML=list.map((w,i)=>`<a class="piece ${[7,5,5,7][i%4]===7?'p7':'p5'}" href="#work" role="button" aria-label="Watch ${hx(w.title)}, ${hx(w.credit)}" data-clip="${hx(w.clip)}" data-base="${hx(w.base)}" data-title="${hx(w.title)}" data-credit="${hx(w.credit)}"><span class="sh"><canvas></canvas></span><span class="lab">${hx(w.title)} · ${hx(w.credit)}</span>${PL}</a>`).join('');
+    /* rows close cleanly whatever the count: desktop 3 across with the first piece 2x2, phone first full then 2-up */
+    PW.classList.add('picked');PW.classList.toggle('r1',(n+3)%3===1);PW.classList.toggle('r2',(n+3)%3===2);PW.classList.toggle('podd',(n-1)%2===1)}
+  PW.classList.remove('wait');startWork()});
+function startWork(){
+$$('#pieces .piece .lab').forEach(l=>{const [t,c]=l.textContent.split(' · ');if(c)l.innerHTML=`<b>${t}</b><small>${c}</small>`});
+pieces=$$('#pieces .piece').map((el,i)=>{const d=el.dataset,a=Kit.media(el.querySelector('canvas'),{clip:d.clip,title:d.title,credit:d.credit},d.base?{base:d.base}:{});return{el,a,i,p:0,wall:null}});
+pieces.forEach(P=>{if(wallIO&&!still)wallIO.observe(P.el);else wall(P);if(still){openPiece(P);return}Kit.once(P.el,()=>setTimeout(()=>openPiece(P),(P.el.getBoundingClientRect().left/innerWidth)*260),.38)});
+const LIST=pieces.map(P=>({clip:P.el.dataset.clip,base:P.el.dataset.base,title:P.el.dataset.title,credit:P.el.dataset.credit}));
 pieces.forEach((P,i)=>{P.el.addEventListener('click',e=>{e.preventDefault();Viewer.open(LIST,i,P.el)});P.el.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();Viewer.open(LIST,i,P.el)}})});
+}
 /* 8. what we make: option B's line icons draw on one after another, then loop */
 AmIcons.mount($('#doorrow'));$$('#doorrow .door').forEach((d,i)=>Kit.once(d,e=>setTimeout(()=>e.classList.add('in'),i*140),.4));
 /* 9. the wave: rises, breaks over the torn edge, settles into the ocean */
@@ -444,6 +464,6 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796258088"></script>
+<script src="../shared/nav.js?v=1796260791"></script>
 </body>
 </html>

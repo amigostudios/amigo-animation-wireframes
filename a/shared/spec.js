@@ -59,9 +59,14 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   $$('#grid .piece').forEach((el,i)=>{const a=Kit.media(el.querySelector('canvas'),cfg.work[i],{offset:1.2+i*.9});el.classList.add('open');
     if(Kit.touchy)a.play();else{el.addEventListener('pointerenter',()=>a.play());el.addEventListener('pointerleave',()=>a.pause());el.addEventListener('focus',()=>a.play());el.addEventListener('blur',()=>a.pause())}});
   /* showcase: tiles play on hover (on a phone, while on screen); a click opens the viewer (sound, previous / next, swipe, Esc) */
-  if(SIMPLE){const real=show.filter(w=>!w.ph);$$('#show button.tile').forEach((el,i)=>{const w=real[i],a=Kit.media(el.querySelector('canvas'),w,{offset:1.2+i*.9});
+  const wireShow=items=>{const real=items.filter(w=>!w.ph);$$('#show button.tile').forEach((el,i)=>{const w=real[i],a=Kit.media(el.querySelector('canvas'),w,{offset:1.2+i*.9,base:w.base});
       if(Kit.touchy)a.play();else{el.addEventListener('pointerenter',()=>a.play());el.addEventListener('pointerleave',()=>a.pause());el.addEventListener('focus',()=>a.play());el.addEventListener('blur',()=>a.pause())}
-      el.addEventListener('click',()=>Viewer.open(real,i,el))})}
+      el.addEventListener('click',()=>Viewer.open(real,i,el))})};
+  if(SIMPLE)wireShow(show);
+  /* 12-02: the showcase fills live from the portfolio picks board (curate/), in the Curated order. No picks (or offline): placeholders stay.
+     Packages has no picks column yet; Internal picks wait for an Internal page. ?nopicks shows the placeholders. */
+  const PK={commercials:'comm',ui:'ui','3d':'3d'}[cfg.key];
+  if(SIMPLE&&PK&&window.SitePicks)SitePicks.get(PK).then(list=>{if(!list.length)return;const box=$('#show');box.innerHTML=list.map(tile).join('');box.classList.add('picked');wireShow(list);Kit.reveals()});
   /* other specialties: option B's line icons (shared/icons.js) draw on one after another, then loop */
   if(window.AmIcons){AmIcons.mount($('.other'));$$('.other a').forEach((a,i)=>Kit.once(a,e=>setTimeout(()=>e.classList.add('in'),i*140),.4))}
   Kit.words($('#cta-h'));Kit.fixG();Kit.once($('#cta-h'),e=>e.classList.add('in'),.5);

@@ -20,7 +20,7 @@ function build(){
 }
 function stop(){const st=V.querySelector('.vw-st'),v=st.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}if(art&&art.pause)art.pause();art=null;st.innerHTML=''}
 function show(i){const n=L.length;I=((i%n)+n)%n;const w=L[I],st=V.querySelector('.vw-st');stop();
-  if(w.clip){const v=document.createElement('video');v.src='../shared/media/clips/'+w.clip+'.mp4';v.poster='../shared/media/clips/'+w.clip+'.jpg';v.controls=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');st.appendChild(v);v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+  if(w.clip){const v=document.createElement('video'),b=w.base||'../shared/media/clips/';/* 12-02: picked pieces live in curate/media (w.base) */v.src=b+w.clip+'.mp4';v.poster=b+w.clip+'.jpg';v.controls=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');st.appendChild(v);v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
   else{const c=document.createElement('canvas');st.appendChild(c);art=new Kit.Art(c,[w],{});art.size&&art.size();art.play()}
   V.querySelector('.vw-cap b').textContent=w.clip?w.title:'[Piece]';V.querySelector('.vw-cap span').textContent=w.clip?w.credit:'[Credit]';V.querySelector('.vw-n').textContent=(I+1)+' / '+n;
   V.querySelectorAll('.vw-b').forEach(b=>b.hidden=n<2)}
