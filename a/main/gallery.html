@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796328253">
+<link rel="stylesheet" href="../shared/site.css?v=1796328528">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -77,6 +77,12 @@
 .who img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92);transition:filter .35s,transform .7s var(--out)}
 .who:hover img{filter:none;transform:scale(1.04)}
 .who strong{display:block;margin-top:12px}.who span{color:var(--dim)}
+/* 12-03: a small team (1 to 3 people) stops being a half-empty row of four: two or three across, and on wide screens the heading sits beside the portraits */
+@media(min-width:761px){#team:not(:has(>.who:nth-of-type(4))){grid-template-columns:repeat(2,minmax(0,1fr))}#team:has(>.who:nth-of-type(3)):not(:has(>.who:nth-of-type(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){#about:not(:has(>#team>.who:nth-of-type(4))){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+#about:not(:has(>#team>.who:nth-of-type(4)))>.head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;padding-right:32px;position:sticky;top:0}
+#about:not(:has(>#team>.who:nth-of-type(4)))>.head>span{max-width:34ch}
+#about>#team:not(:has(>.who:nth-of-type(4))){padding-left:0;padding-top:clamp(56px,7vw,96px)}}
 /* contact: the wave breaks over the tear into the ocean */
 .close{position:relative;margin-top:clamp(70px,8vw,120px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#10181A url(../shared/media/ocean.jpg) center 70%/cover no-repeat;isolation:isolate}
 .close::before{content:"";position:absolute;inset:0;background:rgba(16,24,26,.3);z-index:-1}
@@ -304,12 +310,12 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796328253"></script>
-<script src="../shared/kit.js?v=1796328253"></script>
-<script src="../shared/logos.js?v=1796328253"></script>
-<script src="../shared/viewer.js?v=1796328253"></script>
+<script src="../shared/data.js?v=1796328528"></script>
+<script src="../shared/kit.js?v=1796328528"></script>
+<script src="../shared/logos.js?v=1796328528"></script>
+<script src="../shared/viewer.js?v=1796328528"></script>
 <script src="../shared/picks-site.js?v=2"></script>
-<script src="../shared/icons.js?v=1796328253"></script>
+<script src="../shared/icons.js?v=1796328528"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -464,7 +470,7 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796328253"></script>
-<script src="../shared/edits.js?v=1796328253"></script>
+<script src="../shared/nav.js?v=1796328528"></script>
+<script src="../shared/edits.js?v=1796328528"></script>
 </body>
 </html>
