@@ -37,7 +37,7 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 .people button small{font-size:13px}
 .people button[aria-selected=true]{color:var(--ink)}
 .people button[aria-selected=true] h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-.tabs{display:flex;gap:6px;padding:14px var(--gut) 4px;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px var(--gut) 4px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center}
 .tabs button b{font-weight:500;color:var(--ink)}
@@ -182,3 +182,8 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 .rn .row button.go{background:var(--ink);color:#000;border-color:var(--ink);font-weight:600}
 .rn .row [data-r]{margin-right:auto}
 .rn .row{background:none;padding:0;max-width:none;border-radius:0;text-align:right}
+
+/* 12-02: All tab, category headings in the grid */
+.grid h3.sec{grid-column:1/-1;margin:14px 0 -6px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+.grid h3.sec:first-child{margin-top:0;border-top:0;padding-top:0}
+.grid h3.sec em{font-style:normal;color:var(--mute);margin-left:6px}

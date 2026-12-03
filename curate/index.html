@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=6">
+<link rel="stylesheet" href="board.css?v=7">
 </head>
 <body>
 <header class="bar"><div class="row">
@@ -22,21 +22,23 @@
 <main class="grid" id="grid"></main>
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
-<script src="catalog.js?v=6"></script>
-<script src="config.js?v=6" onerror="void 0"></script>
-<script src="shared.js?v=6"></script>
-<script src="store.js?v=6"></script>
-<script src="ui.js?v=6"></script>
+<script src="catalog.js?v=7"></script>
+<script src="config.js?v=7" onerror="void 0"></script>
+<script src="shared.js?v=7"></script>
+<script src="store.js?v=7"></script>
+<script src="ui.js?v=7"></script>
 <script>
 const S = PickStore, {CAT, BY, OWN, media, len, ago, esc, sub, T, Viewer} = UI;
 const PEN = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 1.5l3 3L5 14H2v-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const CATS = ['Commercial','UI','Explainer','3D','VFX','Documentary','Internal','Elements','Unsorted'];
 const FILT = [['all','All'],['open','Not decided'],['yes','Yes'],['maybe','Maybe'],['no','No']];
 const HOME_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
-let cur = {who: 'james', cat: 'Commercial', f: 'all'};
+let cur = {who: 'james', cat: 'All', f: 'all'};
 (function fromHash(){ const [w,c,f] = decodeURIComponent(location.hash.slice(1)).split('/'); if (OWN[w]) cur.who = w; if (c) cur.cat = c; if (f) cur.f = f; })();
 const saveHash = () => history.replaceState(null, '', '#' + [cur.who, cur.cat, cur.f].map(encodeURIComponent).join('/'));
-const pieces = (w, c) => CAT.filter(x => x.owner === w && (!c || x.cat === c));
+const pieces = (w, c) => CAT.filter(x => x.owner === w && (!c || c === 'All' || x.cat === c));
+/* 'All' comes first when a person has more than one category (James); Austin has one list */
+const tabsFor = w => { const cs = CATS.filter(c => pieces(w, c).length); return cs.length > 1 ? ['All', ...cs] : cs; };
 const vOf = id => (S.get(id) || {}).v || null;
 const pass = (id) => cur.f === 'all' || (cur.f === 'open' ? !vOf(id) : vOf(id) === cur.f);
 
@@ -44,9 +46,9 @@ function drawHeads(){
   const P = document.getElementById('people');
   P.innerHTML = Object.entries(OWN).map(([k,n]) => { const all = pieces(k), done = all.filter(x => vOf(x.id)).length;
     return `<button role="tab" aria-selected="${cur.who===k}" data-w="${k}"><h2>${n.toUpperCase()}</h2><small>${done} of ${all.length} decided</small></button>`; }).join('');
-  P.querySelectorAll('button').forEach(b => b.onclick = () => { cur.who = b.dataset.w; if (!pieces(cur.who, cur.cat).length) cur.cat = firstCat(); render(); });
+  P.querySelectorAll('button').forEach(b => b.onclick = () => { cur.who = b.dataset.w; if (!tabsFor(cur.who).includes(cur.cat)) cur.cat = firstCat(); render(); });
   const T = document.getElementById('tabs');
-  T.innerHTML = CATS.filter(c => pieces(cur.who, c).length).map(c => { const all = pieces(cur.who, c), done = all.filter(x => vOf(x.id)).length;
+  T.innerHTML = tabsFor(cur.who).map(c => { const all = pieces(cur.who, c), done = all.filter(x => vOf(x.id)).length;
     return `<button role="tab" aria-selected="${cur.cat===c}" data-c="${esc(c)}"><b>${esc(c)}</b><em>${done}/${all.length}</em></button>`; }).join('');
   T.querySelectorAll('button').forEach(b => b.onclick = () => { cur.cat = b.dataset.c; render(); });
   const all = pieces(cur.who, cur.cat), n = v => all.filter(x => vOf(x.id) === v).length;
@@ -55,7 +57,7 @@ function drawHeads(){
     `<span class="tally"><b>${n('yes')}</b> yes · <b>${n('maybe')}</b> maybe · <b>${n('no')}</b> no</span>`;
   tl.querySelectorAll('button').forEach(b => b.onclick = () => { cur.f = b.dataset.f; render(); });
 }
-const firstCat = () => CATS.find(c => pieces(cur.who, c).length);
+const firstCat = () => tabsFor(cur.who)[0];
 
 /* vote + place controls, used on cards and in the viewer */
 function controls(id, box){
@@ -111,7 +113,11 @@ function render(){
   const G = document.getElementById('grid'); G.innerHTML = '';
   const list = pieces(cur.who, cur.cat).filter(c => pass(c.id));
   if (!list.length) { G.innerHTML = `<p class="empty">Nothing here with this filter.</p>`; return; }
-  list.forEach(c => G.appendChild(card(c)));
+  if (cur.cat === 'All') list.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat));
+  let last = null;
+  list.forEach(c => { if (cur.cat === 'All' && c.cat !== last) { last = c.cat; const n = list.filter(x => x.cat === c.cat).length;
+      G.insertAdjacentHTML('beforeend', `<h3 class="sec">${esc(c.cat)} <em>${n}</em></h3>`); }
+    G.appendChild(card(c)); });
 }
 S.on((st, src) => {
   if (src === 'status' || src === 'who') return;
@@ -119,6 +125,7 @@ S.on((st, src) => {
   document.querySelectorAll('#grid .card').forEach(fill); drawHeads();
 });
 UI.statusUI(); UI.whoUI();
+if (!tabsFor(cur.who).includes(cur.cat)) cur.cat = firstCat();
 S.init();
 </script>
 </body>
