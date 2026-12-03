@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=5">
+<link rel="stylesheet" href="board.css?v=6">
 </head>
 <body>
 <header class="bar"><div class="row">
@@ -18,17 +18,18 @@
 <div class="people" role="tablist" id="people"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="tools" id="tools"></div>
-<p class="hint"><span class="k">Click</span><span class="tp">Tap</span> a piece to play it large. <span class="k">Keys: hover a card (or in the large player) and press Y, M or N; H toggles Home. Arrows step through in the player.</span> Turn on as many pages as a piece should show on.</p>
+<p class="hint"><span class="k">Click</span><span class="tp">Tap</span> a piece to play it large. <span class="k">Keys: hover a card (or in the large player) and press Y, M or N; H toggles Home. Arrows step through in the player.</span> Turn on as many pages as a piece should show on. The pencil next to a title renames it, on the board and the site.</p>
 <main class="grid" id="grid"></main>
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
-<script src="catalog.js?v=5"></script>
-<script src="config.js?v=5" onerror="void 0"></script>
-<script src="shared.js?v=5"></script>
-<script src="store.js?v=5"></script>
-<script src="ui.js?v=5"></script>
+<script src="catalog.js?v=6"></script>
+<script src="config.js?v=6" onerror="void 0"></script>
+<script src="shared.js?v=6"></script>
+<script src="store.js?v=6"></script>
+<script src="ui.js?v=6"></script>
 <script>
-const S = PickStore, {CAT, BY, OWN, media, len, ago, esc, sub, Viewer} = UI;
+const S = PickStore, {CAT, BY, OWN, media, len, ago, esc, sub, T, Viewer} = UI;
+const PEN = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 1.5l3 3L5 14H2v-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const CATS = ['Commercial','UI','Explainer','3D','VFX','Documentary','Internal','Elements','Unsorted'];
 const FILT = [['all','All'],['open','Not decided'],['yes','Yes'],['maybe','Maybe'],['no','No']];
 const HOME_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
@@ -76,7 +77,8 @@ const viewCtl = {draw: (id, box) => controls(id, box), key: keyVote};
 function card(c){
   const el = document.createElement('article'); el.className = 'card'; el.dataset.id = c.id; el.tabIndex = 0;
   el.innerHTML = `<button class="mb" aria-label="Play ${esc(c.title)} large"><img loading="lazy" src="${media(c.id,'jpg')}" alt=""><span class="len">${len(c.dur)}</span></button>
-    <div class="info"><strong>${esc(c.title)}</strong><span>${esc(sub(c))}</span></div><div class="ctl"></div><div class="by"></div>`;
+    <div class="info"><div class="tt"><strong></strong><button class="ren" aria-label="Rename ${esc(c.title)}" title="Rename">${PEN}</button></div><span class="sb"></span></div><div class="ctl"></div><div class="by"></div>`;
+  el.querySelector('.ren').onclick = (e) => { e.stopPropagation(); UI.rename(c.id); };
   const mb = el.querySelector('.mb');
   mb.onclick = () => { const ids = [...document.querySelectorAll('#grid .card')].map(x => x.dataset.id); Viewer.open(ids, ids.indexOf(c.id), viewCtl); };
   if (matchMedia('(hover:hover)').matches) {
@@ -92,6 +94,8 @@ function card(c){
 }
 function fill(el){
   const id = el.dataset.id, p = S.get(id) || {}, box = el.querySelector('.ctl');
+  el.querySelector('.info strong').textContent = T(BY[id]); el.querySelector('.info .sb').textContent = sub(BY[id]);
+  el.classList.toggle('named', !!S.name(id));
   box.innerHTML = ''; controls(id, box);
   el.classList.toggle('no', p.v === 'no'); el.classList.toggle('yes', p.v === 'yes');
   const mb = el.querySelector('.mb'); mb.querySelector('.badge')?.remove();

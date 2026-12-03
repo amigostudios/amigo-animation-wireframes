@@ -28,17 +28,19 @@
     catch (e) { if (/passcode/i.test(e.message)) { localStorage.removeItem(CODE); await ask(); return rpc(fn, Object.assign({ code: code() }, body)); } throw e; }
   }
   async function load() {
-    const [p, o] = await Promise.all(['picks?select=*', 'orders?select=*'].map(q => fetch(`${C.url}/rest/v1/${q}`, { headers: H }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+    const [p, o, n] = await Promise.all(['picks?select=*', 'orders?select=*', 'names?select=*'].map(q => fetch(`${C.url}/rest/v1/${q}`, { headers: H }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
     const picks = {}, order = {};
     p.forEach(r => picks[r.id] = { v: r.v, pages: r.pages || [r.home ? 'home' : null, r.page].filter(Boolean), by: r.by, at: +r.at });
     o.forEach(r => order[r.k] = r.ids || []);
-    return { picks, order };
+    const names = {}; (n || []).forEach(r => names[r.id] = { title: r.title || '', client: r.client || '', by: r.by, at: +r.at });
+    return { picks, order, names };
   }
   let pending = 0, last = '';
   window.PICKS_BACKEND = {
     name: 'shared',
     load: async () => { const s = await load(); last = JSON.stringify(s); return s; },
     async savePick(id, p) { pending++; try { await write('save_pages', { p_id: id, p_v: p ? p.v : null, p_pages: p ? p.pages : [], p_by: p ? p.by || '' : '' }); } finally { pending--; } },
+    async saveName(id, nm) { pending++; try { await write('save_name', { p_id: id, p_title: nm ? nm.title : '', p_client: nm ? nm.client : '', p_by: nm ? nm.by || '' : '' }); } finally { pending--; } },
     async saveOrder(k, ids) { pending++; try { await write('save_order', { p_k: k, p_ids: ids }); } finally { pending--; } },
     watch(cb) {
       const tick = async () => {

@@ -1,6 +1,6 @@
 /* Picks store shared by the board, the Curated page and (later) the site pages.
    state = { picks: { <id>: { v:'yes'|'maybe'|'no', pages:['home','comm','ui','3d','internal' (any number)], by, at } },
-             order: { <page or 'home'>: [ids] } }
+             order: { <page or 'home'>: [ids] }, names: { <id>: { title, client, by, at } } }  (names override the catalog)
    Backend: local (this browser only) until window.PICKS_CFG names a shared one. */
 (function () {
   const PAGES = [
@@ -14,7 +14,7 @@
   const ORDER = ALL.map(p => p.k);
   const sortPages = (l) => [...new Set(l)].filter(k => ORDER.includes(k)).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   const KEY = 'amigo-picks-v1';
-  let state = { picks: {}, order: {} };
+  let state = { picks: {}, order: {}, names: {} };
   const subs = new Set();
   const emit = (src) => subs.forEach(f => f(state, src));
   const who = () => localStorage.getItem('amigo-picks-who') || '';
@@ -22,9 +22,10 @@
   /* ---------- backends ---------- */
   const Local = {
     name: 'local',
-    async load() { try { return JSON.parse(localStorage.getItem(KEY)) || { picks: {}, order: {} }; } catch (e) { return { picks: {}, order: {} }; } },
+    async load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
     async savePick() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
     async saveOrder() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
+    async saveName() { localStorage.setItem(KEY, JSON.stringify(state)); bc && bc.postMessage(1); },
     watch(cb) { if (bc) bc.onmessage = async () => cb(await Local.load()); window.addEventListener('storage', async e => { if (e.key === KEY) cb(await Local.load()); }); },
   };
   const bc = 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
@@ -102,6 +103,15 @@
       const pos = (id) => { const i = ord.indexOf(id); return i < 0 ? 1e9 + (state.picks[id].at || 0) / 1e3 : i; };
       return ids.sort((a, b) => pos(a) - pos(b));
     },
+    /* rename: empty title and client = back to the catalog name */
+    name(id) { return state.names[id] || null; },
+    async rename(id, title, client) {
+      title = (title || '').trim(); client = (client || '').trim();
+      if (!title && !client) delete state.names[id]; else state.names[id] = { title, client, by: who(), at: Date.now() };
+      emit('local'); setStatus('saving');
+      try { await B.saveName(id, state.names[id] || null); setStatus(B.name === 'local' ? 'local' : 'saved'); }
+      catch (e) { console.error(e); setStatus('error'); }
+    },
     export() { return JSON.stringify(state, null, 1); },
   };
   /* also upgrades picks saved before multi-page (page + home) */
@@ -111,7 +121,7 @@
       const pages = Array.isArray(p.pages) ? p.pages : [p.home ? 'home' : null, p.page].filter(Boolean);
       picks[id] = { v: p.v, pages: sortPages(pages), by: p.by, at: p.at };
     }
-    return { picks, order: s.order || {} };
+    return { picks, order: s.order || {}, names: s.names || {} };
   }
   window.PickStore = Store;
 })();

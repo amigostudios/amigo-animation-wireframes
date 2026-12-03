@@ -8,7 +8,24 @@
   const len = (s) => s ? (s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '0:' + String(s).padStart(2, '0')) : '';
   const ago = (t) => { if (!t) return ''; const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const sub = (c) => [c.client, c.year, c.note].filter(Boolean).join(' · ');
+  /* names set on the board override the catalog */
+  const T = (c) => ((S.name(c.id) || {}).title) || c.title;
+  const CL = (c) => ((S.name(c.id) || {}).client) || c.client;
+  const sub = (c) => [CL(c), c.year, c.note].filter(Boolean).join(' · ');
+  /* rename dialog: title + client; blank both to go back to the original */
+  function rename(id) {
+    const c = BY[id]; let d = document.getElementById('rn');
+    if (!d) { d = document.createElement('div'); d.id = 'rn'; d.className = 'who rn'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); }
+    d.innerHTML = `<form><h2>RENAME</h2><p>How it shows on the board and the site. Original: ${esc(c.title)} · ${esc(c.client)}</p>
+      <label>Title<input name="t" value="${esc(T(c))}" maxlength="120" autocomplete="off"></label>
+      <label>Client<input name="c" value="${esc(CL(c))}" maxlength="80" autocomplete="off"></label>
+      <div class="row"><button type="button" data-x>Cancel</button><button type="button" data-r>Use original</button><button type="submit" class="go">Save</button></div></form>`;
+    const f = d.querySelector('form'), close = () => d.classList.remove('open');
+    d.classList.add('open'); f.t.focus(); f.t.select();
+    f.onsubmit = (e) => { e.preventDefault(); const t = f.t.value.trim(), cl = f.c.value.trim(); close(); S.rename(id, t === c.title ? '' : t, cl === c.client ? '' : cl); };
+    d.querySelector('[data-x]').onclick = close; d.querySelector('[data-r]').onclick = () => { close(); S.rename(id, '', ''); };
+    d.onclick = (e) => { if (e.target === d) close(); }; d.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  }
 
   function statusUI() {
     const el = document.getElementById('stat'), note = document.getElementById('note');
@@ -61,7 +78,7 @@
     show() {
       const c = BY[this.list[this.i]]; const v = this.el.querySelector('video');
       v.poster = media(c.id, 'jpg'); v.src = c.full ? `media/full/${c.id}.mp4` : media(c.id, 'mp4'); v.muted = !c.full; v.controls = !!c.full; v.loop = !c.full; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-      this.el.querySelector('.vi strong').textContent = c.title;
+      this.el.querySelector('.vi strong').textContent = T(c);
       this.el.querySelector('.vi span').textContent = `${OWN[c.owner]} · ${sub(c)}${c.full ? ' · full piece, ' + len(c.dur) + ', with sound' : ' · 8 s preview of ' + len(c.dur)}`;
       this.el.querySelector('.ct').textContent = `${this.i + 1} of ${this.list.length}`;
       this.drawCtl();
@@ -71,5 +88,5 @@
     close() { this.el.classList.remove('open'); const v = this.el.querySelector('video'); v.pause(); v.removeAttribute('src'); v.load(); document.body.style.overflow = ''; },
   };
 
-  window.UI = { CAT, BY, OWN, media, len, ago, esc, sub, statusUI, whoUI, Viewer };
+  window.UI = { CAT, BY, OWN, media, len, ago, esc, sub, T, CL, rename, statusUI, whoUI, Viewer };
 })();

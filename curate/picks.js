@@ -10,14 +10,15 @@
     const C = window.PICKS_CFG;
     const cat = await fetch(base + 'catalog.json').then(r => r.json());
     const by = Object.fromEntries(cat.map(c => [c.id, c]));
-    let picks = [], orders = [];
+    let picks = [], orders = [], names = [];
     if (C && C.url) {
       const H = Object.assign({ apikey: C.key }, /^eyJ/.test(C.key) ? { Authorization: 'Bearer ' + C.key } : {});
       try {
-        [picks, orders] = await Promise.all(['picks?select=*&v=eq.yes', 'orders?select=*'].map(q => fetch(`${C.url}/rest/v1/${q}`, { headers: H, cache: 'no-store' }).then(r => r.json())));
+        [picks, orders, names] = await Promise.all(['picks?select=*&v=eq.yes', 'orders?select=*', 'names?select=*'].map(q => fetch(`${C.url}/rest/v1/${q}`, { headers: H, cache: 'no-store' }).then(r => r.json())));
       } catch (e) { console.warn('picks unreachable', e); }
     }
     const ord = Object.fromEntries((orders || []).map(o => [o.k, o.ids || []]));
+    (Array.isArray(names) ? names : []).forEach(n => { if (by[n.id]) by[n.id] = Object.assign({}, by[n.id], n.title ? { title: n.title } : {}, n.client ? { client: n.client } : {}); });
     return {
       forPage(k) {
         const ids = picks.filter(p => (p.pages || [p.home ? 'home' : null, p.page]).includes(k) && by[p.id]).map(p => p.id);

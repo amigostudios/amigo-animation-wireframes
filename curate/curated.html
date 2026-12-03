@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curated · Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=5">
+<link rel="stylesheet" href="board.css?v=6">
 </head>
 <body>
 <header class="bar"><div class="row">
@@ -23,13 +23,13 @@
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<script src="catalog.js?v=5"></script>
-<script src="config.js?v=5"></script>
-<script src="shared.js?v=5"></script>
-<script src="store.js?v=5"></script>
-<script src="ui.js?v=5"></script>
+<script src="catalog.js?v=6"></script>
+<script src="config.js?v=6"></script>
+<script src="shared.js?v=6"></script>
+<script src="store.js?v=6"></script>
+<script src="ui.js?v=6"></script>
 <script>
-const S = PickStore, {BY, OWN, media, esc, sub, Viewer} = UI;
+const S = PickStore, {BY, OWN, media, esc, sub, T, Viewer} = UI;
 const FIT = 12;
 const COLS = S.ALL.map(p => ({k:p.k, n:p.n}));
 const TRAYS = [{k:'nopage', n:'Yes, no page yet'}, {k:'maybe', n:'Maybe'}];
@@ -49,7 +49,7 @@ function row(id, k, i){
   const num = k === 'maybe' || k === 'nopage' ? '' : `<span class="n">${i+1}</span>`;
   return `<div class="it" data-id="${id}"><button class="h" aria-label="Drag to reorder">${DOTS}</button>
     <span class="th" data-play><img src="${media(id,'jpg')}" alt="" loading="lazy">${num}<span class="ow ${c.owner[0]}" title="${OWN[c.owner]}">${c.owner[0].toUpperCase()}</span></span>
-    <div class="t"><strong>${esc(c.title)}</strong><span>${esc(sub(c))}</span>${also(id, k)}</div><button class="m" aria-label="Move ${esc(c.title)}" data-menu>⋯</button></div>`;
+    <div class="t"><strong>${esc(T(c))}</strong><span>${esc(sub(c))}</span>${also(id, k)}</div><button class="m" aria-label="Move or rename ${esc(T(c))}" data-menu>⋯</button></div>`;
 }
 function column(def, tray){
   const ids = idsFor(def.k);
@@ -99,6 +99,7 @@ function openMenu(btn, id, k){
   const list = k === 'maybe' || k === 'nopage' ? [] : idsFor(k);
   M.innerHTML = `<small>Show on (any number)</small>${pages}<hr>
     ${list.length > 1 ? `<button data-a="top">Move to top of ${S.PAGE_NAME[k]}</button><button data-a="bottom">Move to bottom of ${S.PAGE_NAME[k]}</button><hr>` : ''}
+    <button data-a="rename">Rename…</button><hr>
     <button data-a="maybe">Back to Maybe</button><button data-a="no">Drop it (No)</button><button data-a="play">Play</button>`;
   const r = btn.getBoundingClientRect(); M.classList.add('open');
   const mw = M.offsetWidth, mh = M.offsetHeight;
@@ -113,6 +114,7 @@ function openMenu(btn, id, k){
     else if (a === 'no') await S.pick(id, {v: 'no'});
     else if (a === 'top' || a === 'bottom') { const l = list.filter(x => x !== id); a === 'top' ? l.unshift(id) : l.push(id); await S.setOrder(k, l); }
     else if (a === 'play') playFrom(id, k);
+    else if (a === 'rename') { UI.rename(id); return; }
     render();
   };
 }
@@ -129,7 +131,7 @@ addEventListener('scroll', closeMenu, {passive: true});
 function playFrom(id, k){ const l = idsFor(k); Viewer.open(l, l.indexOf(id), {draw: (x, box) => {}}); }
 
 document.getElementById('copy').onclick = async () => {
-  const out = {}; COLS.forEach(c => out[c.k] = idsFor(c.k).map(id => ({id, title: BY[id].title, client: BY[id].client, owner: BY[id].owner})));
+  const out = {}; COLS.forEach(c => out[c.k] = idsFor(c.k).map(id => ({id, title: T(BY[id]), client: UI.CL(BY[id]), owner: BY[id].owner})));
   try { await navigator.clipboard.writeText(JSON.stringify(out, null, 1)); document.getElementById('copied').textContent = 'Copied.'; } catch (e) { document.getElementById('copied').textContent = 'Copy blocked by the browser.'; }
 };
 S.on((st, src) => { if (src !== 'status' && src !== 'who') render(); });
