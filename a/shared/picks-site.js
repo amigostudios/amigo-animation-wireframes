@@ -14,7 +14,7 @@
     if (new URLSearchParams(location.search).has('nopicks')) return Promise.resolve([]);   // ?nopicks shows the page as it was
     const t = new Promise(ok => setTimeout(() => ok(null), 3000));
     return Promise.race([load().then(P => P.forPage(k)).catch(e => { console.warn('picks', e); return []; }), t])
-      .then(list => (list || []).map(c => ({ clip: c.id, base: CUR + 'media/', title: c.title, credit: c.client, owner: c.owner })));
+      .then(list => (list || []).map(c => ({ clip: c.id, base: CUR + 'media/', full: c.full || '', title: c.title, credit: c.client, owner: c.owner })));
   }
   window.SitePicks = { get, CUR };
 })();
