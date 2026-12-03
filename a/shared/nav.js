@@ -13,14 +13,14 @@ function build(){
   if($('.nh'))return;
   const hd=document.createElement('header');hd.className='nh';
   hd.innerHTML=`<a class="nh-logo" href="${spec?home:'#top'}" aria-label="Amigo Animation, home"><img src="../shared/media/amigo-logo.png" alt="" width="89" height="86"></a>
-    <nav aria-label="Main"><ul class="nh-nav">${[['Work','work'],['What we make','doors'],['Team','about']].map(([t,k])=>`<li><a class="nt" href="${h(k)}">${t}</a></li>`).join('')}<li><a class="nh-cta" href="${h('start')}">Start a project</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nh-nav">${[['Work','work'],['What we make','doors'],['Team','about']].map(([t,k])=>`<li><a class="nt" href="${h(k)}" data-ed="nav.${k}">${t}</a></li>`).join('')}<li><a class="nh-cta" href="${h('start')}" data-ed="nav.start">Start a project</a></li></ul></nav>
     <button class="nh-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nh-menu"><span></span></button>`;
   const mm=document.createElement('div');mm.className='nh-menu';mm.id='nh-menu';mm.setAttribute('role','dialog');mm.setAttribute('aria-modal','true');mm.setAttribute('aria-label','Menu');mm.setAttribute('aria-hidden','true');
   mm.innerHTML=`<button class="nh-x" type="button" aria-label="Close menu"><span></span></button><nav aria-label="Menu">
-    <a class="m-link" style="--i:0" href="${h('work')}">Work</a><a class="m-link" style="--i:1" href="${h('doors')}">What we make</a>
-    <ul class="m-work">${DOORS.map(([k,n,t],i)=>`<li style="--i:${2+i*.5}"><a href="../${k}/index.html${full}"><img src="../shared/media/clips/${t}.jpg" alt="" width="440" height="248" loading="lazy"><span>${n}</span></a></li>`).join('')}</ul>
-    <a class="m-link" style="--i:4.5" href="${h('about')}">Team</a></nav>
-    <div class="m-foot" style="--i:5.5"><a class="m-cta" href="${h('start')}">Start a project</a><p><span>[Phone]</span><span>[Email]</span></p></div>`;
+    <a class="m-link" style="--i:0" href="${h('work')}" data-ed="nav.work">Work</a><a class="m-link" style="--i:1" href="${h('doors')}" data-ed="nav.doors">What we make</a>
+    <ul class="m-work">${DOORS.map(([k,n,t],i)=>`<li style="--i:${2+i*.5}"><a href="../${k}/index.html${full}"><img src="../shared/media/clips/${t}.jpg" alt="" width="440" height="248" loading="lazy"><span data-pn="${k}">${n}</span></a></li>`).join('')}</ul>
+    <a class="m-link" style="--i:4.5" href="${h('about')}" data-ed="nav.about">Team</a></nav>
+    <div class="m-foot" style="--i:5.5"><a class="m-cta" href="${h('start')}" data-ed="nav.start">Start a project</a><p><span data-ed="contact.phone">[Phone]</span><span data-ed="contact.email">[Email]</span></p></div>`;
   document.body.prepend(mm);document.body.prepend(hd);document.documentElement.classList.add('has-nh');
   const burger=$('.nh-burger',hd),x=$('.nh-x',mm);
   const set=on=>{mm.classList.toggle('open',on);mm.setAttribute('aria-hidden',!on);burger.setAttribute('aria-expanded',on);document.documentElement.classList.toggle('vw-lock',on);(on?x:burger).focus({preventScroll:true})};

@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796262448">
+<link rel="stylesheet" href="../shared/site.css?v=1796274277">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -248,15 +248,15 @@ footer{justify-content:flex-start}
 </style>
 </head>
 <body>
-<header class="hero" id="top">
+<header class="hero" id="top" data-header="home">
   <div class="bg" aria-hidden="true"></div>
   <div class="top pad">
     <a class="logo" href="#top" aria-label="Amigo home" data-logo="58"></a><span class="tag el">Design + motion, Oceanside CA</span>
     <nav class="main" aria-label="Main"><a href="#work" style="--i:0">Work</a><a href="#doors" style="--i:1">What we make</a><a href="#about" style="--i:2">Team</a><a href="#start" class="go" style="--i:3">Start a project</a></nav>
   </div>
   <canvas id="wm" aria-hidden="true"></canvas><canvas id="tl" role="img" aria-label="The word Animation, with each letter bouncing into place on an animation timeline"></canvas>
-  <div class="lead pad"><h1 id="word" aria-label="Animation">ANIMATION</h1><p>Design + Motion, San Diego</p>
-    <div class="pitch" id="say"><h2 id="line">[What we do and who it's for]</h2><div><p>[Two sentences of positioning, once the name and focus are decided.]</p><a class="btn" href="#start">Start a project <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></div>
+  <div class="lead pad"><h1 id="word" aria-label="Animation" data-ed="home.word" data-fx="letters">ANIMATION</h1><p data-ed="home.sub">Design + Motion, San Diego</p>
+    <div class="pitch" id="say"><h2 id="line" data-ed="home.line">[What we do and who it's for]</h2><div><p data-ed="home.pitch">[Two sentences of positioning, once the name and focus are decided.]</p><a class="btn" href="#start"><span data-ed="btn.start">Start a project</span> <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div></div>
   <svg class="tear b" data-tear="4" aria-hidden="true"></svg>
   <div class="grainy" aria-hidden="true"></div>
 </header>
@@ -268,9 +268,9 @@ footer{justify-content:flex-start}
     <button class="x" type="button" aria-label="Close the reel"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg></button>
   </div>
 </section>
-<section aria-labelledby="c-h"><div class="head pad" style="padding-top:clamp(44px,5vw,72px);padding-bottom:18px"><h2 id="c-h" class="rv lbl">Who we have worked with</h2></div>
+<section aria-labelledby="c-h"><div class="head pad" style="padding-top:clamp(44px,5vw,72px);padding-bottom:18px"><h2 id="c-h" class="rv lbl" data-ed="home.clients">Who we have worked with</h2></div>
   <div class="cwrap"><div class="clients" id="clients"><div data-k="jeep"></div><div data-k="harley"></div><div data-k="zebra"></div><div data-k="adobe"></div><div data-k="hp"></div><div data-k="general"></div><div data-k="reef"></div><div data-k="skatelite"></div><div data-k="sdairport"></div><div data-k="google"></div><div data-k="toyota"></div><div data-k="yeti"></div><div data-k="apple"></div><div data-k="cocacola"></div><div data-k="patagonia"></div><div data-k="rivian"></div><div data-k="sonos"></div><div data-k="microsoft"></div></div></div></section>
-<section id="work" aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Selected work</h2><a href="#work" class="rv" style="--d:1">All work</a></div>
+<section id="work" aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv" data-ed="home.work">Selected work</h2><a href="#work" class="rv" style="--d:1" data-ed="home.allwork">All work</a></div>
   <div class="work" id="pieces">
     <a class="piece p7" href="#work" role="button" aria-label="Watch Holiday Spot, San Diego Airport" data-shape="disc" data-clip="airport" data-title="Holiday Spot" data-credit="San Diego Airport" style="--pc:#BA6441"><span class="sh"><canvas></canvas></span><span class="lab">Holiday Spot · San Diego Airport</span><span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span></a>
     <a class="piece p5" href="#work" role="button" aria-label="Watch Workcloud Inventory Visibility, Zebra" data-shape="arch" data-clip="zebra_inventory" data-title="Workcloud Inventory Visibility" data-credit="Zebra" style="--pc:#F3E9DA"><span class="sh"><canvas></canvas></span><span class="lab">Workcloud Inventory Visibility · Zebra</span><span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span></a>
@@ -280,36 +280,36 @@ footer{justify-content:flex-start}
     <a class="piece p5" href="#work" role="button" aria-label="Watch Workcloud Scheduling, Zebra" data-shape="h1" data-clip="zebra_scheduling" data-title="Workcloud Scheduling" data-credit="Zebra" style="--pc:#F3E9DA"><span class="sh"><canvas></canvas></span><span class="lab">Workcloud Scheduling · Zebra</span><span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span></a>
     <a class="piece p7" href="#work" role="button" aria-label="Watch Brand Awareness, Gordini" data-shape="arch" data-clip="gordini" data-title="Brand Awareness" data-credit="Gordini" style="--pc:#F3E9DA"><span class="sh"><canvas></canvas></span><span class="lab">Brand Awareness · Gordini</span><span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg></span></a>
   </div></section>
-<section id="doors" aria-labelledby="d-h"><div class="head pad"><h2 id="d-h" class="rv">What we make</h2></div>
+<section id="doors" aria-labelledby="d-h"><div class="head pad"><h2 id="d-h" class="rv" data-ed="home.make">What we make</h2></div>
   <div class="doors" id="doorrow">
-    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong>Commercials</strong><small>[One line]</small><em class="pillgo"><span>See commercials</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong>UI and explainers</strong><small>[One line]</small><em class="pillgo"><span>See UI work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong>3D</strong><small>[One line]</small><em class="pillgo"><span>See 3D work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d4" href="../packages/index.html"><span class="icw" data-ic="packages" data-s="120"></span><strong>Packages</strong><small>[One line]</small><em class="pillgo"><span>See packages</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See commercials</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI and explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See UI work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See 3D work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d4" href="../packages/index.html"><span class="icw" data-ic="packages" data-s="120"></span><strong data-pn="packages">Packages</strong><small data-ed="line.packages">[One line]</small><em class="pillgo"><span data-ed="see.packages">See packages</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
   </div></section>
-<section id="about" aria-labelledby="a-h"><div class="head pad"><h2 id="a-h" class="rv">Our team</h2><span class="rv" style="--d:1">[Short note on the team and Oceanside]</span></div>
-  <div class="team pad"><div class="who rv"><i class="ph"><img src="../shared/media/team/austin_shop.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/james.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i class="ph"><img src="../shared/media/team/brandon.jpg" alt="Brandon Means"></i><strong>Brandon Means</strong><span>[Role]</span></div><div class="who rv" style="--d:3"><i class="ph"><img src="../shared/media/team/ashley.jpg" alt="Ashley Munson"></i><strong>Ashley Munson</strong><span>[Role]</span></div></div></section>
-<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv">Who we are</h2></div>
-  <div class="story pad"><p class="big rv">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
+<section id="about" aria-labelledby="a-h"><div class="head pad"><h2 id="a-h" class="rv" data-ed="team.h">Our team</h2><span class="rv" style="--d:1" data-ed="team.note">[Short note on the team and Oceanside]</span></div>
+  <div class="team pad" id="team"><div class="who rv"><i class="ph"><img src="../shared/media/team/austin_shop.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/james.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i class="ph"><img src="../shared/media/team/brandon.jpg" alt="Brandon Means"></i><strong>Brandon Means</strong><span>[Role]</span></div><div class="who rv" style="--d:3"><i class="ph"><img src="../shared/media/team/ashley.jpg" alt="Ashley Munson"></i><strong>Ashley Munson</strong><span>[Role]</span></div></div></section>
+<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2></div>
+  <div class="story pad"><p class="big rv" data-ed="who.big">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1" data-ed="who.c1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2" data-ed="who.c2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
 <section class="close" id="start" aria-labelledby="s-h"><canvas id="bigwave" aria-hidden="true"></canvas><svg class="tear t" data-tear="9" aria-hidden="true"></svg>
   <div class="grainy" aria-hidden="true"></div>
-  <div class="pad"><h2 id="s-h" class="rv">START A PROJECT</h2></div>
+  <div class="pad"><h2 id="s-h" class="rv" data-ed="start.h">START A PROJECT</h2></div>
   <form class="pad f rv" style="--d:2" id="fm" novalidate>
-    <div class="fin"><div><label for="fn">Full name</label><input id="fn" type="text" autocomplete="off"></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="off"></div>
-    <fieldset><legend>What do you need?</legend><label class="check" for="n1"><input id="n1" type="checkbox">Commercial</label><label class="check" for="n2"><input id="n2" type="checkbox">UI or explainer</label><label class="check" for="n3"><input id="n3" type="checkbox">3D</label><label class="check" for="n4"><input id="n4" type="checkbox">Package</label></fieldset>
-    <button class="btn" type="submit">Send</button></div>
-    <div class="thanks" id="thanks" aria-live="polite"><span data-logo="96"></span><strong>THANK YOU</strong><p>[When to expect a reply.] This is a demo, so nothing was sent.</p></div>
+    <div class="fin"><div><label for="fn" data-ed="form.name">Full name</label><input id="fn" type="text" autocomplete="off"></div><div><label for="em" data-ed="form.email">Email</label><input id="em" type="email" autocomplete="off"></div>
+    <fieldset><legend data-ed="form.need">What do you need?</legend><label class="check" for="n1"><input id="n1" type="checkbox"><span data-ed="form.n1">Commercial</span></label><label class="check" for="n2"><input id="n2" type="checkbox"><span data-ed="form.n2">UI or explainer</span></label><label class="check" for="n3"><input id="n3" type="checkbox"><span data-ed="form.n3">3D</span></label><label class="check" for="n4"><input id="n4" type="checkbox"><span data-ed="form.n4">Package</span></label></fieldset>
+    <button class="btn" type="submit"><span data-ed="form.send">Send</span></button></div>
+    <div class="thanks" id="thanks" aria-live="polite"><span data-logo="96"></span><strong data-ed="thanks.h">THANK YOU</strong><p data-ed="thanks.p">[When to expect a reply.] This is a demo, so nothing was sent.</p></div>
   </form>
 </section>
 </main>
-<footer class="pad"><span>Amigo Productions, Oceanside CA</span></footer>
+<footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796262448"></script>
-<script src="../shared/kit.js?v=1796262448"></script>
-<script src="../shared/logos.js?v=1796262448"></script>
-<script src="../shared/viewer.js?v=1796262448"></script>
+<script src="../shared/data.js?v=1796274277"></script>
+<script src="../shared/kit.js?v=1796274277"></script>
+<script src="../shared/logos.js?v=1796274277"></script>
+<script src="../shared/viewer.js?v=1796274277"></script>
 <script src="../shared/picks-site.js?v=2"></script>
-<script src="../shared/icons.js?v=1796262448"></script>
+<script src="../shared/icons.js?v=1796274277"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -464,6 +464,7 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796262448"></script>
+<script src="../shared/nav.js?v=1796274277"></script>
+<script src="../shared/edits.js?v=1796274277"></script>
 </body>
 </html>

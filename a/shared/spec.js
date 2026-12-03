@@ -26,24 +26,24 @@ function build(cfg){
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
   const PV=[wire,'<img src="../shared/media/process/board.jpg" alt="Storyboard panel: the wormhole" loading="lazy">','<video src="../shared/media/process/final.mp4" poster="../shared/media/process/final.jpg" muted loop playsinline preload="metadata" aria-label="Final render: the wormhole"></video>'];
   document.getElementById('page').innerHTML=`
-<header class="shead mt" id="top"><video class="hv" src="../shared/media/clips/meta_bg.mp4" poster="../shared/media/clips/meta_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+<header class="shead mt" id="top" data-header="${cfg.key}"><video class="hv" src="../shared/media/clips/meta_bg.mp4" poster="../shared/media/clips/meta_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
   <div class="top pad"><a class="logo" href="../main/index.html${Q}" aria-label="Amigo Animation home" data-logo="58"></a>
   <nav class="main" aria-label="Main"><a href="../main/index.html${Q}#work">Work</a><a href="../main/index.html${Q}#doors" aria-current="page">What we make</a><a href="../main/index.html${Q}#about">Team</a><a class="go" href="../main/index.html${Q}#start">Start a project</a></nav></div>
-  <div class="intro pad" id="intro"><h1 id="name">${cfg.title}</h1><p class="two">[What we do and who it's for]</p></div>
+  <div class="intro pad" id="intro"><h1 id="name" data-ed="title.${cfg.key}" data-fx="name">${cfg.title}</h1><p class="two" data-ed="one.${cfg.key}">[What we do and who it's for]</p></div>
   <svg class="tear b" data-tear="6" aria-hidden="true"></svg><div class="grainy" aria-hidden="true"></div></header>
 <main>
-${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Work</h2><span class="rv" style="--d:1">Placeholders until the pieces are picked</span></div>
+${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv" data-ed="work.h">Work</h2><span class="rv" style="--d:1" data-ed="work.note.${cfg.key}">Placeholders until the pieces are picked</span></div>
   <div class="show pad" id="show">${show.map(tile).join('')}</div></section>`:`<section aria-labelledby="s-h"><div class="head pad"><h2 id="s-h" class="rv">${cfg.sigTitle}</h2><span class="rv" style="--d:1">${cfg.sigNote}</span></div>
   <div class="sig" id="sig">${cfg.sig}<div class="grainy" aria-hidden="true"></div></div></section>
 <section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Work</h2><span class="rv" style="--d:1">${cfg.workNote||'Drawn stand-ins until the pieces are picked'}</span></div>
   <div class="grid6" id="grid">${cfg.work.map(piece).join('')}</div></section>`}
-<section aria-labelledby="h-h"><div class="head pad"><h2 id="h-h" class="rv">How it goes</h2><span class="rv" style="--d:1">Shown with one real job, Hook to Wormhole for Jiffy Learning</span></div>
-  <div class="c3 how">${['Concept','Storyboard and style frames','Animation and delivery'].map((s,i)=>`<div class="rv" style="--d:${i*2}"><figure class="pv pv${i}">${PV[i]}</figure><span class="n">0${i+1}</span><strong>${s}</strong><p>[One line]</p></div>`).join('')}</div></section>
-<section aria-labelledby="o-h"><div class="head pad"><h2 id="o-h" class="rv">Other specialties</h2></div>
-<nav class="other" aria-labelledby="o-h">${others.map((o,i)=>`<a class="rv" style="--d:${i}" href="../${o.k}/index.html${Q}"><span class="icw" data-ic="${o.k}" data-s="64"></span><span><strong>${o.n}</strong><small>[One line]</small></span><em class="pillgo"><span>${SEE[o.k]}</span>${ARR}</em></a>`).join('')}</nav></section>
-<section class="cta pad"><h2 id="cta-h">Have one of these in mind?</h2><a class="btn rv" href="../main/index.html${Q}#start">Start a project <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></section>
+<section aria-labelledby="h-h"><div class="head pad"><h2 id="h-h" class="rv" data-ed="how.h">How it goes</h2><span class="rv" style="--d:1" data-ed="how.note">Shown with one real job, Hook to Wormhole for Jiffy Learning</span></div>
+  <div class="c3 how">${['Concept','Storyboard and style frames','Animation and delivery'].map((s,i)=>`<div class="rv" style="--d:${i*2}"><figure class="pv pv${i}" data-media="how.media.${i+1}">${PV[i]}</figure><span class="n">0${i+1}</span><strong data-ed="how.s${i+1}">${s}</strong><p data-ed="how.l${i+1}">[One line]</p></div>`).join('')}</div></section>
+<section aria-labelledby="o-h"><div class="head pad"><h2 id="o-h" class="rv" data-ed="other.h">Other specialties</h2></div>
+<nav class="other" aria-labelledby="o-h">${others.map((o,i)=>`<a class="rv" style="--d:${i}" href="../${o.k}/index.html${Q}"><span class="icw" data-ic="${o.k}" data-s="64"></span><span><strong data-pn="${o.k}">${o.n}</strong><small data-ed="line.${o.k}">[One line]</small></span><em class="pillgo"><span data-ed="see.${o.k}">${SEE[o.k]}</span>${ARR}</em></a>`).join('')}</nav></section>
+<section class="cta pad"><h2 id="cta-h" data-ed="cta.h" data-fx="words">Have one of these in mind?</h2><a class="btn rv" href="../main/index.html${Q}#start"><span data-ed="btn.start">Start a project</span> <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></section>
 </main>
-<footer class="pad"><span>Amigo Productions, Oceanside CA</span></footer>`;
+<footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>`;
   const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=Kit.still;
   Kit.mountLogos();Kit.grain();Kit.tears();
   /* name rises letter by letter, like ANIMATION on the main page */

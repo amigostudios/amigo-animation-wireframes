@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curated · Portfolio picks · Amigo Animation</title>
-<link rel="stylesheet" href="board.css?v=7">
+<link rel="stylesheet" href="board.css?v=8">
 </head>
 <body>
 <header class="bar"><div class="row">
   <a class="brand" href="index.html"><h1>PORTFOLIO PICKS</h1><span class="el">Amigo Animation</span></a>
-  <nav class="nav"><a href="index.html">Board</a><a href="curated.html" aria-current="page">Curated</a></nav>
+  <nav class="nav"><a href="index.html">Board</a><a href="curated.html" aria-current="page">Curated</a><a class="edsite" href="../a/main/index.html?edit" title="Change the site's text, page names, header videos and team">Edit site</a></nav>
   <div class="stat" id="stat"><i></i><span>Loading</span></div>
   <button class="whob" id="whob"></button>
 </div></header>
@@ -23,11 +23,11 @@
 <div class="who" id="who"><div><h2>WHO'S PICKING?</h2><p>So you can see who chose what. Saved on this device.</p><button data-n="Austin">Austin</button><button data-n="James">James</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<script src="catalog.js?v=7"></script>
-<script src="config.js?v=7"></script>
-<script src="shared.js?v=7"></script>
-<script src="store.js?v=7"></script>
-<script src="ui.js?v=7"></script>
+<script src="catalog.js?v=8"></script>
+<script src="config.js?v=8"></script>
+<script src="shared.js?v=8"></script>
+<script src="store.js?v=8"></script>
+<script src="ui.js?v=8"></script>
 <script>
 const S = PickStore, {BY, OWN, media, esc, sub, T, Viewer} = UI;
 const FIT = 12;
@@ -138,5 +138,6 @@ S.on((st, src) => { if (src !== 'status' && src !== 'who') render(); });
 UI.statusUI(); UI.whoUI();
 S.init();
 </script>
+<script>/* local copies: the site sits next to curate/ */if(!/github\.io$/.test(location.hostname))document.querySelectorAll(".edsite").forEach(a=>a.href="../main/index.html?edit")</script>
 </body>
 </html>
