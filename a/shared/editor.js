@@ -31,15 +31,15 @@ html.sed .nh.away{transform:none!important}
 .sedpk header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px;border-bottom:1px solid #2a2a2a}
 .sedpk header h3{margin:0 auto 0 0;font:700 15px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .sedpk input[type=search]{flex:1 1 200px;min-width:0;background:#0d0d0d;border:1px solid #444;border-radius:99px;color:#eee;padding:9px 14px;font:inherit}
-.sedpk .gr{overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.sedpk .gr button{all:unset;cursor:pointer;display:block;border-radius:10px;overflow:hidden;background:#1d1d1d;border:1px solid #2c2c2c}
-.sedpk .gr button:hover,.sedpk .gr button:focus-visible{border-color:#fff}
-.sedpk .gr button.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
-.sedpk .th{display:block;aspect-ratio:16/9;background:#000;position:relative}.sedpk .th img,.sedpk .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sedpk .gr span.t{display:block;padding:8px 10px 10px;font-size:13px;color:#ccc}.sedpk .gr span.t b{display:block;color:#fff;font-weight:500;font-size:14px}
-.sedpk .y{position:absolute;left:6px;top:6px;background:#fff;color:#000;font:700 10px/1 "DM Sans",system-ui,sans-serif;padding:4px 6px;border-radius:4px;letter-spacing:.06em}
+.sedpk .sedgr{overflow:auto;padding:16px;display:grid;grid-auto-rows:max-content;align-content:start;flex:1 1 auto;min-height:0;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.sedpk .sedgr button{all:unset;cursor:pointer;display:block;border-radius:10px;overflow:hidden;background:#1d1d1d;border:1px solid #2c2c2c}
+.sedpk .sedgr button:hover,.sedpk .sedgr button:focus-visible{border-color:#fff}
+.sedpk .sedgr button.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.sedpk .sedth{display:block;aspect-ratio:16/9;background:#000;position:relative}.sedpk .sedth img,.sedpk .sedth video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sedpk .sedgr span.sedt{display:block;padding:8px 10px 10px;font-size:13px;color:#ccc}.sedpk .sedgr span.sedt b{display:block;color:#fff;font-weight:500;font-size:14px}
+.sedpk .sedy{position:absolute;left:6px;top:6px;background:#fff;color:#000;font:700 10px/1 "DM Sans",system-ui,sans-serif;padding:4px 6px;border-radius:4px;letter-spacing:.06em}
 .sedpk .empty{padding:30px;color:#999}
-@media(max-width:600px){.sedbar{gap:8px;padding-left:14px}.sedbar .st{display:none}.sedpk .gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}`;
+@media(max-width:600px){.sedbar{gap:8px;padding-left:14px}.sedbar .st{display:none}.sedpk .sedgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}`;
   document.head.insertAdjacentHTML('beforeend', `<style id="sedcss">${css}</style>`);
   document.documentElement.classList.add('sed');
 
@@ -133,20 +133,20 @@ html.sed .nh.away{transform:none!important}
   async function pick(title, k) {
     const all = await catalog(), curId = E.str(E.D[k]) || '';
     const wrap = document.createElement('div'); wrap.className = 'sedpk';
-    wrap.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h3>${esc(title)}</h3><input type="search" placeholder="Search title or client" aria-label="Search pieces"><button class="sedbtn" data-a="orig">Use original</button><button class="sedbtn" data-a="x" aria-label="Close">Close</button></header><div class="gr"></div></div>`;
+    wrap.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h3>${esc(title)}</h3><input type="search" placeholder="Search title or client" aria-label="Search pieces"><button class="sedbtn" data-a="orig">Use original</button><button class="sedbtn" data-a="x" aria-label="Close">Close</button></header><div class="sedgr"></div></div>`;
     document.body.appendChild(wrap); document.documentElement.style.overflow = 'hidden';
-    const gr = $('.gr', wrap), q = $('input', wrap);
+    const gr = $('.sedgr', wrap), q = $('input', wrap);
     const close = () => { wrap.remove(); document.documentElement.style.overflow = ''; removeEventListener('keydown', onk); };
     const onk = e => { if (e.key === 'Escape') close(); }; addEventListener('keydown', onk);
     wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
     const draw = () => {
       const t = q.value.trim().toLowerCase();
       const list = all.slice().filter(c => !t || (c.title + ' ' + c.client).toLowerCase().includes(t)).sort((a, b) => (yes.has(b.id) - yes.has(a.id)));
-      gr.innerHTML = list.length ? list.map(c => `<button type="button" data-id="${esc(c.id)}" class="${c.id === curId ? 'on' : ''}"><span class="th"><img loading="lazy" src="${E.CUR}media/${esc(c.id)}.jpg" alt="">${yes.has(c.id) ? '<i class="y">YES</i>' : ''}</span><span class="t"><b>${esc(c.title)}</b>${esc(c.client)} · ${c.owner === 'james' ? 'James' : 'Austin'}</span></button>`).join('') : '<p class="empty">Nothing matches.</p>';
+      gr.innerHTML = list.length ? list.map(c => `<button type="button" data-id="${esc(c.id)}" class="${c.id === curId ? 'on' : ''}"><span class="sedth"><img loading="lazy" src="${E.CUR}media/${esc(c.id)}.jpg" alt="">${yes.has(c.id) ? '<i class="sedy">YES</i>' : ''}</span><span class="sedt"><b>${esc(c.title)}</b>${esc(c.client)} · ${c.owner === 'james' ? 'James' : 'Austin'}</span></button>`).join('') : '<p class="empty">Nothing matches.</p>';
       $$('button', gr).forEach(b => {
         if (matchMedia('(hover:hover)').matches) {
-          b.addEventListener('pointerenter', () => { const th = $('.th', b); if (!$('video', th)) th.insertAdjacentHTML('beforeend', `<video src="${E.CUR}media/${b.dataset.id}.mp4" muted loop playsinline autoplay></video>`); });
-          b.addEventListener('pointerleave', () => { const v = $('.th video', b); if (v) v.remove(); });
+          b.addEventListener('pointerenter', () => { const th = $('.sedth', b); if (!$('video', th)) th.insertAdjacentHTML('beforeend', `<video src="${E.CUR}media/${b.dataset.id}.mp4" muted loop playsinline autoplay></video>`); });
+          b.addEventListener('pointerleave', () => { const v = $('.sedth video', b); if (v) v.remove(); });
         }
         b.onclick = async () => { close(); E.set(k, b.dataset.id); E.apply(); await save(k, b.dataset.id); };
       });
