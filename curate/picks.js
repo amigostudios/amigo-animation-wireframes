@@ -22,7 +22,7 @@
       forPage(k) {
         const ids = picks.filter(p => (p.pages || [p.home ? 'home' : null, p.page]).includes(k) && by[p.id]).map(p => p.id);
         const o = ord[k] || [], pos = id => { const i = o.indexOf(id); return i < 0 ? 1e9 : i; };
-        return ids.sort((a, b) => pos(a) - pos(b)).map(id => Object.assign({}, by[id], { clip: base + 'media/' + id + '.mp4', poster: base + 'media/' + id + '.jpg' }));
+        return ids.sort((a, b) => pos(a) - pos(b)).map(id => Object.assign({}, by[id], { clip: base + 'media/' + id + '.mp4', poster: base + 'media/' + id + '.jpg', full: by[id].full ? base + 'media/full/' + id + '.mp4' : null }));
       },
     };
   }

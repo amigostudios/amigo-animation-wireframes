@@ -60,9 +60,9 @@
     },
     show() {
       const c = BY[this.list[this.i]]; const v = this.el.querySelector('video');
-      v.poster = media(c.id, 'jpg'); v.src = media(c.id, 'mp4'); v.play().catch(() => {});
+      v.poster = media(c.id, 'jpg'); v.src = c.full ? `media/full/${c.id}.mp4` : media(c.id, 'mp4'); v.muted = !c.full; v.controls = !!c.full; v.loop = !c.full; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
       this.el.querySelector('.vi strong').textContent = c.title;
-      this.el.querySelector('.vi span').textContent = `${OWN[c.owner]} · ${sub(c)}${c.dur ? ' · full piece ' + len(c.dur) : ''}`;
+      this.el.querySelector('.vi span').textContent = `${OWN[c.owner]} · ${sub(c)}${c.full ? ' · full piece, ' + len(c.dur) + ', with sound' : ' · 8 s preview of ' + len(c.dur)}`;
       this.el.querySelector('.ct').textContent = `${this.i + 1} of ${this.list.length}`;
       this.drawCtl();
     },
