@@ -238,12 +238,13 @@ class Art{
 }
 
 /* Clip: a real piece of work as a muted, looping excerpt. Same play / pause shape as Art, so either can sit in a slot. */
-/* 12-02: on touch screens only one clip plays at a time, the one nearest the middle of the screen; the rest hold their still.
-   Saves phone data (only the playing clip downloads in full) and keeps a 2-up grid calm. */
-const CLIPS=[];let lead=null,leadQ=0;
-function pickLead(){leadQ=0;let best=null,bd=1e9;const mid=innerHeight/2;for(const c of CLIPS){if(!c.on||!c.seen||!c.ld)continue;const r=c.v.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=c}}if(best!==lead){lead=best;CLIPS.forEach(c=>c.sync(true))}}
+/* 12-02: only a few clips play at once, the ones nearest the middle of the screen (1 on touch screens, 4 on desktop);
+   the rest hold their still. Saves data (only playing clips download in full) and keeps scrolling smooth on long grids. */
+const CLIPS=[],MAXP=()=>window.MAX_PLAY||(touchy?1:4);let leads=new Set(),leadQ=0;
+function pickLead(){leadQ=0;const mid=innerHeight/2,c=CLIPS.filter(c=>c.on&&c.seen&&c.ld).map(c=>{const r=c.v.getBoundingClientRect();return[Math.abs(r.top+r.height/2-mid),c]}).sort((a,b)=>a[0]-b[0]).slice(0,MAXP()).map(x=>x[1]);
+  const n=new Set(c);if(n.size!==leads.size||[...n].some(x=>!leads.has(x))){leads=n;CLIPS.forEach(c=>c.sync(true))}}
 function queueLead(){if(!leadQ){leadQ=1;requestAnimationFrame(pickLead)}}
-if(touchy){addEventListener('scroll',queueLead,{passive:true});addEventListener('resize',queueLead)}
+addEventListener('scroll',queueLead,{passive:true});addEventListener('resize',queueLead);
 class Clip{
   constructor(canvas,name,opt={}){const v=this.el=this.v=document.createElement('video'),base=opt.base||'../shared/media/clips/';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';
     /* 12-02: lazy. The still and the video load only when the piece is within ~600 px of the screen, so a page with many pieces opens light */
@@ -253,7 +254,7 @@ class Clip{
     new IntersectionObserver(e=>{this.seen=e[0].intersectionRatio>=.33;this.sync()},{threshold:[0,.33,.66]}).observe(v);
     /* observed after the video is in the page (an observer set on a detached element never fires) */
     if('IntersectionObserver' in window)new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){go();o.disconnect()}},{rootMargin:'600px 0px'}).observe(v);else go()}
-  sync(fromLead){if(touchy&&!fromLead){queueLead();if(lead!==this){this.v.pause();return}}if(this.on&&this.seen&&this.ld&&!still&&(!touchy||lead===this))this.v.play().catch(()=>{});else this.v.pause()}
+  sync(fromLead){if(!fromLead){queueLead();if(!leads.has(this)){this.v.pause();return}}if(this.on&&this.seen&&this.ld&&!still&&leads.has(this))this.v.play().catch(()=>{});else this.v.pause()}
   play(){this.on=true;this.sync()}pause(){this.on=false;this.sync()}size(){}draw(){}
 }
 /* media(canvas,item): item.clip is a real excerpt, anything else is a drawn stand-in scene */
