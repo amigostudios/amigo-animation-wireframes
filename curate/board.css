@@ -212,3 +212,4 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 /* 12-04 (Austin): one page. The lineup (columns + trays) on top, the pool of every piece below */
 .pool{border-top:1px solid var(--line);margin-top:6px;scroll-margin-top:70px}
 .poolh{padding:30px var(--gut) 0}.poolh h2{font-size:22px}.poolh p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.people .pcount{margin:0;font-size:14px;color:var(--dim)}.people .pcount b{color:var(--ink);font-weight:600}
