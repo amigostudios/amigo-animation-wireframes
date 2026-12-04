@@ -56,6 +56,8 @@
   }
   const clipUrl = (id, ext) => CUR + 'media/' + id + '.' + ext;
   function applyHeaders() {
+    /* 12-04: the phone menu's page pictures follow each page's header */
+    document.querySelectorAll('img[data-hdr]').forEach(im => { if (!('osrc' in im.dataset)) im.dataset.osrc = im.getAttribute('src'); const id = str(D['header.' + im.dataset.hdr]) || ''; const want = id ? clipUrl(id, 'jpg') : im.dataset.osrc; if (im.getAttribute('src') !== want) im.src = want; });
     document.querySelectorAll('[data-header]').forEach(h => {
       const id = str(D['header.' + h.dataset.header]) || '';
       if ((h.dataset.hcur || '') === id) return;

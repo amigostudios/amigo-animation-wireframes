@@ -28,8 +28,9 @@ function build(cfg){
   const wire=(()=>{const W=320,H=180,cx=172,cy=86;let r='';for(let i=0;i<7;i++){const k=Math.pow(.66,i);r+=`<rect x="${(cx-150*k).toFixed(1)}" y="${(cy-84*k).toFixed(1)}" width="${(300*k).toFixed(1)}" height="${(168*k).toFixed(1)}" rx="${(26*k).toFixed(1)}"/>`}
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
   const PV=[wire,'<img src="../shared/media/process/board.jpg" alt="Storyboard panel: the wormhole" loading="lazy">','<video src="../shared/media/process/final.mp4" poster="../shared/media/process/final.jpg" muted loop playsinline preload="metadata" aria-label="Final render: the wormhole"></video>'];
+  const HC=(window.AM_HEADERS||{})[cfg.key]||'meta_bg';   /* 12-04: the page's own default header clip (shared/data.js) */
   document.getElementById('page').innerHTML=`
-<header class="shead mt" id="top" data-header="${cfg.key}"><video class="hv" src="../shared/media/clips/meta_bg.mp4" poster="../shared/media/clips/meta_bg.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+<header class="shead${HC==='meta_bg'?' mt':''}" id="top" data-header="${cfg.key}"><video class="hv" src="../shared/media/clips/${HC}.mp4" poster="../shared/media/clips/${HC}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
   <div class="top pad"><a class="logo" href="../main/index.html${Q}" aria-label="Amigo Animation home" data-logo="58"></a>
   <nav class="main" aria-label="Main"><a href="../main/index.html${Q}#work">Work</a><a href="../main/index.html${Q}#doors" aria-current="page">What we make</a><a href="../team/index.html">Team</a><a class="go" href="../main/index.html${Q}#start">Start a project</a></nav></div>
   <div class="intro pad" id="intro"><h1 id="name" data-ed="title.${cfg.key}" data-fx="name">${cfg.title}</h1><p class="two" data-ed="one.${cfg.key}">[What we do and who it's for]</p></div>

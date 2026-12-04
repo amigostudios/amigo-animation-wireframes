@@ -1,5 +1,7 @@
 /* Amigo Animation demos: shared look. Dark grey at rest, Amigo color on touch, the work is the only steady color. */
 @font-face{font-family:Oaxaca;src:url(fonts/Oaxaca.woff2) format("woff2");font-display:swap}
+/* 12-04 (Austin): Oaxaca draws "&" as a tiny AND that reads oddly in names like "Commercials, Docs & Ads"; every & set in Oaxaca takes Work Sans SemiBold's instead */
+@font-face{font-family:Oaxaca;src:url(fonts/worksans-semibold.woff2) format("woff2");font-display:swap;unicode-range:U+0026}
 @font-face{font-family:ElCamino;src:url(fonts/elcaminoslim-webfont.woff2) format("woff2");font-display:swap}
 :root{--ground:#1E1D1C;--deep:#161514;--raise:#2B2A28;--line:#3A3836;--ink:#F1EFEB;--dim:#B4B0AA;--terra:#BA6441;--cream:#F3E9DA;--night:#291F18;--ochre:#BB6C2A;--rust:#8E4427;--pacific:#143F4E;
 --gut:max(16px,env(safe-area-inset-left,0px));--gutr:max(16px,env(safe-area-inset-right,0px));--spring:cubic-bezier(.3,1.7,.5,1);--out:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
