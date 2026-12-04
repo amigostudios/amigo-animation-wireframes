@@ -16,14 +16,15 @@ button{font:600 16px system-ui;padding:12px 22px;border-radius:99px;border:0;bac
 <p class="s" style="margin-top:-14px">Home: no change. Saving uses the team passcode (the same one as the board); if this browser has not saved it yet, a box asks for it when you press Apply.</p><div id="plan">Loading the board…</div>
 <div class="bar"><button id="go" disabled>Apply</button><span id="st"></span></div>
 </main>
-<script src="catalog.js?v=1796411574"></script>
-<script src="config.js?v=1796411574"></script>
-<script src="shared.js?v=1796411574"></script>
-<script src="store.js?v=1796411574"></script>
+<script src="catalog.js?v=1796411924"></script>
+<script src="config.js?v=1796411924"></script>
+<script src="shared.js?v=1796411924"></script>
+<script src="store.js?v=1796411924"></script>
 <script>
 /* 12-04 (Austin): one-time swap. SORTED = the files in /Volumes/Austin T9/James Prola Portfolio Highlights/Sorted, newest first,
    by page. Uses the board's own store, so saving asks for the team passcode the usual way. */
-const SORTED = {"comm": ["j_1226413664", "j_1166074310", "j_1074802795", "j_859068821", "j_858051167", "j_858050223", "j_858050730", "j_782000365", "j_754443655", "j_752285261", "j_525088785"], "ui": ["j_1086173811", "j_1082027717", "j_1082027589", "j_857301267", "j_704646230", "j_572694822", "j_519739311", "j_488230294", "j_282257120"], "3d": ["j_1238234569", "j_1236333019", "j_1236288561", "j_1174496065", "j_1163801363", "j_1089249846", "j_1086188672", "j_953744122", "j_932241053", "j_171484964"], "internal": ["j_851455893", "j_662040119", "j_371784513", "j_333883709", "j_333883804", "j_304915363"]};
+/* 12-04 (Austin): James's Gordini Brand Awareness (j_752285261) left out: Austin's copy of the same piece is on Commercials */
+const SORTED = {"comm": ["j_1226413664", "j_1166074310", "j_1074802795", "j_859068821", "j_858051167", "j_858050223", "j_858050730", "j_782000365", "j_754443655", "j_525088785"], "ui": ["j_1086173811", "j_1082027717", "j_1082027589", "j_857301267", "j_704646230", "j_572694822", "j_519739311", "j_488230294", "j_282257120"], "3d": ["j_1238234569", "j_1236333019", "j_1236288561", "j_1174496065", "j_1163801363", "j_1089249846", "j_1086188672", "j_953744122", "j_932241053", "j_171484964"], "internal": ["j_851455893", "j_662040119", "j_371784513", "j_333883709", "j_333883804", "j_304915363"]};
 const S = PickStore, BY = Object.fromEntries(CATALOG.map(c => [c.id, c])), PG = ['comm', 'ui', '3d', 'internal'];
 const nm = id => { const c = BY[id] || {}, n = S.name(id) || {}; return `${n.title || c.title || id} · ${n.client || c.client || ''}`; };
 const inFolder = {}; for (const k of PG) for (const id of SORTED[k]) inFolder[id] = k;
