@@ -11,9 +11,10 @@
   const norm = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
   /* extra names a client may go by; whole words only, so "hp" never matches inside a word */
   const ALIAS = { sdairport: ['san diego airport', 'san diego international airport', 'sdia', 'san'], general: ['the general'], harley: ['harley davidson', 'harley'],
-    cocacola: ['coca cola', 'coke'], yeti: ['yeti'], hp: ['hp', 'hewlett packard'] };
+    cocacola: ['coca cola', 'coke'], yeti: ['yeti'], hp: ['hp', 'hewlett packard'],
+    metaoakley: ['meta x oakley', 'oakley meta', 'meta oakley'], giant: ['giant bicycles'], liv: ['liv cycling'], rigid: ['rigid'], redbull: ['red bull'] };
   /* names too short or too common to trust in a title or folder name (they still match an exact client) */
-  const CLIENT_ONLY = new Set(['hp', 'apple', 'reef', 'general', 'san', 'coke', 'yeti', 'sdia']);
+  const CLIENT_ONLY = new Set(['hp', 'apple', 'reef', 'general', 'san', 'coke', 'yeti', 'sdia', 'giant', 'rigid', 'liv']);
   const names = k => [norm(L()[k].name), norm(k)].concat(ALIAS[k] || []).filter(Boolean);
   const has = (hay, n) => (' ' + hay + ' ').includes(' ' + n + ' ');
   function auto(c) {
