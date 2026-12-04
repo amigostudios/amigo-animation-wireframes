@@ -37,6 +37,30 @@
   let status = 'loading';
   const setStatus = (s) => { status = s; emit('status'); };
 
+  /* 12-04 (Austin): a save that fails is not lost. What did not save is remembered (and backed up in this browser,
+     so a closed tab keeps it), stays on top of anything loaded from the database, and Store.retry() (the
+     "Not saved" button) saves it all again, asking for the passcode if this browser has none. */
+  const UKEY = KEY + '-unsaved';
+  const U = { picks: new Set(), order: new Set(), names: new Set(), meta: new Set() };
+  let backup = {};
+  try { backup = JSON.parse(localStorage.getItem(UKEY)) || {}; } catch (e) { backup = {}; }
+  for (const k of Object.keys(U)) Object.keys(backup[k] || {}).forEach(x => U[k].add(x));
+  const ucount = () => Object.values(U).reduce((n, x) => n + x.size, 0);
+  function persist() {
+    const b = {}; let any = false;
+    for (const [k, set] of Object.entries(U)) { if (!set.size) continue; any = true; b[k] = {}; set.forEach(x => b[k][x] = state[k][x] === undefined ? null : state[k][x]); }
+    try { any ? localStorage.setItem(UKEY, JSON.stringify(b)) : localStorage.removeItem(UKEY); } catch (e) { /* storage full or blocked */ }
+    backup = b;
+  }
+  function overlay() {   // the unsaved values win over what the database says
+    for (const [k, set] of Object.entries(U)) set.forEach(x => { const v = (backup[k] || {})[x]; if (v === null || v === undefined) delete state[k][x]; else state[k][x] = v; });
+  }
+  async function track(kind, key, save) {
+    try { await save(); U[kind].delete(key); persist(); setStatus(ucount() ? 'error' : (B.name === 'local' ? 'local' : 'saved')); return true; }
+    catch (e) { console.error(e); U[kind].add(key); persist(); setStatus('error'); return false; }
+  }
+  addEventListener('beforeunload', e => { if (ucount() && B.name !== 'local') { e.preventDefault(); e.returnValue = ''; } });
+
   const Store = {
     PAGES, ALL, PAGE_NAME,
     get state() { return state; },
@@ -45,9 +69,9 @@
     who, setWho(n) { localStorage.setItem('amigo-picks-who', n); emit('who'); },
     on(f) { subs.add(f); return () => subs.delete(f); },
     async init() {
-      try { state = norm(await B.load()); setStatus(B.name === 'local' ? 'local' : 'saved'); }
+      try { state = norm(await B.load()); overlay(); setStatus(ucount() ? 'error' : B.name === 'local' ? 'local' : 'saved'); }
       catch (e) { console.error(e); state = norm(await Local.load()); setStatus('offline'); }
-      B.watch && B.watch((s) => { state = norm(s); emit('remote'); });
+      B.watch && B.watch((s) => { state = norm(s); overlay(); emit('remote'); });
       emit('init');
       // first time shared saving is on: offer to upload picks made earlier in this browser
       if (B.name !== 'local' && !localStorage.getItem(KEY + '-moved')) {
@@ -89,14 +113,12 @@
         if (!(nx.v === 'yes' && nx.pages.includes(k))) state.order[k] = state.order[k].filter(x => x !== id);
       }
       emit('local'); setStatus('saving');
-      try { await B.savePick(id, state.picks[id] || null, state); setStatus(B.name === 'local' ? 'local' : 'saved'); }
-      catch (e) { console.error(e); setStatus('error'); }
+      await track('picks', id, () => B.savePick(id, state.picks[id] || null, state));
     },
     async setOrder(k, ids) {
       state.order[k] = ids.slice();
       emit('local'); setStatus('saving');
-      try { await B.saveOrder(k, ids, state); setStatus(B.name === 'local' ? 'local' : 'saved'); }
-      catch (e) { console.error(e); setStatus('error'); }
+      await track('order', k, () => B.saveOrder(k, ids, state));
     },
     /* ids on a page ('home' or a page key), in curated order */
     list(k) {
@@ -111,8 +133,7 @@
       title = (title || '').trim(); client = (client || '').trim();
       if (!title && !client) delete state.names[id]; else state.names[id] = { title, client, by: who(), at: Date.now() };
       emit('local'); setStatus('saving');
-      try { await B.saveName(id, state.names[id] || null); setStatus(B.name === 'local' ? 'local' : 'saved'); }
-      catch (e) { console.error(e); setStatus('error'); }
+      await track('names', id, () => B.saveName(id, state.names[id] || null));
     },
     /* 12-03: per-piece logo and description (k = 'logo.<id>' or 'desc.<id>'; empty = auto logo / no description) */
     meta(k) { return state.meta[k] || ''; },
@@ -120,10 +141,21 @@
       v = (v || '').trim();
       if (!v) delete state.meta[k]; else state.meta[k] = v;
       emit('local'); setStatus('saving');
-      try { await B.saveSite(k, v || null); setStatus(B.name === 'local' ? 'local' : 'saved'); }
-      catch (e) { console.error(e); setStatus('error'); }
+      await track('meta', k, () => B.saveSite(k, v || null));
     },
     export() { return JSON.stringify(state, null, 1); },
+    /* 12-04: how many changes have not reached the database, and save them all again (picks first, then names, logos, orders) */
+    get unsaved() { return ucount(); },
+    async retry() {
+      if (!ucount()) return true;
+      setStatus('saving');
+      const jobs = [...[...U.picks].map(id => ['picks', id, () => B.savePick(id, state.picks[id] || null, state)]),
+        ...[...U.names].map(id => ['names', id, () => B.saveName(id, state.names[id] || null)]),
+        ...[...U.meta].map(k => ['meta', k, () => B.saveSite(k, state.meta[k] || null)]),
+        ...[...U.order].map(k => ['order', k, () => B.saveOrder(k, state.order[k] || [], state)])];
+      for (const [kind, key, fn] of jobs) if (!(await track(kind, key, fn))) { emit('remote'); return false; }   // stop at the first failure (one passcode ask, not one per change)
+      emit('remote'); return true;
+    },
   };
   /* also upgrades picks saved before multi-page (page + home) */
   function norm(s) {

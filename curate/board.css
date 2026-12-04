@@ -213,3 +213,7 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 .pool{border-top:1px solid var(--line);margin-top:6px;scroll-margin-top:70px}
 .poolh{padding:30px var(--gut) 0}.poolh h2{font-size:22px}.poolh p{margin:4px 0 0;color:var(--dim);font-size:14px}
 .people .pcount{margin:0;font-size:14px;color:var(--dim)}.people .pcount b{color:var(--ink);font-weight:600}
+/* 12-04: "Not saved" is a button */
+.stat[data-s=error]{cursor:pointer;color:var(--ink);border:1px solid #e8e8e8;border-radius:99px;padding:5px 12px}
+.stat[data-s=error]:hover{background:#e8e8e8;color:#111}.stat[data-s=error]:hover i{border-color:#111}
+#note:not(:empty){margin:0;padding:10px var(--gut);background:#2a2a2a;color:var(--ink);font-size:14px}

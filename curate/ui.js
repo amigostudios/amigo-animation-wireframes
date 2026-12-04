@@ -54,10 +54,17 @@
 
   function statusUI() {
     const el = document.getElementById('stat'), note = document.getElementById('note');
-    const T = { loading: 'Loading', local: 'This computer only', saving: 'Saving', saved: 'Saved, shared', error: 'Not saved, retry', offline: 'Offline, this computer only' };
+    const T = { loading: 'Loading', local: 'This computer only', saving: 'Saving', saved: 'Saved, shared', error: 'Not saved: save again', offline: 'Offline, this computer only' };
+    /* 12-04: "Not saved" is a button: it saves every change that did not go through (asking for the passcode if needed) */
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    const go = () => { if (S.status === 'error') S.retry(); };
+    el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
     const draw = () => {
       el.dataset.s = S.status; el.querySelector('span').textContent = T[S.status] || S.status;
-      if (note) note.textContent = S.backend === 'local' ? 'Shared saving is not on yet, so picks stay in this browser for now.' : '';
+      el.title = S.status === 'error' ? 'Save the changes that did not go through' : '';
+      const n = S.unsaved || 0;
+      if (note) note.textContent = S.backend === 'local' ? 'Shared saving is not on yet, so picks stay in this browser for now.'
+        : n ? `${n} change${n > 1 ? 's' : ''} not saved yet. They are kept in this browser; press "Not saved: save again" at the top to save ${n > 1 ? 'them' : 'it'} (it asks for the team passcode if this browser does not have it).` : '';
     };
     S.on((st, src) => { if (src === 'status' || src === 'init') draw(); });
     draw();
