@@ -70,7 +70,8 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   /* 12-02: the showcase fills live from the portfolio picks board (curate/), in the Curated order. No picks (or offline): placeholders stay.
      Internal has its own page since 12-03; Packages has no picks column (unlinked). ?nopicks shows the placeholders. */
   const PK={commercials:'comm',ui:'ui','3d':'3d',internal:'internal'}[cfg.key];
-  if(SIMPLE&&PK&&window.SitePicks)SitePicks.get(PK).then(list=>{if(!list.length)return;const box=$('#show');box.innerHTML=list.map(tile).join('');box.classList.add('picked');wireShow(list);Kit.reveals()});
+  if(SIMPLE&&PK&&window.SitePicks)SitePicks.get(PK).then(list=>{if(!list.length)return;const box=$('#show');box.innerHTML=list.map(tile).join('');box.classList.add('picked');{const nt=document.querySelector('[data-ed="work.note.'+cfg.key+'"]');if(nt&&/^Placeholders until/.test(nt.textContent.trim()))nt.style.display="none"}   /* 12-04: the placeholder note goes once real picks are in (an edited note stays) */
+    wireShow(list);Kit.reveals()});
   /* other specialties: option B's line icons (shared/icons.js) draw on one after another, then loop */
   if(window.AmIcons){AmIcons.mount($('.other'));$$('.other a').forEach((a,i)=>Kit.once(a,e=>setTimeout(()=>e.classList.add('in'),i*140),.4))}
   Kit.words($('#cta-h'));Kit.fixG();Kit.once($('#cta-h'),e=>e.classList.add('in'),.5);
