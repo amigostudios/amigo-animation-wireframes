@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Team · Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796407620">
+<link rel="stylesheet" href="../shared/site.css?v=1796409093">
 <style>
 /* 12-03 (Austin: "remove team from the home page and nest it under the team page only"). The team has its own page:
    a title set across the full width, then one mosaic of equal tiles (the note, then the main team), then the extended
@@ -30,6 +30,9 @@ html.pg-team .nh-nav a.nt[href$="team/index.html"]::after{transform:scaleX(1)}
 .lead p{font-size:clamp(21px,2.1vw,31px);line-height:1.22;text-wrap:pretty;max-width:22em}
 .lead .k{flex:none;display:block;width:clamp(44px,4vw,60px);aspect-ratio:1;background:#8D8983;border-radius:999px 999px 0 0;transition:border-radius .55s var(--spring),transform .55s var(--spring),background .22s}
 .lead:hover .k{border-radius:999px;background:var(--terra);transform:scale(.86)}
+/* 12-04 (Austin): the wave from the tile rows, as a small mark that keeps rolling: a grey swell that stands up and breaks
+   every few seconds, and breaks and holds in terra under the pointer. Drawn with Kit.wavePath (script at the bottom). */
+.lead .k.wv{background:none;border-radius:0;transform:none}
 
 /* a person: a portrait in grey that takes its color on touch; with no photo, a head and shoulders from two kit shapes */
 .who{min-width:0}.who i{display:block;aspect-ratio:4/5;background:var(--raise);position:relative;overflow:hidden}
@@ -88,7 +91,7 @@ html.pg-team .nh-nav a.nt[href$="team/index.html"]::after{transform:scaleX(1)}
 </header>
 <main>
 <section class="core pad" id="people" aria-labelledby="name">
-  <div class="lead rv"><i class="k" aria-hidden="true"></i><p data-ed="team.note">[Short note on the team and Oceanside]</p></div>
+  <div class="lead rv"><canvas class="k wv" aria-hidden="true"></canvas><p data-ed="team.note">[Short note on the team and Oceanside]</p></div>
   <div class="team" id="team"><div class="who rv" style="--d:1"><i class="ph"><img src="../shared/media/team/austin_shop.jpg" alt="Austin Faure"></i><strong>Austin Faure</strong><span>[Role]</span></div><div class="who rv" style="--d:2"><i class="ph"><img src="../shared/media/team/james_door2.jpg" alt="James Prola"></i><strong>James Prola</strong><span>[Role]</span></div></div>
 </section>
 <section class="xteam pad" id="team2" aria-label="Extended team">
@@ -100,9 +103,9 @@ html.pg-team .nh-nav a.nt[href$="team/index.html"]::after{transform:scaleX(1)}
 </main>
 <footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 </div>
-<script src="../shared/data.js?v=1796407620"></script>
-<script src="../shared/kit.js?v=1796407620"></script>
-<script src="../shared/morph.js?v=1796407620"></script>
+<script src="../shared/data.js?v=1796409093"></script>
+<script src="../shared/kit.js?v=1796409093"></script>
+<script src="../shared/morph.js?v=1796409093"></script>
 <script>
 (function(){
 'use strict';
@@ -134,6 +137,22 @@ addEventListener('resize',fit);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ready=true;fit();setTimeout(()=>{nm.classList.add('in');document.body.classList.add('go')},150)});
 /* the band before the closing line: the same quiet morphing row that leads into Start a project on Home
    (Morph.Row in shared/morph.js: 12 across, 6 on a phone, a grey swell when idle), with its own run of shapes */
+/* the note's mark: Kit.wavePath, m 0 = the rounded swell, 1 = the breaking curl (same shape as the tile rows' wave) */
+(()=>{const cv=$('.lead .k.wv');if(!cv||!Kit.wavePath)return;const g=cv.getContext('2d'),lead=cv.closest('.lead'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GREY=[141,137,131],TERRA=[186,100,65];let S=0,m=0,v=0,c=0,hov=false,seen=false,t0=performance.now(),raf=0,last=0;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S=Math.round(r.width*d);cv.width=cv.height=S};
+  const io=(u)=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const goal=now=>{if(hov)return 1;if(RM)return 0;const u=((now-t0)%4600)/4600;   /* rest, rise, hold, fall */
+    return u<.5?0:u<.68?io((u-.5)/.18):u<.78?1:u<.94?1-io((u-.78)/.16):0};
+  function draw(){g.clearRect(0,0,S,S);const col=GREY.map((x,i)=>Math.round(x+(TERRA[i]-x)*c));g.fillStyle=`rgb(${col})`;
+    const sq=Math.max(.85,1+v*.6);g.save();g.translate(S/2,S);g.scale(1/sq,sq);g.translate(-S/2,-S);Kit.wavePath(g,0,0,S,m);g.fill();g.restore()}
+  function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;const T=goal(now);
+    if(RM){m=T;v=0;c=hov?1:0}else{const a=(T-m)*140-v*16;v+=a*dt;m+=v*dt;c+=((hov?1:0)-c)*Math.min(1,dt*8)}   /* a soft spring, like the tiles */
+    draw();if(seen&&!document.hidden&&(!RM||Math.abs(c-(hov?1:0))>.01))raf=requestAnimationFrame(tick)}
+  const go=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()}).observe(cv);
+  lead.addEventListener('pointerenter',()=>{hov=true;go()});lead.addEventListener('pointerleave',()=>{hov=false;t0=performance.now()-2300;go()});
+  document.addEventListener('visibilitychange',go);addEventListener('resize',()=>{size();draw()});size();draw()})();
 const band=$('#tband');
 try{if(!window.Morph||!Morph.Row)throw 0;const MO={sleep:true,seed:31,quiet:true,swell:{first:1500,gap:7500}};
   MO.grid=w=>{const ph=w<760;MO.kinds=ph?['disc','wave','q1','mk','arch','zig']:['arch','q1','wave','disc','mk','stri','q4','dn','cap','wave','h1','zig'];return ph?{C:6,R:1,B:null}:{C:12,R:1,B:null}};
@@ -143,7 +162,7 @@ Kit.words($('#cta-h'));Kit.fixG();Kit.once($('#cta-h'),e=>e.classList.add('in'),
 Kit.reveals();
 })();
 </script>
-<script src="../shared/nav.js?v=1796407620"></script>
-<script src="../shared/edits.js?v=1796407620"></script>
+<script src="../shared/nav.js?v=1796409093"></script>
+<script src="../shared/edits.js?v=1796409093"></script>
 </body>
 </html>
