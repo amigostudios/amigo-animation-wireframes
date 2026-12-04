@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796406743">
+<link rel="stylesheet" href="../shared/site.css?v=1796407620">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -52,6 +52,9 @@
 .clients svg{display:block;width:calc(var(--lw) * var(--lu,52px));height:auto;opacity:.86;transition:opacity .18s,transform .45s var(--spring)}
 .clients div:hover svg{opacity:1;transform:scale(1.06)}
 .clients.pass div{animation:pass .62s ease-in-out calc(var(--k) * 120ms) both}
+/* 12-04: the cycle's swap (see the script) */
+.clients div.sw svg{opacity:0;transform:scale(.9) translateY(4px);transition:opacity .42s,transform .42s var(--out)}
+@media(prefers-reduced-motion:reduce){.clients div.sw svg{transform:none}}
 @keyframes pass{0%,100%{background:transparent;color:var(--ink)}40%{background:var(--terra);color:var(--cream)}}
 /* doors */
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -303,10 +306,10 @@ footer{justify-content:flex-start}
   </div></section>
 <section id="doors" aria-labelledby="d-h"><div class="head pad"><h2 id="d-h" class="rv" data-ed="home.make">What we make</h2></div>
   <div class="doors" id="doorrow">
-    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials, Docs &amp; Ads</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See commercials</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI &amp; Explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See UI work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D &amp; VFX</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See 3D work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
-    <a class="door d4" href="../internal/index.html"><span class="icw" data-ic="internal" data-s="120"></span><strong data-pn="internal">Corporate</strong><small data-ed="line.internal">[One line]</small><em class="pillgo"><span data-ed="see.internal">See internal work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials, Docs &amp; Ads</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI &amp; Explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D &amp; VFX</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d4" href="../internal/index.html"><span class="icw" data-ic="internal" data-s="120"></span><strong data-pn="internal">Corporate</strong><small data-ed="line.internal">[One line]</small><em class="pillgo"><span data-ed="see.internal">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
   </div></section>
 <section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2><a class="meet rv" style="--d:1" href="../team/index.html"><em class="pillgo"><span data-ed="who.meet">Meet the team</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a></div>
   <div class="story pad"><p class="big rv" data-ed="who.big">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1" data-ed="who.c1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2" data-ed="who.c2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
@@ -324,14 +327,14 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796406743"></script>
-<script src="../shared/kit.js?v=1796406743"></script>
-<script src="../shared/logos.js?v=1796406743"></script>
-<script src="../shared/logo-match.js?v=1796406743"></script>
-<script src="../shared/viewer.js?v=1796406743"></script>
-<script src="../shared/picks-site.js?v=1796406743"></script>
-<script src="../shared/icons.js?v=1796406743"></script>
-<script src="../shared/morph.js?v=1796406743"></script>
+<script src="../shared/data.js?v=1796407620"></script>
+<script src="../shared/kit.js?v=1796407620"></script>
+<script src="../shared/logos.js?v=1796407620"></script>
+<script src="../shared/logo-match.js?v=1796407620"></script>
+<script src="../shared/viewer.js?v=1796407620"></script>
+<script src="../shared/picks-site.js?v=1796407620"></script>
+<script src="../shared/icons.js?v=1796407620"></script>
+<script src="../shared/morph.js?v=1796407620"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -440,6 +443,25 @@ Kit.words($('#line'));setTimeout(()=>$('#line').classList.add('in'),still?0:1150
 /* phone: the logos run as one slow marquee row (B's 11-26 mobile pass); the second set is a hidden copy for the loop */
 $$('#clients div').forEach(d=>{const c=d.cloneNode(true);c.classList.add('dup');c.setAttribute('aria-hidden','true');c.setAttribute('role','presentation');c.setAttribute('aria-label','');$('#clients').appendChild(c)});
 Kit.once($('#clients'),el=>{const cs=getComputedStyle(el),byCol=/column/.test(cs.gridAutoFlow),cols=cs.gridTemplateColumns.split(' ').length;[...el.children].forEach((d,i)=>d.style.setProperty('--k',byCol?Math.floor(i/2)+i%2:(i%cols)+Math.floor(i/cols)));el.classList.add('pass');setTimeout(()=>el.classList.remove('pass'),3200)},.35);
+/* 12-04 (Austin): the wall cycles through more of the client list. Every few seconds one logo eases out and a client
+   not on screen eases in (its marquee copy on phones swaps with it, so the loop has no seam). Pauses off screen, on a
+   hidden tab and under the pointer. Reduced motion: a plain fade. */
+(()=>{const box=$('#clients');if(!box||!window.AM_LOGOS)return;
+const POOL=['jeep','harley','zebra','adobe','hp','general','reef','skatelite','sdairport','google','toyota','yeti','apple','cocacola','patagonia','rivian','sonos','microsoft',
+  'burgerville','truff','meta','paypal','nikon','redbull','giant','liv','toms','sanuk','ancestry','gordini',
+  'linkedin','garmin','qualcomm','intuit','rayban','oakley','strava','swarovski','zeiss','wd40','mitsubishi','genentech','jackinthebox','boost',
+  'amazon','ford','bmw','target','verizon','puma','salesforce','crocs','ugg','23andme'].filter(k=>AM_LOGOS[k]);
+const cells=[...box.children].filter(d=>!d.classList.contains('dup')),N=cells.length,twin=i=>box.children[i+N];
+const draw=(d,k,dup)=>{const v=AM_LOGOS[k];d.dataset.k=k;if(!dup)d.setAttribute('aria-label',v.name);d.style.setProperty('--lw',Math.pow(v.w/v.h,.62).toFixed(3));d.innerHTML=`<svg viewBox="0 0 ${v.w} ${v.h}" aria-hidden="true"><g transform="${v.t}" fill="currentColor"><path d="${v.d}"></path></g></svg>`};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const onWall=new Set(cells.map(d=>d.dataset.k));let queue=mix(POOL.filter(k=>!onWall.has(k))),last=-1,seen=false;
+new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.2}).observe(box.closest('.cwrap')||box);   /* the frame: on phones the strip itself is many screens wide */
+const swap=()=>{if(!seen||document.hidden||!queue.length)return;
+  let i,t=0;do{i=Math.random()*N|0;t++}while(t<20&&(i===last||cells[i].matches(':hover')||(twin(i)&&twin(i).matches(':hover'))));if(t>=20)return;last=i;
+  const k=queue.shift(),old=cells[i].dataset.k,pair=[cells[i],twin(i)].filter(Boolean);queue.push(old);
+  pair.forEach(d=>d.classList.add('sw'));
+  setTimeout(()=>{pair.forEach((d,n)=>draw(d,k,n>0));requestAnimationFrame(()=>requestAnimationFrame(()=>pair.forEach(d=>d.classList.remove('sw'))))},460)};
+setTimeout(()=>setInterval(swap,2800),5000)})();
 /* 7. selected work: a wall of kit tiles covers each piece; when the piece is on screen a wave of its color runs
    through the wall, the tiles slide out of their squares and the work plays underneath */
 /* tile colors: black, white and greys only, like the tile field up top (Austin, 11-25: the mixed palette was wrong;
@@ -520,7 +542,7 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();sea();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796406743"></script>
-<script src="../shared/edits.js?v=1796406743"></script>
+<script src="../shared/nav.js?v=1796407620"></script>
+<script src="../shared/edits.js?v=1796407620"></script>
 </body>
 </html>

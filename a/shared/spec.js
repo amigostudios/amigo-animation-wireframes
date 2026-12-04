@@ -23,7 +23,7 @@ function build(cfg){
   /* 12-01 (Austin): every piece on the specialty pages is a plain placeholder, no video, until the work is picked */
   const show=SIMPLE?FILL:[];
   const ARR='<b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b>';
-  const SEE={commercials:'See commercials',ui:'See UI work','3d':'See 3D work',internal:'See internal work'};
+  const SEE={commercials:'See work',ui:'See work','3d':'See work',internal:'See work'};   /* 12-04 (Austin): the heading above names it */
   /* How it goes, illustrated with one real job (Hook to Wormhole, JiffyLearning): still wireframe, storyboard panel, final render. Same as option B. */
   const wire=(()=>{const W=320,H=180,cx=172,cy=86;let r='';for(let i=0;i<7;i++){const k=Math.pow(.66,i);r+=`<rect x="${(cx-150*k).toFixed(1)}" y="${(cy-84*k).toFixed(1)}" width="${(300*k).toFixed(1)}" height="${(168*k).toFixed(1)}" rx="${(26*k).toFixed(1)}"/>`}
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
