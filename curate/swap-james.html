@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Swap in James's Sorted folders · Picks</title>
+<style>
+body{margin:0;background:#1E1D1C;color:#F1EFEB;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 24px 80px}h1{font-size:30px;margin:0 0 6px}p.s{color:#B4B0AA;margin:0 0 26px}
+.pg{border-top:1px solid #3A3836;padding:18px 0}.pg h2{font-size:18px;margin:0 0 10px}.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.cols h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B4B0AA;margin:0 0 6px;font-weight:600}.cols ul{margin:0;padding:0;list-style:none}
+.cols li{font-size:14px;padding:3px 0;border-bottom:1px solid #2B2A28}.add{color:#9fd3a0}.rm{color:#e3a08c;text-decoration:line-through}.keep{color:#B4B0AA}
+.bar{position:sticky;bottom:0;background:#1E1D1Cee;padding:18px 0;display:flex;gap:16px;align-items:center;border-top:1px solid #3A3836;margin-top:20px}
+button{font:600 16px system-ui;padding:12px 22px;border-radius:99px;border:0;background:#F3E9DA;color:#291F18;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+#st{color:#B4B0AA}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Swap in James's Sorted folders</h1>
+<p class="s">James's pieces on the four pages become exactly what is in his Sorted folders (3D &amp; VFX, Commercials &amp; Docs, Internal, UI &amp; Explainers), each on its folder's page. James's pieces that are not in the folders move to Maybe on the board (nothing is deleted). James's Home picks stay only if they are in the folders. Austin's work is not touched. New pieces go after the ones already on a page; reorder on the board as usual.</p>
+<div id="plan">Loading the board…</div>
+<div class="bar"><button id="go" disabled>Apply</button><span id="st"></span></div>
+</main>
+<script src="catalog.js?v=1796410618"></script>
+<script src="config.js?v=1796410618"></script>
+<script src="shared.js?v=1796410618"></script>
+<script src="store.js?v=1796410618"></script>
+<script>
+/* 12-04 (Austin): one-time swap. SORTED = the files in /Volumes/Austin T9/James Prola Portfolio Highlights/Sorted, newest first,
+   by page. Uses the board's own store, so saving asks for the team passcode the usual way. */
+const SORTED = {"comm": ["j_1226413664", "j_1166074310", "j_1074802795", "j_859068821", "j_858051167", "j_858050223", "j_858050730", "j_782000365", "j_754443655", "j_752285261", "j_525088785"], "ui": ["j_1086173811", "j_1082027717", "j_1082027589", "j_857301267", "j_704646230", "j_572694822", "j_519739311", "j_488230294", "j_282257120"], "3d": ["j_1238234569", "j_1236333019", "j_1236288561", "j_1174496065", "j_1163801363", "j_1089249846", "j_1086188672", "j_953744122", "j_932241053", "j_171484964"], "internal": ["j_851455893", "j_662040119", "j_371784513", "j_333883709", "j_333883804", "j_304915363"]};
+const S = PickStore, BY = Object.fromEntries(CATALOG.map(c => [c.id, c])), PG = ['comm', 'ui', '3d', 'internal'];
+const nm = id => { const c = BY[id] || {}, n = S.name(id) || {}; return `${n.title || c.title || id} · ${n.client || c.client || ''}`; };
+const inFolder = {}; for (const k of PG) for (const id of SORTED[k]) inFolder[id] = k;
+const isJ = id => (BY[id] || {}).owner === 'james';
+function plan() {
+  const st = S.state, P = [];
+  for (const [id, p] of Object.entries(st.picks)) {   // James's current picks that are not in the folders: to Maybe
+    if (!isJ(id) || inFolder[id] || p.v !== 'yes' || !(p.pages || []).length) continue;
+    P.push({ id, patch: { v: 'maybe', pages: [] }, from: p.pages });
+  }
+  for (const id of Object.keys(inFolder)) {             // every folder piece: a Yes on its folder page (+ Home if it was there)
+    const p = st.picks[id], cur = p && p.v === 'yes' ? p.pages : [], want = [inFolder[id]].concat(cur.includes('home') ? ['home'] : []);
+    if (p && p.v === 'yes' && want.length === cur.length && want.every(k => cur.includes(k))) continue;
+    P.push({ id, patch: { v: 'yes', pages: want }, from: cur });
+  }
+  return P;
+}
+function show() {
+  const P = plan(), byId = Object.fromEntries(P.map(x => [x.id, x]));
+  document.getElementById('plan').innerHTML = ['home', ...PG].map(k => {
+    const now = S.list(k), james = now.filter(isJ), austin = now.filter(id => !isJ(id));
+    const add = Object.keys(inFolder).filter(id => inFolder[id] === k && !now.includes(id));
+    const rm = james.filter(id => byId[id] && !(byId[id].patch.pages || []).includes(k));
+    const keep = james.filter(id => !rm.includes(id));
+    const li = (l, c) => l.length ? l.map(id => `<li class="${c}">${nm(id)}</li>`).join('') : '<li class="keep">none</li>';
+    return `<section class="pg"><h2>${S.ALL.find(a => a.k === k).n}</h2><div class="cols">
+      <div><h3>James: added (${add.length})</h3><ul>${li(add, 'add')}</ul></div>
+      <div><h3>James: removed (${rm.length})</h3><ul>${li(rm, 'rm')}</ul></div>
+      <div><h3>Stays (James ${keep.length}, Austin ${austin.length})</h3><ul>${li(keep, 'keep')}${austin.length ? `<li class="keep">+ Austin's ${austin.length}, as is</li>` : ''}</ul></div></div></section>`;
+  }).join('');
+  const go = document.getElementById('go'); go.disabled = !P.length; go.textContent = P.length ? `Apply (${P.length} changes)` : 'Nothing to change';
+  return P;
+}
+S.init().then(() => { show(); S.on(src => { if (src === 'remote') show(); }); });
+document.getElementById('go').onclick = async () => {
+  const go = document.getElementById('go'), st = document.getElementById('st'), P = plan(); go.disabled = true;
+  const before = Object.fromEntries(['home', ...PG].map(k => [k, S.list(k)]));
+  let n = 0;
+  for (const x of P) { await S.pick(x.id, x.patch); if (S.status === 'error') { st.textContent = 'Stopped: a save failed. Reload and try again.'; return; } st.textContent = `Saving ${++n} / ${P.length}…`; }
+  for (const k of ['home', ...PG]) {   // keep each page's order; new folder pieces follow, newest first
+    const now = S.list(k), keep = before[k].filter(id => now.includes(id)), extra = (SORTED[k] || []).filter(id => now.includes(id) && !keep.includes(id));
+    const rest = now.filter(id => !keep.includes(id) && !extra.includes(id));
+    await S.setOrder(k, keep.concat(extra, rest));
+  }
+  st.textContent = S.status === 'error' ? 'Some saves failed. Reload and try again.' : `Done: ${P.length} changes saved. The site shows them on the next page load.`;
+  show();
+};
+</script></body></html>
