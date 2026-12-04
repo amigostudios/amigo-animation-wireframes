@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <title>Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796412530">
+<link rel="stylesheet" href="../shared/site.css?v=1796412706">
 <script>/* prototype variant: main/index.html?hero=none drops the studio photo and the torn edge */(function(){var h=new URLSearchParams(location.search).get("hero"),c=document.documentElement.classList;/* none = A, wordmark spelled in tiles; b = B, wordmark as a window onto the kit */if(h==="none")c.add("nophoto","tilesword");if(h==="b")c.add("nophoto","wordwin");/* c = C, the reel itself is the hero */if(h==="c")c.add("reelhero");/* d = D, the header is a timeline you scrub */if(h==="d")c.add("nophoto","timeline");/* Gallery is the only version since 11-30 (Austin, sharing with the team). ?view=reel brings the old reel layout back; no switch on the page. */if(new URLSearchParams(location.search).get("view")!=="reel")c.add("gal")})()</script>
 <style>
 /* hero: studio photo that peels away on scroll */
@@ -154,6 +154,15 @@ nav.main a.go::after{display:none}nav.main a.go:hover{background:var(--terra);co
 .door:hover em.pillgo{background:var(--cream);color:var(--night);border-color:var(--cream)}.door:hover em.pillgo .ar{background:var(--night);color:var(--cream);transform:translateX(4px)}
 /* who we are (12-03: with the team on its own page, the heading carries a button to it) */
 #who .head{align-items:center}#who .head>a.meet{color:var(--ink);text-decoration:none}
+/* 12-04 (Austin): a quiet welcome. James and Austin as two small arch portraits on the way to the Team page; no names here,
+   they are on the other side of the click. Black and white, a touch dim; they lift and brighten on hover. */
+#who .head>a.meet{display:inline-flex;align-items:center;gap:clamp(12px,1.2vw,18px)}
+#who .faces{display:flex;flex:none}
+#who .faces img{display:block;width:clamp(40px,3.4vw,54px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 0 0;box-shadow:0 0 0 2px var(--ground);filter:grayscale(1) brightness(.8) contrast(1.05);transition:transform .5s var(--spring),filter .3s}
+#who .faces img+img{margin-left:-10px}
+#who a.meet:hover .faces img,#who a.meet:focus-visible .faces img{filter:grayscale(1) brightness(1);transform:translateY(-4px)}
+#who a.meet:hover .faces img+img,#who a.meet:focus-visible .faces img+img{transition-delay:.06s}
+@media(prefers-reduced-motion:reduce){#who a.meet:hover .faces img{transform:none}}
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4vw,72px);border-top:1px solid var(--line);padding-top:clamp(28px,3vw,44px);align-items:start}
 .story .big{font-size:clamp(24px,2.3vw,34px);line-height:1.28;max-width:24em;text-wrap:pretty}
 .story .cols{display:grid;gap:18px;color:var(--dim)}.story .cols p{text-wrap:pretty}
@@ -306,12 +315,12 @@ footer{justify-content:flex-start}
   </div></section>
 <section id="doors" aria-labelledby="d-h"><div class="head pad"><h2 id="d-h" class="rv" data-ed="home.make">What we make</h2></div>
   <div class="doors" id="doorrow">
-    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials, Docs &amp; Ads</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
+    <a class="door d1" href="../commercials/index.html"><span class="icw" data-ic="commercials" data-s="120"></span><strong data-pn="commercials">Commercials, Ads &amp; Docs</strong><small data-ed="line.commercials">[One line]</small><em class="pillgo"><span data-ed="see.commercials">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
     <a class="door d2" href="../ui/index.html"><span class="icw" data-ic="ui" data-s="120"></span><strong data-pn="ui">UI &amp; Explainers</strong><small data-ed="line.ui">[One line]</small><em class="pillgo"><span data-ed="see.ui">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
     <a class="door d3" href="../3d/index.html"><span class="icw" data-ic="3d" data-s="120"></span><strong data-pn="3d">3D &amp; VFX</strong><small data-ed="line.3d">[One line]</small><em class="pillgo"><span data-ed="see.3d">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
     <a class="door d4" href="../internal/index.html"><span class="icw" data-ic="internal" data-s="120"></span><strong data-pn="internal">Corporate</strong><small data-ed="line.internal">[One line]</small><em class="pillgo"><span data-ed="see.internal">See work</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a>
   </div></section>
-<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2><a class="meet rv" style="--d:1" href="../team/index.html"><em class="pillgo"><span data-ed="who.meet">Meet the team</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a></div>
+<section id="who" aria-labelledby="y-h"><div class="head pad"><h2 id="y-h" class="rv" data-ed="who.h">Who we are</h2><a class="meet rv" style="--d:1" href="../team/index.html"><span class="faces" aria-hidden="true"><img src="../shared/media/team/face_austin.jpg" alt="" width="240" height="300"><img src="../shared/media/team/face_james.jpg" alt="" width="240" height="300"></span><em class="pillgo"><span data-ed="who.meet">Meet the team</span><b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b></em></a></div>
   <div class="story pad"><p class="big rv" data-ed="who.big">[A short paragraph about who we are, how we work, and why clients come back. Two or three sentences.]</p><div class="cols"><p class="rv" style="--d:1" data-ed="who.c1">[Where we came from, and the kind of work we love most.]</p><p class="rv" style="--d:2" data-ed="who.c2">[How a project runs with us, who you talk to, and what working out of San Diego means.]</p></div></div></section>
 <section class="field mband" id="mband" aria-hidden="true"><canvas class="kit" id="mkit"></canvas><div class="grainy"></div></section>
 <section class="close" id="start" aria-labelledby="s-h"><div class="cbg" aria-hidden="true"><i id="cbgi"></i></div><canvas id="bigwave" aria-hidden="true"></canvas><svg class="tear t" data-tear="9" aria-hidden="true"></svg>
@@ -327,14 +336,14 @@ footer{justify-content:flex-start}
 </main>
 <footer class="pad"><span data-ed="footer">Amigo Productions, Oceanside CA</span></footer>
 <div class="dim" id="dim"></div>
-<script src="../shared/data.js?v=1796412530"></script>
-<script src="../shared/kit.js?v=1796412530"></script>
-<script src="../shared/logos.js?v=1796412530"></script>
-<script src="../shared/logo-match.js?v=1796412530"></script>
-<script src="../shared/viewer.js?v=1796412530"></script>
-<script src="../shared/picks-site.js?v=1796412530"></script>
-<script src="../shared/icons.js?v=1796412530"></script>
-<script src="../shared/morph.js?v=1796412530"></script>
+<script src="../shared/data.js?v=1796412706"></script>
+<script src="../shared/kit.js?v=1796412706"></script>
+<script src="../shared/logos.js?v=1796412706"></script>
+<script src="../shared/logo-match.js?v=1796412706"></script>
+<script src="../shared/viewer.js?v=1796412706"></script>
+<script src="../shared/picks-site.js?v=1796412706"></script>
+<script src="../shared/icons.js?v=1796412706"></script>
+<script src="../shared/morph.js?v=1796412706"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{clamp,easeIO,easeOut,back,still}=Kit;
 Kit.mountLogos();Kit.grain();Kit.tears();
@@ -542,7 +551,7 @@ let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFram
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pieces.forEach(P=>{if(!P.p)wall(P)});onScroll()});peel();work();sea();
 </script>
 <script>/* ?v=full (the specialty pages with their signature sections) carries over to those pages */if(new URLSearchParams(location.search).get("v")==="full")document.querySelectorAll("a[href]").forEach(a=>{const u=a.getAttribute("href");if(/(commercials|ui|3d|packages)(\/index\.html)?$/.test(u))a.setAttribute("href",u+"?v=full")})</script>
-<script src="../shared/nav.js?v=1796412530"></script>
-<script src="../shared/edits.js?v=1796412530"></script>
+<script src="../shared/nav.js?v=1796412706"></script>
+<script src="../shared/edits.js?v=1796412706"></script>
 </body>
 </html>

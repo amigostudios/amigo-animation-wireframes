@@ -5,7 +5,7 @@
    Backend: local (this browser only) until window.PICKS_CFG names a shared one. */
 (function () {
   const PAGES = [
-    { k: 'comm', n: 'Commercials, Docs & Ads', s: 'Comm, Docs & Ads' },   // 12-03: + Ads (partner feedback)
+    { k: 'comm', n: 'Commercials, Ads & Docs', s: 'Comm, Ads & Docs' },   // 12-03: + Ads (partner feedback)
     { k: 'ui', n: 'UI & Explainers', s: 'UI & Expl' },
     { k: '3d', n: '3D & VFX', s: '3D & VFX' },
     { k: 'internal', n: 'Corporate', s: 'Corporate' },

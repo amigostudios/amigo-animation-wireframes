@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Commercials, Docs &amp; Ads · Amigo Animation</title>
+<title>Commercials, Ads &amp; Docs · Amigo Animation</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../shared/site.css?v=1796412530">
+<link rel="stylesheet" href="../shared/site.css?v=1796412706">
 <style>
 /* signature: the channel guide. A drawn set on the left, the guide on the right. Each channel is a kind of spot. */
 .guide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);align-items:center}
@@ -38,15 +38,15 @@
 </head>
 <body>
 <div id="page"></div>
-<script src="../shared/data.js?v=1796412530"></script>
-<script src="../shared/kit.js?v=1796412530"></script>
-<script src="../shared/viewer.js?v=1796412530"></script>
-<script src="../shared/icons.js?v=1796412530"></script>
-<script src="../shared/picks-site.js?v=1796412530"></script>
-<script src="../shared/spec.js?v=1796412530"></script>
+<script src="../shared/data.js?v=1796412706"></script>
+<script src="../shared/kit.js?v=1796412706"></script>
+<script src="../shared/viewer.js?v=1796412706"></script>
+<script src="../shared/icons.js?v=1796412706"></script>
+<script src="../shared/picks-site.js?v=1796412706"></script>
+<script src="../shared/spec.js?v=1796412706"></script>
 <script>
 const W=Kit.WORK,CH=[['Brand spot',W.airport],['Product launch',W.jiffy_hook],['Social cutdowns',{k:'flow',p:0}],['Idents and bumpers',{k:'kit',p:0}],['Campaign toolkit',W.zebra_scheduling]];
-const S=Spec.build({key:'commercials',title:'COMMERCIALS, DOCS & ADS',seed:5,
+const S=Spec.build({key:'commercials',title:'COMMERCIALS, ADS & DOCS',seed:5,
   reel:[{k:'desert',p:0},{k:'wave',p:0},{k:'kit',p:0}],
   sigTitle:'The channel guide',sigNote:'Pick a channel',
   sig:`<div class="guide pad"><div class="set" id="set"><div class="screen"><div class="pic" id="pic"><canvas id="tv" role="img" aria-label="Drawn stand-in for the spot on this channel"></canvas><video id="tvv" muted loop playsinline hidden></video></div><span class="osd el" id="osd">CH 01</span></div>
@@ -64,7 +64,7 @@ rows.forEach((r,i)=>{const b=r.querySelector('button');b.addEventListener('click
 Kit.once(S.$('#sig'),()=>{set.classList.add('live');art.play();tune(0)},.3);
 }
 </script>
-<script src="../shared/nav.js?v=1796412530"></script>
-<script src="../shared/edits.js?v=1796412530"></script>
+<script src="../shared/nav.js?v=1796412706"></script>
+<script src="../shared/edits.js?v=1796412706"></script>
 </body>
 </html>

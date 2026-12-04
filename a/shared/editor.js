@@ -7,7 +7,7 @@
   const E = window.SiteEdits; if (!E || window.SiteEditor) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = E.esc, CODE = 'amigo-picks-code', who = () => localStorage.getItem('amigo-picks-who') || '';
-  const PAGE = { home: 'Home', commercials: 'Commercials, Docs & Ads', ui: 'UI & Explainers', '3d': '3D & VFX', internal: 'Corporate', packages: 'Packages' };
+  const PAGE = { home: 'Home', commercials: 'Commercials, Ads & Docs', ui: 'UI & Explainers', '3d': '3D & VFX', internal: 'Corporate', packages: 'Packages' };
 
   const css = `
 html.sed [data-ed],html.sed [data-pn],html.sed [data-tm]{outline:1.5px dashed rgba(255,255,255,.45);outline-offset:3px;cursor:text;border-radius:2px}

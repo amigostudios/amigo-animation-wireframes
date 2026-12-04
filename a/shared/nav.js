@@ -11,7 +11,7 @@ const home=spec?'../main/index.html'+full:'',h=k=>home+'#'+k;
 const TEAM='../team/index.html';/* 12-03: the team has its own page (the key stays nav.about so saved edits keep working) */
 /* 12-03: names match the Dropbox folders; Internal replaces Packages (12-04: shown as Corporate, the folder stays internal/) (same picture until it has its own) */
 const HD=window.AM_HEADERS||{};   /* 12-04: each picture is that page's header (shared/data.js); edits.js swaps in a header chosen in edit mode */
-const DOORS=[['commercials','Commercials, Docs & Ads',HD.commercials||'airport'],['ui','UI & Explainers',HD.ui||'zebra_scheduling'],['3d','3D & VFX',HD['3d']||'jiffy_hook'],['internal','Corporate',HD.internal||'zebra_inventory']];
+const DOORS=[['commercials','Commercials, Ads & Docs',HD.commercials||'airport'],['ui','UI & Explainers',HD.ui||'zebra_scheduling'],['3d','3D & VFX',HD['3d']||'jiffy_hook'],['internal','Corporate',HD.internal||'zebra_inventory']];
 function build(){
   if($('.nh'))return;
   const hd=document.createElement('header');hd.className='nh';
