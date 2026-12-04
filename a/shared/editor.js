@@ -12,6 +12,7 @@
   const css = `
 html.sed [data-ed],html.sed [data-pn],html.sed [data-tm]{outline:1.5px dashed rgba(255,255,255,.45);outline-offset:3px;cursor:text;border-radius:2px}
 html.sed [data-ed]:hover,html.sed [data-pn]:hover,html.sed [data-tm]:hover{outline-style:solid;outline-color:#fff}
+html.sed .lead p[data-ed]{clip-path:none!important}   /* 12-04: the tagline's wipe-in clip also hid its dashed outline, so it looked uneditable */
 html.sed [contenteditable]{outline:2px solid #fff!important;background:rgba(0,0,0,.55);color:#fff;-webkit-user-select:text;user-select:text}
 html.sed .rv{opacity:1!important;transform:none!important}
 html.sed .nh.away{transform:none!important}
