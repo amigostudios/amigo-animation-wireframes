@@ -12,7 +12,7 @@
   /* extra names a client may go by; whole words only, so "hp" never matches inside a word */
   const ALIAS = { sdairport: ['san diego airport', 'san diego international airport', 'sdia', 'san'], general: ['the general'], harley: ['harley davidson', 'harley'],
     cocacola: ['coca cola', 'coke'], yeti: ['yeti'], hp: ['hp', 'hewlett packard'],
-    metaoakley: ['meta x oakley', 'oakley meta', 'meta oakley'], giant: ['giant bicycles'], liv: ['liv cycling'], rigid: ['rigid'], redbull: ['red bull'], jiffy: ['jiffy learning', 'jiffylearning'] };
+    meta: ['meta x oakley', 'oakley meta', 'meta oakley'], giant: ['giant bicycles'], liv: ['liv cycling'], rigid: ['rigid'], redbull: ['red bull'], jiffy: ['jiffy learning', 'jiffylearning'] };
   /* names too short or too common to trust in a title or folder name (they still match an exact client) */
   const CLIENT_ONLY = new Set(['hp', 'apple', 'reef', 'general', 'san', 'coke', 'yeti', 'sdia', 'giant', 'rigid', 'liv']);
   const names = k => [norm(L()[k].name), norm(k)].concat(ALIAS[k] || []).filter(Boolean);
@@ -40,8 +40,7 @@
     return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${v.name.replace(/"/g, '')}"><g transform="${v.t}" fill="currentColor"><path d="${v.d}"></path></g></svg>`;
   }
   /* shape weight like the client strip: wide wordmarks and square marks carry about the same visual size */
-  /* 12-04: a two-line lockup reads small at the same weight, so it gets a little more */
-  const BOOST = { metaoakley: 1.55 };
+  const BOOST = {};   /* per-logo size nudges, key: multiplier */
   const weight = k => { const v = L()[k]; return v ? Math.pow(v.w / v.h, .62) * (BOOST[k] || 1) : 1; };
   window.AmLogo = { auto, pick, svg, weight, norm, get KEYS() { return Object.entries(L()).map(([k, v]) => [k, v.name]).sort((a, b) => a[1].localeCompare(b[1])); } };
 })();
