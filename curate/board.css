@@ -1,4 +1,6 @@
 @font-face{font-family:Oaxaca;src:url(fonts/Oaxaca.woff2) format("woff2");font-display:swap}
+/* 12-04: Oaxaca's "&" is a tiny AND; take Work Sans SemiBold's, as on the site */
+@font-face{font-family:Oaxaca;src:url(fonts/worksans-semibold.woff2) format("woff2");font-display:swap;unicode-range:U+0026}
 @font-face{font-family:ElCamino;src:url(fonts/elcaminoslim-webfont.woff2) format("woff2");font-display:swap}
 :root{--bg:#111;--card:#1b1b1b;--raise:#262626;--line:#333;--ink:#f2f2f2;--dim:#9a9a9a;--mute:#666;--gut:max(16px,env(safe-area-inset-left));color-scheme:dark}
 @media(min-width:800px){:root{--gut:32px}}
@@ -114,7 +116,7 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 @media(max-width:560px){.cols{grid-template-columns:1fr}}
 .col{background:var(--card);border-radius:12px;padding:12px;min-width:0}
 .col header{display:flex;align-items:baseline;gap:4px 8px;padding:2px 2px 10px;flex-wrap:wrap}
-.col header h2{font-size:22px;white-space:nowrap}
+.col header h2{font-size:22px;white-space:normal;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}   /* 12-04: long page names wrap */
 .col header small{margin-left:auto;color:var(--dim);font-size:12px;white-space:nowrap}
 .col header small.over{color:var(--ink);font-weight:600}
 .col header a{font-size:12px;color:var(--mute)}
@@ -206,3 +208,7 @@ h1,h2{font-family:Oaxaca,Impact,sans-serif;font-weight:400;letter-spacing:.02em;
 .grid h3.sec:first-child{margin-top:0;border-top:0;padding-top:0}
 .grid h3.sec em{font-style:normal;color:var(--mute);margin-left:6px}
 .nav a.edsite{border-left:1px solid var(--line);border-radius:0 99px 99px 0}
+
+/* 12-04 (Austin): one page. The lineup (columns + trays) on top, the pool of every piece below */
+.pool{border-top:1px solid var(--line);margin-top:6px;scroll-margin-top:70px}
+.poolh{padding:30px var(--gut) 0}.poolh h2{font-size:22px}.poolh p{margin:4px 0 0;color:var(--dim);font-size:14px}
