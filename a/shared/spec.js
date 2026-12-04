@@ -5,7 +5,7 @@
 'use strict';
 /* 12-03 (partner feedback): names match the Dropbox folders, plus Ads on commercials. Internal replaces Packages
    (packages/ stays on disk, unlinked; its picks stay in the DB). Keys are unchanged so edit-mode keys keep working. */
-const ALL=[{k:'commercials',n:'Commercials, Docs & Ads',i:'k-arch'},{k:'ui',n:'UI & Explainers',i:'k-cap'},{k:'3d',n:'3D & VFX',i:'k-disc'},{k:'internal',n:'Internal',i:'k-h1'}];
+const ALL=[{k:'commercials',n:'Commercials, Docs & Ads',i:'k-arch'},{k:'ui',n:'UI & Explainers',i:'k-cap'},{k:'3d',n:'3D & VFX',i:'k-disc'},{k:'internal',n:'Corporate',i:'k-h1'}];
 const play='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2l12 8-12 8z"></path></svg>';
 /* Simple V1 (Austin, 11-25: simpler is good for V1): no signature section, one big showcase of work instead.
    Layout idea from jamesprola.com: two large pieces, then rows of three, title and credit under each, click to watch.

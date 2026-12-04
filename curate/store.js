@@ -8,7 +8,7 @@
     { k: 'comm', n: 'Commercials, Docs & Ads', s: 'Comm, Docs & Ads' },   // 12-03: + Ads (partner feedback)
     { k: 'ui', n: 'UI & Explainers', s: 'UI & Expl' },
     { k: '3d', n: '3D & VFX', s: '3D & VFX' },
-    { k: 'internal', n: 'Internal', s: 'Internal' },
+    { k: 'internal', n: 'Corporate', s: 'Corporate' },
   ];
   const ALL = [{ k: 'home', n: 'Home', s: 'Home' }, ...PAGES];   // every place a piece can be shown
   const PAGE_NAME = Object.fromEntries(ALL.map(p => [p.k, p.n]));

@@ -9,8 +9,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const spec=!!document.getElementById('page'),full=new URLSearchParams(location.search).get('v')==='full'?'?v=full':'';
 const home=spec?'../main/index.html'+full:'',h=k=>home+'#'+k;
 const TEAM='../team/index.html';/* 12-03: the team has its own page (the key stays nav.about so saved edits keep working) */
-/* 12-03: names match the Dropbox folders; Internal replaces Packages (same picture until it has its own) */
-const DOORS=[['commercials','Commercials, Docs & Ads','airport'],['ui','UI & Explainers','zebra_scheduling'],['3d','3D & VFX','jiffy_hook'],['internal','Internal','zebra_inventory']];
+/* 12-03: names match the Dropbox folders; Internal replaces Packages (12-04: shown as Corporate, the folder stays internal/) (same picture until it has its own) */
+const DOORS=[['commercials','Commercials, Docs & Ads','airport'],['ui','UI & Explainers','zebra_scheduling'],['3d','3D & VFX','jiffy_hook'],['internal','Corporate','zebra_inventory']];
 function build(){
   if($('.nh'))return;
   const hd=document.createElement('header');hd.className='nh';
