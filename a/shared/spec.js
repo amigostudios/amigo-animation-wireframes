@@ -14,7 +14,7 @@ const play='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><
 const SIMPLE=new URLSearchParams(location.search).get('v')!=='full',Q=SIMPLE?'':'?v=full';
 /* empty slots are plain placeholders, not drawn art (Austin, 11-30) */
 const FILL=Array.from({length:8},()=>({ph:1}));
-const tile=(w,i)=>w.ph?`<div class="tile ph${i<2?' big':''} rv" style="--d:${i%3}" aria-hidden="true"><span class="th"><span class="phl">[Piece]</span></span><span class="cap"><b>[Piece]</b><span>[Credit]</span></span></div>`:`<button type="button" class="tile${i<2?' big':''} rv" style="--d:${i%3}" data-i="${i}" aria-label="Watch ${w.clip?w.title+', '+w.credit:'this piece'}"><span class="th"><canvas role="img" aria-label="${w.clip?'Excerpt':'Drawn stand-in for a piece of work'}"></canvas><span class="pl">${play}</span></span><span class="cap"><b>${w.clip?w.title:'[Piece]'}</b><span>${w.clip?w.credit:'[Credit]'}</span></span></button>`;
+const tile=(w,i)=>w.ph?`<div class="tile ph${i<2?' big':''} rv" style="--d:${i%3}" aria-hidden="true"><span class="th"><span class="phl">[Piece]</span></span><span class="cap"><b>[Piece]</b><span>[Credit]</span></span></div>`:`<button type="button" class="tile${i<2?' big':''} rv" style="--d:${i%3}" data-i="${i}" aria-label="Watch ${w.clip?w.title+(w.credit?', '+w.credit:''):'this piece'}"><span class="th"><canvas role="img" aria-label="${w.clip?'Excerpt':'Drawn stand-in for a piece of work'}"></canvas><span class="pl">${play}</span></span><span class="cap"><b>${w.clip?w.title:'[Piece]'}</b><span>${w.clip?w.credit:'[Credit]'}</span></span></button>`;
 const piece=w=>`<a class="piece" href="#w-h"><span class="sh"><canvas role="img" aria-label="Drawn stand-in for a piece of work"></canvas></span><span class="lab">${w.clip?w.title+' · '+w.credit:'[Piece] · [Credit]'}</span></a>`;
 function build(cfg){
   /* packages/ is unlinked since 12-03 but still builds (its own name, the four others as Other specialties) */
@@ -24,7 +24,7 @@ function build(cfg){
   const show=SIMPLE?FILL:[];
   const ARR='<b class="ar" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 12"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></b>';
   const SEE={commercials:'See commercials',ui:'See UI work','3d':'See 3D work',internal:'See internal work'};
-  /* How it goes, illustrated with one real job (Hook to Wormhole, Jiffy Learning): still wireframe, storyboard panel, final render. Same as option B. */
+  /* How it goes, illustrated with one real job (Hook to Wormhole, JiffyLearning): still wireframe, storyboard panel, final render. Same as option B. */
   const wire=(()=>{const W=320,H=180,cx=172,cy=86;let r='';for(let i=0;i<7;i++){const k=Math.pow(.66,i);r+=`<rect x="${(cx-150*k).toFixed(1)}" y="${(cy-84*k).toFixed(1)}" width="${(300*k).toFixed(1)}" height="${(168*k).toFixed(1)}" rx="${(26*k).toFixed(1)}"/>`}
     const rays=[[0,0],[W,0],[0,H],[W,H],[W/2,0],[0,H*.55]].map(([x,y])=>`<path d="M${x} ${y}L${cx} ${cy}"/>`).join('');return`<svg class="wire" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}${r}</svg>`})();
   const PV=[wire,'<img src="../shared/media/process/board.jpg" alt="Storyboard panel: the wormhole" loading="lazy">','<video src="../shared/media/process/final.mp4" poster="../shared/media/process/final.jpg" muted loop playsinline preload="metadata" aria-label="Final render: the wormhole"></video>'];
@@ -40,7 +40,7 @@ ${SIMPLE?`<section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" clas
   <div class="sig" id="sig">${cfg.sig}<div class="grainy" aria-hidden="true"></div></div></section>
 <section aria-labelledby="w-h"><div class="head pad"><h2 id="w-h" class="rv">Work</h2><span class="rv" style="--d:1">${cfg.workNote||'Drawn stand-ins until the pieces are picked'}</span></div>
   <div class="grid6" id="grid">${cfg.work.map(piece).join('')}</div></section>`}
-<section aria-labelledby="h-h"><div class="head pad"><h2 id="h-h" class="rv" data-ed="how.h">How it goes</h2><span class="rv" style="--d:1" data-ed="how.note">Shown with one real job, Hook to Wormhole for Jiffy Learning</span></div>
+<section aria-labelledby="h-h"><div class="head pad"><h2 id="h-h" class="rv" data-ed="how.h">How it goes</h2><span class="rv" style="--d:1" data-ed="how.note">Shown with one real job, Hook to Wormhole for JiffyLearning</span></div>
   <div class="c3 how">${['Concept','Storyboard and style frames','Animation and delivery'].map((s,i)=>`<div class="rv" style="--d:${i*2}"><figure class="pv pv${i}" data-media="how.media.${i+1}">${PV[i]}</figure><span class="n">0${i+1}</span><strong data-ed="how.s${i+1}">${s}</strong><p data-ed="how.l${i+1}">[One line]</p></div>`).join('')}</div></section>
 <section aria-labelledby="o-h"><div class="head pad"><h2 id="o-h" class="rv" data-ed="other.h">Other specialties</h2></div>
 <nav class="other" aria-labelledby="o-h">${others.map((o,i)=>`<a class="rv" style="--d:${i}" href="../${o.k}/index.html${Q}"><span class="icw" data-ic="${o.k}" data-s="64"></span><span><strong data-pn="${o.k}">${o.n}</strong><small data-ed="line.${o.k}">[One line]</small></span><em class="pillgo"><span data-ed="see.${o.k}">${SEE[o.k]}</span>${ARR}</em></a>`).join('')}</nav></section>
