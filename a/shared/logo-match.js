@@ -40,6 +40,8 @@
     return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 ${v.w} ${v.h}" role="img" aria-label="${v.name.replace(/"/g, '')}"><g transform="${v.t}" fill="currentColor"><path d="${v.d}"></path></g></svg>`;
   }
   /* shape weight like the client strip: wide wordmarks and square marks carry about the same visual size */
-  const weight = k => { const v = L()[k]; return v ? Math.pow(v.w / v.h, .62) : 1; };
+  /* 12-04: a two-line lockup reads small at the same weight, so it gets a little more */
+  const BOOST = { metaoakley: 1.55 };
+  const weight = k => { const v = L()[k]; return v ? Math.pow(v.w / v.h, .62) * (BOOST[k] || 1) : 1; };
   window.AmLogo = { auto, pick, svg, weight, norm, get KEYS() { return Object.entries(L()).map(([k, v]) => [k, v.name]).sort((a, b) => a[1].localeCompare(b[1])); } };
 })();
