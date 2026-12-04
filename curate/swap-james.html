@@ -13,13 +13,13 @@ button{font:600 16px system-ui;padding:12px 22px;border-radius:99px;border:0;bac
 </style></head><body><main>
 <h1>Swap in James's Sorted folders</h1>
 <p class="s">James's pieces on the four pages become exactly what is in his Sorted folders (3D &amp; VFX, Commercials &amp; Docs, Internal, UI &amp; Explainers), each on its folder's page. James's pieces that are not in the folders move to Maybe on the board (nothing is deleted). Home is not touched (no folder is Home), and neither is Austin's work. New pieces go after the ones already on a page; reorder on the board as usual.</p>
-<p class="s" style="margin-top:-14px">Home: no change.</p><div id="plan">Loading the board…</div>
+<p class="s" style="margin-top:-14px">Home: no change. Saving uses the team passcode (the same one as the board); if this browser has not saved it yet, a box asks for it when you press Apply.</p><div id="plan">Loading the board…</div>
 <div class="bar"><button id="go" disabled>Apply</button><span id="st"></span></div>
 </main>
-<script src="catalog.js?v=1796410951"></script>
-<script src="config.js?v=1796410951"></script>
-<script src="shared.js?v=1796410951"></script>
-<script src="store.js?v=1796410951"></script>
+<script src="catalog.js?v=1796411211"></script>
+<script src="config.js?v=1796411211"></script>
+<script src="shared.js?v=1796411211"></script>
+<script src="store.js?v=1796411211"></script>
 <script>
 /* 12-04 (Austin): one-time swap. SORTED = the files in /Volumes/Austin T9/James Prola Portfolio Highlights/Sorted, newest first,
    by page. Uses the board's own store, so saving asks for the team passcode the usual way. */
@@ -59,11 +59,19 @@ function show() {
   return P;
 }
 S.init().then(() => { show(); S.on(src => { if (src === 'remote') show(); }); });
+/* 12-04: the board's store swallows a failed save into status 'error' and logs it; keep the message to show it */
+let lastErr = ''; const ce = console.error.bind(console); console.error = (...a) => { lastErr = a.map(x => x && x.message || String(x)).join(' ').slice(0, 300); ce(...a); };
 document.getElementById('go').onclick = async () => {
-  const go = document.getElementById('go'), st = document.getElementById('st'), P = plan(); go.disabled = true;
+  const go = document.getElementById('go'), st = document.getElementById('st'), P = plan(); go.disabled = true; lastErr = '';
+  if (!localStorage.getItem('amigo-picks-who')) localStorage.setItem('amigo-picks-who', 'Austin');
+  if (!localStorage.getItem('amigo-picks-code')) {   /* ask once, up front, the same way the board does */
+    const c = prompt('Team passcode for saving picks (the same as the board). Saved on this device.');
+    if (c == null) { st.textContent = 'Not applied: no passcode given. Press Apply again to enter it.'; go.disabled = false; return; }
+    localStorage.setItem('amigo-picks-code', c.trim());
+  }
   const before = Object.fromEntries(PG.map(k => [k, S.list(k)]));
   let n = 0;
-  for (const x of P) { await S.pick(x.id, x.patch); if (S.status === 'error') { st.textContent = 'Stopped: a save failed. Reload and try again.'; return; } st.textContent = `Saving ${++n} / ${P.length}…`; }
+  for (const x of P) { await S.pick(x.id, x.patch); if (S.status === 'error') { st.textContent = `Stopped after ${n} of ${P.length}: ${/passcode/i.test(lastErr) ? 'the passcode was not accepted. Press Apply to enter it again.' : 'a save failed (' + (lastErr || 'no details') + '). Reload and try again.'}`; if (/passcode/i.test(lastErr)) localStorage.removeItem('amigo-picks-code'); go.disabled = false; return; } st.textContent = `Saving ${++n} / ${P.length}…`; }
   for (const k of PG) {   // Home's order is left alone. Keep each page's order; new folder pieces follow, newest first
     const now = S.list(k), keep = before[k].filter(id => now.includes(id)), extra = (SORTED[k] || []).filter(id => now.includes(id) && !keep.includes(id));
     const rest = now.filter(id => !keep.includes(id) && !extra.includes(id));
